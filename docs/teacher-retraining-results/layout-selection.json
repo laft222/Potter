@@ -1,0 +1,21 @@
+{
+  "layout": "constant_gap",
+  "criteria": "gap_mae_plus_step_mae",
+  "writer_gaps": [
+    [
+      "jawild_3",
+      "horizontal",
+      0.10909090909090909
+    ],
+    [
+      "jawild_7",
+      "horizontal",
+      0.05454545454545455
+    ],
+    [
+      "jawild_8",
+      "horizontal",
+      0.11
+    ]
+  ]
+}
