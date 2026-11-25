@@ -4,6 +4,8 @@
 
 文章の字配りを試す場合は `python -m plotter.natural_hand --text '春の便りが届きました。' --rhythm balanced --output runs/paragraph-rhythm/example` を使えます。回転・せん断・筆画の変形に加え、隣接するインクの形と実原稿の行内相関から配置を調整します。 [手紙・長文・縦書きの新旧比較と評価](docs/paragraph-rhythm.md)
 
+実測の筆記座標を使う別の生成方式を追加しました。`python -m plotter.observed_hand --text '駅の近くへ。' --method hybrid --output runs/observed-hand/example` で、筆順と進行方向付きの中心軌跡を出力できます。 [実原稿・手紙・縦書きの比較と利用条件](docs/observed-handwriting.md)
+
 従来のコマンドでは、手書き由来の書体とKanjiVGから変位を学び、ひらがな・カタカナを区分三次Bézier曲線として出力します。
 
 ## 実行

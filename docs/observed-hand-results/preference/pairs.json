@@ -1,0 +1,26 @@
+[
+  {
+    "pair": "pair-01",
+    "case": "letter",
+    "left": "hybrid",
+    "right": "prior-rhythm"
+  },
+  {
+    "pair": "pair-02",
+    "case": "kana",
+    "left": "dictionary",
+    "right": "hybrid"
+  },
+  {
+    "pair": "pair-03",
+    "case": "vertical",
+    "left": "hybrid",
+    "right": "prior-rhythm"
+  },
+  {
+    "pair": "pair-04",
+    "case": "mixed",
+    "left": "dictionary",
+    "right": "hybrid"
+  }
+]

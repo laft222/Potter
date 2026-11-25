@@ -1,0 +1,21 @@
+﻿style,character,generated_strokes,held_capture_strokes,eos,dot_repairs,pen_contact_points,start_origin
+native,駅,2,14,False,0,150,first accumulated SDT delta; synthetic SOS excluded
+native,の,2,,True,0,11,first accumulated SDT delta; synthetic SOS excluded
+native,近,5,7,True,0,23,first accumulated SDT delta; synthetic SOS excluded
+native,く,1,,True,0,5,first accumulated SDT delta; synthetic SOS excluded
+native,へ,3,,True,0,11,first accumulated SDT delta; synthetic SOS excluded
+native,水,3,4,True,0,17,first accumulated SDT delta; synthetic SOS excluded
+native,練,9,14,True,0,110,first accumulated SDT delta; synthetic SOS excluded
+native,習,4,11,True,0,90,first accumulated SDT delta; synthetic SOS excluded
+native,漢,11,13,True,0,44,first accumulated SDT delta; synthetic SOS excluded
+native,機,12,,True,0,105,first accumulated SDT delta; synthetic SOS excluded
+learner,駅,11,14,True,0,82,first accumulated SDT delta; synthetic SOS excluded
+learner,の,3,,True,0,27,first accumulated SDT delta; synthetic SOS excluded
+learner,近,6,7,True,0,33,first accumulated SDT delta; synthetic SOS excluded
+learner,く,1,,True,0,15,first accumulated SDT delta; synthetic SOS excluded
+learner,へ,3,,True,0,17,first accumulated SDT delta; synthetic SOS excluded
+learner,水,3,4,True,0,33,first accumulated SDT delta; synthetic SOS excluded
+learner,練,13,14,True,0,81,first accumulated SDT delta; synthetic SOS excluded
+learner,習,10,11,True,0,79,first accumulated SDT delta; synthetic SOS excluded
+learner,漢,12,13,True,0,75,first accumulated SDT delta; synthetic SOS excluded
+learner,機,13,,True,0,102,first accumulated SDT delta; synthetic SOS excluded

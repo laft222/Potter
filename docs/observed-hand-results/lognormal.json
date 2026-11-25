@@ -1,0 +1,8 @@
+{
+  "model": "single lognormal velocity pulse / normalized time",
+  "observed_timestamps": false,
+  "peak_at": 0.42000000000000004,
+  "peak_vs_uniform": 2.0046519421944393,
+  "progress_at_half_time": 0.5022204800510575,
+  "final_progress": 1.0
+}

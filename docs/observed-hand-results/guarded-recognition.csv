@@ -1,0 +1,19 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+trial-observed-line-hybrid,Tesseract,0.4,0.4117647058823529,駅 の 稼 く < へ 。 炒 を 飲ん で か 5、 栓 に よ ク,f7eb0424147fe5b267b1da82b3a3d09bc12660aca21e92db523f5ff909f7ab16
+trial-observed-line-guarded,Tesseract,0.2,0.17647058823529413,駅 の 聞 く へ 。 水 を 飲ん で か ら 、 放 に 出 よ タ,bec3d1fe584024683c8f5becbd8463424dedb4cd79a8bab2fdc6c3fed275f4a0
+trial-letter-hybrid,Tesseract,0.5303030303030303,0.55,村田 を (>||名 汚 沸き < 問 ジ >()|あか が ン 2 ご ざい まし た か 。|駅 の 近く で 、 ま な お 人 いし ましょ タク|まだ 花 は 索 - マグ で お 元気 で 。,f94c0654e0f72cc3a49aa730977fc9c239532005195f5633fe31f80f0d3b4016
+trial-letter-guarded,Tesseract,0.24242424242424243,0.21666666666666667,安田 さん へ||先日 は 葵 の 話 を 聞か せ て < だ きり|あり が と ざい まし た 。|駅 の 巡 く また お 会 いし しょ スク|まだ が 北 は 寒い そ 2 で お 元気 で 。,0f8f78a50be2a96a41a92263f89d61a919d72adf87ae99992f8e30e54bc89a3e
+trial-kana-hybrid,Tesseract,0.37142857142857144,0.2903225806451613,あめ が や ん で くも が な が れれ (いい <。|ゆっ つく < りあ る いひ て や すす し よ 久,3ab5cb0c91c7c14f8f5d30876bd9a5845a010183ecb7a2c67e2b98c24b17c0f1
+trial-kana-guarded,Tesseract,0.2,0.16129032258064516,あめ が や て で くも が な が れ て い <。|ゆっ < の ある いて 、 ひ と や すみ し よ ク,3bb547dcdd82f38e4094b6a2597dc79d9e235e9df553816bd362bb295fe4a9a1
+trial-complex-hybrid,Tesseract,0.7666666666666667,0.84,渓 デ の 線 泊 。 起 え 譜 事 録 、 機 柱 。|みる な 人 ニニ に こい 人 人,f5cde7cc0aba17249fa63bc9e1b0f020aa6157276da254a67ddebf7aec385b2e
+trial-complex-guarded,Tesseract,0.26666666666666666,0.2,渓 字 の 線 洛 電気 、 議 事 録 機械 。|惑 想 や 訪問 の 記録 を 書き 残 季,4d955e11eea019c7b61d526ea59db98f8e7317da6ce3c4dbd88afeb34e6155d8
+trial-vertical-hybrid,Tesseract,0.35,0.37142857142857144,旗便ツ||駅近くで水だ欲しだ。||「また春にに」ど小さく書く、。|のの空はよく畔れれてた。,3050974e53261cd91ee6bd04815c391495985ac536d07410890bcaf636605350
+trial-vertical-guarded,Tesseract,0.175,0.17142857142857143,氷の使ツ||駅の人くそで水を飲んだ。||「また春にと小さく書く。|たの空はよく晴れていた。,bf2811d0acc406e1541067054e3c2ad6ef6f20445ee2f3a6dde5c7a86bdeeee9
+trial-mixed-hybrid,Tesseract,0.2857142857142857,0.25,明 ロ の メモ :A 案 は 3 ペー ジ 。|AI の 意 料 *# 替 っ で て B 全 へ 。,28f7bafa479fb8e2939c236c2112b3993a58d172b2343dcd459a72d2dc44eb11
+trial-mixed-guarded,Tesseract,0.10714285714285714,0.125,明日 の メモ 和信 案 は 3 ペー ジ 。|Al の 資料 を 持っ て 、B 室 へ 。,85699594f162898ce5f64d39f486c115af35e4b9250b86ab0b0c5f56b2739ed4
+trial-observed-line-hybrid,NDLOCR-Lite,0.05,0.0,駅の近くへ。水を飲んでから旅に出よう。,f7eb0424147fe5b267b1da82b3a3d09bc12660aca21e92db523f5ff909f7ab16
+trial-observed-line-guarded,NDLOCR-Lite,0.0,0.0,駅の近くへ。水を飲んでから、旅に出よう。,bec3d1fe584024683c8f5becbd8463424dedb4cd79a8bab2fdc6c3fed275f4a0
+trial-kana-hybrid,NDLOCR-Lite,0.02857142857142857,0.03225806451612903,あめがやんで、くもがながれていく。ゆつくりあるいて、ひとやすみしよう。,3ab5cb0c91c7c14f8f5d30876bd9a5845a010183ecb7a2c67e2b98c24b17c0f1
+trial-kana-guarded,NDLOCR-Lite,0.02857142857142857,0.0,あめがやんでくもがながれていく。ゆっくりあるいて、ひとやすみしよう。,3bb547dcdd82f38e4094b6a2597dc79d9e235e9df553816bd362bb295fe4a9a1
+trial-mixed-hybrid,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,28f7bafa479fb8e2939c236c2112b3993a58d172b2343dcd459a72d2dc44eb11
+trial-mixed-guarded,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,85699594f162898ce5f64d39f486c115af35e4b9250b86ab0b0c5f56b2739ed4

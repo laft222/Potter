@@ -1,0 +1,49 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+observed-line-current,Tesseract,0.0,0.0,駅 の 近く へ 。 水 を 飲ん で か ら 、 旅 に 出 よう 。,bf0d41e6b7e5ba1010f12df81a082d34118e8bef51b91b0c02e133817f9b400d
+observed-line-prior-rhythm,Tesseract,0.0,0.0,駅 の 近く へ 。 水 を 飲ん で か ら 、 旅 に 出 よ う 。,fb7085c2d4b7479f7e786ac7d2d1e13781785e199e680421b3c2a0bc6da752a0
+observed-line-dictionary,Tesseract,0.3,0.29411764705882354,駅 の 近く へ 。 沙 を 飲ん で な 5、 覆 に 出 よ 久,e662c3eae721624292f430fea29a36626bf20e2ca10503d48a0adf44fd8bed5a
+observed-line-motion,Tesseract,0.55,0.5882352941176471,駅 の 近 〈 い 。 火 * 飲 て で か 2、 栓 に 中 は ス,3507f9982cddc7aa19e74226050673b06abb1ba67f5d9ec1c663184d6fe0aa1f
+observed-line-hybrid,Tesseract,0.45,0.47058823529411764,駅 の 稼 くい 。 沙 て 飲 て で か 5、 隆 に 出 よ ク,671e7583a5bd6b7d3c317ac439ef429fde5d4099e559ff1792f3b8a3073dea57
+letter-current,Tesseract,0.015151515151515152,0.016666666666666666,安田 さん へ||先日 は 、 旅 の 話 を 聞か せ て くだ さり|あり が と う ご さ ざい まし た 。|駅 の 近く で 、 ま た お 会 いし まし ょ う 。|まだ 北 は 寒い そう で す 。 お 元気 で 。,f2696c4f7dd98343b641156f759ffbb76869b5e8c6b59dc63046fb18f3f31363
+letter-prior-rhythm,Tesseract,0.0,0.0,安田 さん へ||先日 は 、 旅 の 話 を 聞か せ て くだ さり|あり が と う ご ざ いま し た 。|駅 の 近く で 、 ま た お 会 いし まし ょ う 。|まだ 北 は 寒い そう で す 。 お 元気 で 。,db2cbfcc0a1166267d3bbfdd71d048b91cd1a39e2bbc48170b0345bb79e77996
+letter-dictionary,Tesseract,0.5303030303030303,0.5166666666666667,安田 さん へ||元 品 は 診 の 府 を 聞か せく だ さり|あ 7 が て 2 ご ざと は ほし た か 。|駅 の 稼ぐ く で 、 ま た お 公 い し 上 ょ 久|いい っ きい,0d64d0b4ed7e61d7f0aee56f7b861932dd9fa9b6f179b939598b93986edd9e25
+letter-motion,Tesseract,0.5303030303030303,0.5166666666666667,安 は に 4 くい||失 晶 は 旅 の 話 + 聞 な サ せ 7 だ さり|あ ) が て 7 ござ いよ まい か 。|駅 の 近 ぐ で 、 ま か お 合い し 記 ょ ス|まだ 区 は 索 い し マ ア で る お 元 所 で,04a45088149aef9aa0d916c5459b2aaa6c17aaffe176e994b5c1d4c2ba3c547d
+letter-hybrid,Tesseract,0.45454545454545453,0.4666666666666667,村田 (>||元 品 は 疹 の 話 * 閉 かせ (くだ さり|あめ が か ン 2 ご ざい まし か 。|駅 の 和 近く で 、 ま た な お盆 いし まし ょ クス|まだ た 区 は 赤 し マグ で あお 元 操 で 。,46b53d208dcbf320bc8fea3705e17474993947116f5d728671fe016e94c71885
+kana-current,Tesseract,0.02857142857142857,0.03225806451612903,あめ が や ん で 、 くも が な が れ て いく <。|ゆっ くり ある いて 、 ひと や すみ し よう 。,10cc31839ec76f8fc05b13720b577c99ad0dda55b7bf376a743df4db82e99785
+kana-prior-rhythm,Tesseract,0.08571428571428572,0.06451612903225806,あめ が や ん で 、 く < くも が な が れ て いく 。|ゆっ くり ある いて ひと や すみ し よう 。,d8a0ebc4d3785430fa96e3dfd7dc556c10450aa452301328c2d3b510d244f127
+kana-dictionary,Tesseract,0.5714285714285714,0.5483870967741935,あめ が や ん で くも が な が れ て (<。|いい 人 So うつ で Ps,276eeb5a1c0da2a0b3c11832e59372d8dfd91f0ca64642571f0b8f8d7b7f11b1
+kana-motion,Tesseract,0.6571428571428571,0.6451612903225806,あめ が や て ん で < も が な が れ ア Y。|いい (oc) で スト,22c4e95eb1680d7ad928a18ee80bed4384559c16ea55e335deccad334c96e591
+kana-hybrid,Tesseract,0.42857142857142855,0.3870967741935484,あめ が や ん で くも が な が れれ (いい <。|ゆっ ある いひ て マチ ガ し よる ス,99ce67991a9c4245bc08f089a6f417e2b7d0fcff9eae583e1b5a054a5cb86724
+complex-current,Tesseract,0.03333333333333333,0.04,漢字 の 練習 。 電気 、 識 事 録 、 機械 。|感想 や 訪問 の 記録 を 書き 残す 。,f4464ad51178ab3e9a826fafa918f492c8761c1a86fe314754fbc30d0018e48d
+complex-prior-rhythm,Tesseract,0.1,0.04,"漢字 の 練習 , 電 気 、 議 事 録 、 機 械 。|感想 ゃ 訪問 の 記録 を 書き 残す",26078cced478c972e51b3e8ad73ba9c552e8c71c5cffb4125b242f506b3224f3
+complex-dictionary,Tesseract,0.7333333333333333,0.84,渓 の 線 省 。 志 ええ 、 談 各 録 、 機 械 。|どき,f1d533e7d9e2e10ae50af3edd839295be5e15652cff02ad8f23695d66a125ae3
+complex-motion,Tesseract,0.7666666666666667,0.8,渓 了 の 線 才 志和 議事 録 、 機 税 。|ぷる a ぇ す ミミ 光 江 my,5192b1717598fd16b2256ce927781f1f5895f83cb2a1a9c03adfc21c7f10f598
+complex-hybrid,Tesseract,1.0,1.0,上 < 守 se|な っ ょ て ささ w 江 me 昨 と,791c609dd6666349fc5c8555bbbbb8f7e18491e073949688e267117d753e6d74
+vertical-current,Tesseract,0.025,0.02857142857142857,旅の便り||駅の近くで水を飲んだ。||「また春にLと小さく書く。|北の空はよく晴れていた。,4b08c261b2587d309756bb92c040d2c832d136ad2e587d630efbe7f3e3fbb71e
+vertical-prior-rhythm,Tesseract,0.025,0.02857142857142857,旅の便り||駅の近くで水を飲んだ。||「また春にLと小さく書く。|北の空はよく晴れていた。,b9b35e2c23f83bcaa8d74bc2df5825ecb333d25cc9d7c022778f1effce150383
+vertical-dictionary,Tesseract,0.35,0.37142857142857144,放の便り||区近くで水を飲んだ。||「ま人春ににこど小さく書く、。|メグク空はよくかてした。,0e6cfa11f4e5276c610ddfadd06cc6c1f89d3fffaabcbf3f7b1cb77c42d23a96
+vertical-motion,Tesseract,0.575,0.6571428571428571,放倒)||駅の近く人ぐ水ま谷んだ。||「ま人春ににこく|でさく書し。|はりり空中よく喘の7た。,944ca58a86cf9c37baec12f1e91072db555880f8c5a7b3df259c75ca38566640
+vertical-hybrid,Tesseract,0.35,0.4,放の便り||駄近くで水谷んだ。||「またた春にに」ど小さく書く。|ににグの補はよく背れてたた。,eb29869f3bf6aaf22264406b10f55c744c10f0abf8c148166130f05a5a77d972
+mixed-current,Tesseract,0.07142857142857142,0.08333333333333333,明日 の メモ : 入 案 は 3 ペー ジ 。|A 1 の 資料 を 持っ て 、B 室 へ 。,135b7b29c3dbc778edc77cde664f9e5c3c6cf8b550408077f7853d3484909733
+mixed-prior-rhythm,Tesseract,0.07142857142857142,0.08333333333333333,明日 の メモ : 入 案 は 3 ペー ジ 。|Al の 資料 を 持っ て 、B 室 へ 。,aca9d83e61cf4791893b85c977d561214a7a311e24c0068e5e14e953a0c92d31
+mixed-dictionary,Tesseract,0.32142857142857145,0.2916666666666667,明 避 の メモ A 案 は 3 ペー ジ 。|AI の 基 幸 を 圭 つ CB 全 へ 。,b43e63a864dc9f114efe0d258021d0eaa6e5ef757d88c647d51ee59a3c32b731
+mixed-motion,Tesseract,0.4642857142857143,0.4166666666666667,明 品 の メモ A 案 は 3 ペー ジ 、。|AI の 間 幸 セ 持 ププ 人 B 全 (いい 。,66023e5370c61061df05407cd31d783154802689463f1f6cab8ac9ad45a86829
+mixed-hybrid,Tesseract,0.6071428571428571,0.5416666666666666,明 品 の メモ A 案 は 3 ペー ジ 、。|りき ご いつ,eb8273b541e0f2d7c36fd2a63e76ac1c05fbb6f7f1b786e0c5f46da924ac7611
+kana-compact,Tesseract,0.6285714285714286,0.5806451612903226,あめ が や ん で < も が な が れ て (ん Y。|ふい へ る oo ヾ (ベベ る “いい,68a39cad9979c051f051b1c40f71c274782246fb5d4c4acfcf7338ad76eda2b2
+kana-spaced,Tesseract,0.37142857142857144,0.3225806451612903,あめ が や ん で くも が な が れ て (<。|ゆっ ぐ 上 る い 人 ひび て や すす し よ 久,364e1e4f207c178c14a84b7ec9eedcb63c33737c2ed52dc19d51ddc50ebcc721
+control-01,Tesseract,0.875,0.875,駅 和 巡 水 放 肖 絆 交 誤,aff61b7dc09b3761c3c9420a69833e48879c7bed18a3238e740ada9c5516709f
+control-02,Tesseract,0.0,0.0,駅 近 水 旅 漢 練 習 感,d82d223c728625b2d38763a930ffcc77925d812ce17757fd3b220997d3c3c663
+control-03,Tesseract,0.0,0.0,駅 近 水 旅 漢 練習 感,b5fbfcee20c4b470613f13c5ee24c2bb62aab7d6cde1c5139aaba31ac17c312a
+control-04,Tesseract,0.5,0.5,科 近 水 氷 虹 練 層 感,e6adb697a08038b1573f7a67d30a91a597eea223fe4c95214d8b159ce81c7abb
+control-05,Tesseract,0.5,0.5,駅 巡 水 旅 肖 線 省 感,1f74bd6031c7881ef9dccfee1015d2b3b87ba94e74d2aa4b9b392d377e863a61
+control-06,Tesseract,0.75,0.75,駅 錠 水 診 削 線 潤 記,a1ec31aeb95e07caefc6451ba4947bd835fd7485dad18fce065096f9568a0aa4
+control-07,Tesseract,1.0,1.0,な > さあ 飼 光,f266d14da16d5d141bbc95428d7ec2bafdabda8099e2d02082f2ff0c75fb728b
+observed-line-prior-rhythm,NDLOCR-Lite,0.0,0.0,駅の近くへ。水を飲んでから、旅に出よう。,fb7085c2d4b7479f7e786ac7d2d1e13781785e199e680421b3c2a0bc6da752a0
+observed-line-dictionary,NDLOCR-Lite,0.15,0.11764705882352941,駅の近くへ。水を飲んでから旅しこ出よう。,e662c3eae721624292f430fea29a36626bf20e2ca10503d48a0adf44fd8bed5a
+observed-line-hybrid,NDLOCR-Lite,0.0,0.0,駅の近くへ。水を飲んでから、旅に出よう。,671e7583a5bd6b7d3c317ac439ef429fde5d4099e559ff1792f3b8a3073dea57
+kana-prior-rhythm,NDLOCR-Lite,0.0,0.0,あめがやんで、くもがながれていく。ゆっくりあるいて、ひとやすみしよう。,d8a0ebc4d3785430fa96e3dfd7dc556c10450aa452301328c2d3b510d244f127
+kana-dictionary,NDLOCR-Lite,0.11428571428571428,0.06451612903225806,あめがやんでくもがながれていく。ゆつくりあるいてしとやすみしよう。,276eeb5a1c0da2a0b3c11832e59372d8dfd91f0ca64642571f0b8f8d7b7f11b1
+kana-hybrid,NDLOCR-Lite,0.05714285714285714,0.03225806451612903,あめがやんでくもがながれていく。ゆつくりあるいて、ひとやすみしよう。,99ce67991a9c4245bc08f089a6f417e2b7d0fcff9eae583e1b5a054a5cb86724
+mixed-prior-rhythm,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,aca9d83e61cf4791893b85c977d561214a7a311e24c0068e5e14e953a0c92d31
+mixed-dictionary,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,b43e63a864dc9f114efe0d258021d0eaa6e5ef757d88c647d51ee59a3c32b731
+mixed-hybrid,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,eb8273b541e0f2d7c36fd2a63e76ac1c05fbb6f7f1b786e0c5f46da924ac7611

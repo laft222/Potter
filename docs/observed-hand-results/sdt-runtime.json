@@ -1,0 +1,13 @@
+{
+  "cpu_load_seconds": 6.278050363998773,
+  "styles": {
+    "native": {
+      "cpu_seconds_10_characters": 75.9601424370012,
+      "support_glyphs": 14
+    },
+    "learner": {
+      "cpu_seconds_10_characters": 30.830148503999226,
+      "support_glyphs": 14
+    }
+  }
+}

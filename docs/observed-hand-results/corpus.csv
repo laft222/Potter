@@ -1,0 +1,11 @@
+﻿source,split,writer,captures,characters
+StrokeLOD,test,,27,27
+StrokeLOD,train,,62,37
+StrokeLOD,validation,,11,11
+Tegaki,test,japanese-learner1,50,50
+Tegaki,test,japanese-native1,50,50
+Tegaki,train,japanese-learner1,150,50
+Tegaki,train,japanese-native1,150,50
+Tegaki,validation,japanese-learner1,50,50
+Tegaki,validation,japanese-native1,50,50
+Tomoe,template,,3045,3009

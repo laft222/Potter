@@ -1,0 +1,21 @@
+{
+  "checkpoint_used": false,
+  "character": "漢",
+  "input_shape": [
+    1,
+    5,
+    144
+  ],
+  "latent_shape": [
+    1,
+    384,
+    18
+  ],
+  "decoder_shape": [
+    1,
+    123,
+    144
+  ],
+  "finite_logits": true,
+  "device": "cpu"
+}
