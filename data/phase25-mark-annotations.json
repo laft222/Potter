@@ -1,0 +1,20 @@
+{
+  "coordinate_system": "Phase 2.4 corrected image pixels, half-open x0 y0 x1 y1 bounds",
+  "method": "Visual review of raw page crops and connected ink components. Restrict to unambiguous bodies and detached marks. Row indexes point to the preserved Phase 2.4 character table.",
+  "pages": {
+    "handwriting_002": {"31": {"body": [2345, 94, 2393, 149], "marks": [[2383, 90, 2390, 100], [2390, 93, 2399, 102]]}},
+    "handwriting_005": {"31": {"body": [2406, 106, 2466, 149], "marks": [[2459, 81, 2469, 104], [2472, 79, 2478, 99]]}},
+    "handwriting_006": {
+      "12": {"body": [2100, 204, 2149, 281], "marks": [[2168, 182, 2185, 207], [2195, 166, 2208, 201]]},
+      "19": {"body": [681, 467, 735, 550], "marks": [[746, 458, 779, 485]]},
+      "31": {"body": [2124, 457, 2215, 594], "marks": [[2236, 461, 2249, 488], [2259, 450, 2270, 477]]}
+    },
+    "handwriting_010": {"31": {"body": [2432, 71, 2474, 128], "marks": [[2486, 77, 2492, 88], [2494, 79, 2498, 83]]}},
+    "handwriting_011": {
+      "12": {"body": [1808, 94, 1873, 183], "marks": [[1886, 93, 1900, 103], [1902, 89, 1912, 98]]},
+      "19": {"body": [699, 356, 764, 439], "marks": [[768, 347, 799, 371]]},
+      "31": {"body": [2256, 320, 2326, 435], "marks": [[2334, 327, 2346, 335], [2357, 324, 2368, 331]]}
+    },
+    "handwriting_012": {"19": {"body": [867, 522, 912, 585], "marks": [[923, 499, 943, 525]]}}
+  }
+}

@@ -1,0 +1,30 @@
+[reference]
+path = "data/kanjivg.zip"
+
+[writer]
+preset = "local"
+path = "data/Mikachan-Regular.ttf"
+id = "mikachan-9.0"
+origin = "Scanned handwriting by Mikachan, described as ballpoint pen on paper"
+source = "https://goodfreefonts.com/8528/"
+license = "Mikachan custom terms"
+license_url = "https://www.kanji-free-font-gallery.com/mikachan/"
+em = 100
+baseline = 92
+
+[training]
+# Keep the original experiment's eligible characters and held-out set.
+characters = "ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゝゞァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶーヽヾ"
+holdout = "ぅうぇえきぎけげしじっつづなにぬらろをんゥウトドミモレロヮワヰヴヽヾ"
+seed = 2026
+resolution = 144
+fit_iterations = 15
+min_confidence = 0.28
+jobs = 2
+
+[generation]
+variants = 4
+strength = 0.70
+
+[output]
+path = "runs/ballpoint"

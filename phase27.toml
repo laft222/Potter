@@ -1,0 +1,11 @@
+[study]
+output = "runs/phase2.7"
+settings = "phase21.toml"
+seed = 22726
+held_chars = "会後時で資コ受置く"
+fit_writers = [37,38,39,40,41,42,43,44]
+test_writers = [45,46,47,48]
+audit_writer = "handwriting_006"
+letter = "先日はお心遣いをいただき、ありがとうございました。\n皆様のご健康をお祈りしております。"
+marks = "窓辺でピアノの音が聞こえます。\nチョコレートとぶどうをお持ちしました。"
+evaluation_crop_audit = "data/phase27-crop-audit.json"

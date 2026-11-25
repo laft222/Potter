@@ -1,0 +1,34 @@
+[study]
+seed = 22426
+phase21 = "phase21.toml"
+output = "runs/phase2.4"
+detector = "runs/phase2.4/dependencies/ndlocr-lite-1f3adc7af311af1ce4cbbd4d9089f30781d01313"
+prompt = "明日の会議は午後3時からです。資料をコピーして、受付に置いてください。"
+calibration = [1, 2, 3, 4, 5, 6, 7, 8]
+evaluation = [9, 10, 11, 12]
+heldout = "会後時で資コ受置く"
+budgets = [6, 12, 18]
+presets = [6, 11, 12]
+demo_text = "今日はお手紙をありがとうございます。\nまたお会いできる日を楽しみにしています。"
+
+[dataset]
+source = "https://huggingface.co/datasets/IngCrowd/japanese-handwriting-office-memo"
+revision = "1dc3f80b0ef2845fb48ee2e084d870e3f1f4f30c"
+license = "CC-BY-NC-4.0"
+attribution = "IngCrowd Inc.（株式会社イングクラウド）"
+writer_identity = "One distinct anonymized writer per image, documented by the publisher"
+
+[dataset.files]
+"README.md" = "54dcc9643b4fd581c2d8bb5576bfe5e6c38585ebfd4fd74e3785e7632a942693"
+"handwriting_001.jpg" = "466967cf824996f77e60e6a8799ba8337ed52cec176bab390ae6f7e840a4ffb8"
+"handwriting_002.jpg" = "e66c2c702ae7e78e99c9ebd416ecd60eed921d6c143715993d09771b58c9161b"
+"handwriting_003.jpg" = "7d17c1f904edcabe73f1543ee556e8eab04da1ad7f6f04b3759b608e735ac020"
+"handwriting_004.jpg" = "8884709e83a382218e00c19a2b5218103ea7a0635bef69d780b6f8b405495910"
+"handwriting_005.jpg" = "d61a66116f70d67499a296e26f005f2191e0e59f41e2c8714d4b7bb7e4aa5104"
+"handwriting_006.jpg" = "75f7474eefa00a0ef58b9e76e5a14ab415fc484286f45d41f5b065c3d7bab1be"
+"handwriting_007.jpg" = "8f9cdc5bd47179b95cff1445bf1f2d7f26d5436feb11a5b9f88920287973a43e"
+"handwriting_008.jpg" = "9f14971f9e21567d40f548d6db9af577dd07271853b55ebff8483fb3b16b094a"
+"handwriting_009.jpg" = "023fcee4c913f5ef22c9d5d4f82b876a1128959a5a51c02e0dafd13f47c51545"
+"handwriting_010.jpg" = "9c503e7f342789dbb0ad60ca66d8787cafea5bc88e8da316eb58a10189e4a7f9"
+"handwriting_011.jpg" = "0f4dac2ac0e8195b0bfe2e34b625c72d471db4192f27ad1b3beddcf992609817"
+"handwriting_012.jpg" = "74d8ae91953742f10d47c447f89cc404402d829b536009d9ef71e073629b97ae"

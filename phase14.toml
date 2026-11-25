@@ -1,0 +1,49 @@
+[experiment]
+source = "phase13.toml"
+output = "runs/phase1.4"
+seed = 13026
+variant = 1
+strength = 0.44
+letter_sizes_mm = [5.0, 8.0, 12.0]
+default_size_mm = 8.0
+animation_fps = 30
+
+[human]
+normal_speed_mm_s = 34.0
+flourish_speed_mm_s = 58.0
+fine_curve_speed_mm_s = 15.0
+air_speed_mm_s = 104.0
+tangent_acceleration_mm_s2 = 1800.0
+contact_pause_s = 0.014
+
+[pen]
+ball_diameter_mm = 0.50
+reference_force_n = 1.25
+nominal_line_width_mm = 0.35
+width_force_gain = 0.15
+coefficient_of_friction = 0.17
+ink_response_s = 0.020
+
+[machine]
+xy_draw_speed_mm_s = 40.0
+xy_flourish_speed_mm_s = 65.0
+xy_travel_speed_mm_s = 100.0
+xy_acceleration_mm_s2 = 560.0
+z_speed_mm_s = 6.0
+z_acceleration_mm_s2 = 95.0
+junction_delta_mm_s = 7.0
+chord_tolerance_mm = 0.026
+max_segment_mm = 0.28
+min_segment_s = 0.0025
+lift_clearance_mm = 0.60
+work_area_x_mm = 180.0
+work_area_y_mm = 180.0
+edge_reserve_mm = 5.0
+z_force_tracking = 1.0
+holder_stiffness_n_per_mm = 2.20
+holder_damping_ratio = 0.78
+holder_resonance_hz = 29.0
+holder_lateral_compliance_mm_per_n = 0.07
+z_backlash_mm = 0.021
+holder_delay_s = 0.017
+z_surface_offset_mm = 0.0

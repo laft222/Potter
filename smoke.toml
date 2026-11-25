@@ -1,0 +1,22 @@
+[reference]
+path = "data/kanjivg.zip"
+
+[writer]
+preset = "tanuki"
+path = "data/TanukiMagic.ttf"
+id = "tanukizamurai"
+
+[training]
+characters = "あいうえおかきくけこさしすせそたちつてとなにぬねのよるアケシヌリカツトロ"
+holdout = "おきそぬアヌリ"
+seed = 2026
+resolution = 112
+fit_iterations = 10
+jobs = 2
+
+[generation]
+variants = 3
+strength = 0.70
+
+[output]
+path = "runs/smoke"

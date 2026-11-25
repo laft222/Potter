@@ -1,0 +1,306 @@
+{
+  "林": [
+    {
+      "part": "木",
+      "width": 0.47706556569366193,
+      "height": 0.3468404693905292,
+      "source": {
+        "route": "component",
+        "sample": "jawild/93/37",
+        "writer": "jawild_8",
+        "character": "核",
+        "source_node": "kvg:06838-g1",
+        "writer_distinct_characters": 5,
+        "neighbor_count": 43,
+        "policy": "conditional",
+        "native_aspect": 0.3815817290502938
+      }
+    },
+    {
+      "part": "木",
+      "width": 0.6129344343063381,
+      "height": 0.3073649001836948,
+      "source": {
+        "route": "component",
+        "sample": "jawild/93/37",
+        "writer": "jawild_8",
+        "character": "核",
+        "source_node": "kvg:06838-g1",
+        "writer_distinct_characters": 5,
+        "neighbor_count": 43,
+        "policy": "conditional",
+        "native_aspect": 0.3839478700675718
+      }
+    }
+  ],
+  "森": [
+    {
+      "part": "木",
+      "width": 0.8093615273822156,
+      "height": 0.397994619541583,
+      "source": {
+        "route": "component",
+        "sample": "jawild/93/39",
+        "writer": "jawild_8",
+        "character": "移",
+        "source_node": "kvg:079fb-g3",
+        "writer_distinct_characters": 5,
+        "neighbor_count": 43,
+        "policy": "conditional",
+        "native_aspect": 0.537128485605616
+      }
+    },
+    {
+      "part": "林",
+      "width": 1.0,
+      "height": 0.6023694761847175,
+      "source": {
+        "route": "decompose"
+      }
+    },
+    {
+      "part": "木",
+      "width": 0.9630668228576081,
+      "height": 0.21800547914464033,
+      "source": {
+        "route": "component",
+        "sample": "jawild/93/37",
+        "writer": "jawild_8",
+        "character": "核",
+        "source_node": "kvg:06838-g1",
+        "writer_distinct_characters": 5,
+        "neighbor_count": 43,
+        "policy": "conditional",
+        "native_aspect": 0.44777679095783895
+      }
+    },
+    {
+      "part": "木",
+      "width": 1.0,
+      "height": 0.15704206329159953,
+      "source": {
+        "route": "component",
+        "sample": "jawild/93/39",
+        "writer": "jawild_8",
+        "character": "移",
+        "source_node": "kvg:079fb-g3",
+        "writer_distinct_characters": 5,
+        "neighbor_count": 43,
+        "policy": "conditional",
+        "native_aspect": 0.4668241542977679
+      }
+    }
+  ],
+  "謝": [
+    {
+      "part": "言",
+      "width": 0.43379187912247213,
+      "height": 0.7706850306787851,
+      "source": {
+        "route": "component",
+        "sample": "jawild/74/103",
+        "writer": "jawild_6",
+        "character": "論",
+        "source_node": "kvg:08ad6-g1",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 7,
+        "policy": "conditional",
+        "native_aspect": 0.38546516194761765
+      }
+    },
+    {
+      "part": "口",
+      "width": 0.5161925488327694,
+      "height": 0.2960287894638485,
+      "source": {}
+    },
+    {
+      "part": "射",
+      "width": 0.6562081208775279,
+      "height": 0.929501506559924,
+      "source": {
+        "route": "decompose"
+      }
+    },
+    {
+      "part": "身",
+      "width": 0.5240241671169396,
+      "height": 1.0,
+      "source": {
+        "route": "decompose"
+      }
+    },
+    {
+      "part": "寸",
+      "width": 0.47560611107132844,
+      "height": 0.7559110835295667,
+      "source": {
+        "route": "component",
+        "sample": "jawild/97/46",
+        "writer": "jawild_5",
+        "character": "特",
+        "source_node": "kvg:07279-g4",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 3,
+        "policy": "conditional",
+        "native_aspect": 1.1421657379085017
+      }
+    }
+  ],
+  "議": [
+    {
+      "part": "言",
+      "width": 0.42227542625562847,
+      "height": 0.6865113810587077,
+      "source": {
+        "route": "component",
+        "sample": "jawild/74/103",
+        "writer": "jawild_6",
+        "character": "論",
+        "source_node": "kvg:08ad6-g1",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 7,
+        "policy": "conditional",
+        "native_aspect": 0.3856374069235856
+      }
+    },
+    {
+      "part": "口",
+      "width": 0.5161925488327694,
+      "height": 0.29602878946384836,
+      "source": {}
+    },
+    {
+      "part": "義",
+      "width": 0.6677245737443716,
+      "height": 1.0,
+      "source": {
+        "route": "decompose"
+      }
+    },
+    {
+      "part": "羊",
+      "width": 0.9126966959536594,
+      "height": 0.4566147546729995,
+      "source": {
+        "route": "component",
+        "sample": "jawild/58/93",
+        "writer": "jawild_6",
+        "character": "様",
+        "source_node": "kvg:069d8-g3",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 4,
+        "policy": "conditional",
+        "native_aspect": 0.969993404970862
+      }
+    },
+    {
+      "part": "䒑",
+      "width": 0.6408336325754175,
+      "height": 0.488307500954285,
+      "source": {}
+    },
+    {
+      "part": "我",
+      "width": 1.0,
+      "height": 0.624346124516868,
+      "source": {
+        "route": "decompose"
+      }
+    },
+    {
+      "part": "丿",
+      "width": 0.25513669008540546,
+      "height": 0.2795797882751434,
+      "source": {
+        "route": "component",
+        "sample": "jawild/68/20",
+        "writer": "jawild_8",
+        "character": "属",
+        "source_node": "kvg:05c5e-g3",
+        "writer_distinct_characters": 10,
+        "neighbor_count": 147,
+        "policy": "conditional",
+        "native_aspect": 1.5560045382550547
+      }
+    },
+    {
+      "part": "戈",
+      "width": 0.4747405583280001,
+      "height": 0.17952502187201919,
+      "source": {
+        "route": "component",
+        "sample": "jawild/80/1",
+        "writer": "jawild_4",
+        "character": "臓",
+        "source_node": "kvg:081d3-g6",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 6,
+        "policy": "conditional",
+        "native_aspect": 5.653535850038701
+      }
+    },
+    {
+      "part": "弋",
+      "width": 1.0,
+      "height": 1.0,
+      "source": {}
+    },
+    {
+      "part": "亅",
+      "width": 0.2692525010587848,
+      "height": 0.3406612622805393,
+      "source": {
+        "route": "component",
+        "sample": "jawild/41/66",
+        "writer": "jawild_6",
+        "character": "変",
+        "source_node": "kvg:05909-g5",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 6,
+        "policy": "conditional",
+        "native_aspect": 0.20532842253250025
+      }
+    },
+    {
+      "part": "戈",
+      "width": 0.5903489474728855,
+      "height": 0.41807058177167555,
+      "source": {
+        "route": "component",
+        "sample": "jawild/116/8",
+        "writer": "jawild_5",
+        "character": "域",
+        "source_node": "kvg:057df-g7",
+        "writer_distinct_characters": 0,
+        "neighbor_count": 6,
+        "policy": "conditional",
+        "native_aspect": 0.5215603283421951
+      }
+    },
+    {
+      "part": "弋",
+      "width": 0.32978385762377793,
+      "height": 0.24170555311420477,
+      "source": {}
+    },
+    {
+      "part": "丿",
+      "width": 0.34770865301477827,
+      "height": 0.3719708362400377,
+      "source": {}
+    },
+    {
+      "part": "弋",
+      "width": 0.42170830203232423,
+      "height": 0.17411460904112486,
+      "source": {}
+    },
+    {
+      "part": "丶",
+      "width": 1.0,
+      "height": 1.0,
+      "source": {}
+    }
+  ]
+}

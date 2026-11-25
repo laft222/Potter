@@ -1,0 +1,74 @@
+[experiment]
+base = "experiment.toml"
+output = "runs/phase1.2"
+seed = 12026
+jobs = 2
+resolution = 144
+iterations = 15
+min_confidence = 0.48
+evaluation_writers = ["mikachan", "tekitou", "tegomin", "tanuki", "yuji"]
+final_writers = ["tegomin", "yuji"]
+adaptation_budgets = [0, 4, 12, 24]
+deployment_writer = "tegomin"
+deployment_budget = 24
+
+[[writers]]
+id = "tanuki"
+name = "たぬき油性マジック"
+font = "data/TanukiMagic.ttf"
+sha256 = "e4a1be7078036ba7482b1102e0a720f4e2848716f6a4862607a2c69d44d43278"
+source = "https://tanukifont.com/tanuki-permanent-marker/"
+license = "Tanuki Permanent Marker 1.22 terms"
+license_url = "https://tanukifont.com/fonts-user-policy/tanukimagic-readme-txt/"
+origin = "Paper permanent marker handwriting by Tanukizamurai, scanned"
+phase11_targets = "runs/phase1.1/marker/targets"
+
+[[writers]]
+id = "mikachan"
+name = "みかちゃん"
+font = "data/Mikachan-Regular.ttf"
+sha256 = "a9b6d6fa3312780e479df81fae9e1ef9a3ba86500f95b3745a8a119e4e9db718"
+source = "https://forest.watch.impress.co.jp/article/2003/01/23/whocreate14.html"
+license = "Mikachan custom terms"
+license_url = "https://www.kanji-free-font-gallery.com/mikachan/"
+origin = "Scanned handwriting by Mikachan, described as ballpoint"
+phase11_targets = "runs/phase1.1/ballpoint/targets"
+
+[[writers]]
+id = "tekitou"
+name = "適当ポエム"
+font = "data/phase1.2/TekitouPoem.ttf"
+sha256 = "84fa79a9330b48bf4806253f4915a62c325fbb36fec10891d946a0ba554d37a1"
+download = "https://raw.githubusercontent.com/Hagi42/TekitouPoem-Font/3b35489449ea5625e51de75f78ca50a9ede8f4d1/TekitouPoem.ttf"
+source = "https://github.com/Hagi42/TekitouPoem-Font/tree/3b35489449ea5625e51de75f78ca50a9ede8f4d1"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/Hagi42/TekitouPoem-Font/3b35489449ea5625e51de75f78ca50a9ede8f4d1/OFL.txt"
+license_file = "data/phase1.2/TekitouPoem-OFL.txt"
+license_sha256 = "05fccabc815637f32cfa32d25c9bba2e6230810358bea3f42df7ec781ce844da"
+origin = "Naturally pen-written samples from a single person, documented by the creator"
+
+[[writers]]
+id = "tegomin"
+name = "New Tegomin"
+font = "data/phase1.2/NewTegomin-Regular.ttf"
+sha256 = "cdf03ac7d8f2ee6f96f7547ce525db04257df574fb9b2e941c9b8d1c979cb027"
+download = "https://raw.githubusercontent.com/nagamaki008/NewTegomin/9d26cf25b8831ea3a600e740dd6ecafb89409159/fonts/ttf/NewTegomin-Regular.ttf"
+source = "https://github.com/nagamaki008/NewTegomin/tree/9d26cf25b8831ea3a600e740dd6ecafb89409159"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/nagamaki008/NewTegomin/9d26cf25b8831ea3a600e740dd6ecafb89409159/OFL.txt"
+license_file = "data/phase1.2/NewTegomin-OFL.txt"
+license_sha256 = "448df04b698cb1101857b61c7d1b4187beb59d3a0fb5edbd834d308758cda95e"
+origin = "Handwritten Mincho letterforms on a 5 mm grid with digital refinement"
+
+[[writers]]
+id = "yuji"
+name = "Yuji Syuku"
+font = "data/phase1.2/YujiSyuku-Regular.ttf"
+sha256 = "82728ebafc8c97391e2dab633414a806f344b8e4e2227d307179f07b548fca61"
+download = "https://raw.githubusercontent.com/google/fonts/f6a4e8a8247cd8382551b8c2926fae6b650df6f0/ofl/yujisyuku/YujiSyuku-Regular.ttf"
+source = "https://github.com/Kinutafontfactory/Yuji"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/google/fonts/f6a4e8a8247cd8382551b8c2926fae6b650df6f0/ofl/yujisyuku/OFL.txt"
+license_file = "data/phase1.2/YujiSyuku-OFL.txt"
+license_sha256 = "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256"
+origin = "Digitized handwriting of calligrapher Yuji Kataoka"

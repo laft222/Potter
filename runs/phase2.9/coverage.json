@@ -1,0 +1,28 @@
+{
+  "audited": 2136,
+  "component_labels": 1002,
+  "component_roles": 1650,
+  "seen_labels_before": 233,
+  "seen_labels_after": 319,
+  "seen_roles_before": 312,
+  "seen_roles_after": 442,
+  "repeat_writer_roles": 132,
+  "structure_totals": {
+    "a_added_crossings": 537,
+    "a_missing_relations": 276,
+    "a_added_self_crossings": 0,
+    "a_missing_strokes": 0,
+    "a_fallback_strokes": 0,
+    "e_added_crossings": 6983,
+    "e_missing_relations": 2712,
+    "e_added_self_crossings": 16,
+    "e_missing_strokes": 0,
+    "e_fallback_strokes": 88,
+    "f_added_crossings": 408,
+    "f_missing_relations": 364,
+    "f_added_self_crossings": 0,
+    "f_missing_strokes": 0,
+    "f_fallback_strokes": 88
+  },
+  "f_full_fallback": 801
+}

@@ -1,0 +1,25 @@
+[reference]
+path = "data/kanjivg.zip"
+
+[writer]
+preset = "tanuki"
+path = "data/TanukiMagic.ttf"
+id = "tanukizamurai"
+em = 100
+baseline = 92
+
+[training]
+characters = "kana"
+holdout_fraction = 0.22
+seed = 2026
+resolution = 144
+fit_iterations = 15
+min_confidence = 0.28
+jobs = 2
+
+[generation]
+variants = 4
+strength = 0.70
+
+[output]
+path = "runs/phase1"

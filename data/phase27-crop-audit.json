@@ -1,0 +1,549 @@
+{
+  "method": "Manual review of the Phase 2.7 paper query crop plus its transcript label. Keep crops with a legible matching glyph and usable whole-ink boundaries. Exclude adjacent-glyph substitutions, unclear or substantively clipped crops. Audit is applied to evaluation only, not model fitting.",
+  "decisions": {
+    "strict": {
+      "handwriting_029": {
+        "3": {
+          "character": "会",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": true
+        }
+      },
+      "handwriting_030": {
+        "3": {
+          "character": "会",
+          "accepted": false
+        },
+        "7": {
+          "character": "後",
+          "accepted": false
+        },
+        "9": {
+          "character": "時",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": true
+        },
+        "27": {
+          "character": "置",
+          "accepted": true
+        },
+        "30": {
+          "character": "く",
+          "accepted": true
+        }
+      },
+      "handwriting_031": {
+        "3": {
+          "character": "会",
+          "accepted": false
+        },
+        "9": {
+          "character": "時",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        }
+      },
+      "handwriting_032": {
+        "3": {
+          "character": "会",
+          "accepted": false
+        },
+        "9": {
+          "character": "時",
+          "accepted": false
+        },
+        "27": {
+          "character": "置",
+          "accepted": false
+        }
+      },
+      "handwriting_033": {
+        "7": {
+          "character": "後",
+          "accepted": true
+        },
+        "9": {
+          "character": "時",
+          "accepted": true
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "18": {
+          "character": "コ",
+          "accepted": false
+        },
+        "24": {
+          "character": "受",
+          "accepted": true
+        },
+        "27": {
+          "character": "置",
+          "accepted": true
+        },
+        "30": {
+          "character": "く",
+          "accepted": true
+        }
+      },
+      "handwriting_034": {
+        "3": {
+          "character": "会",
+          "accepted": true
+        },
+        "7": {
+          "character": "後",
+          "accepted": true
+        },
+        "9": {
+          "character": "時",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "24": {
+          "character": "受",
+          "accepted": false
+        }
+      },
+      "handwriting_035": {
+        "3": {
+          "character": "会",
+          "accepted": true
+        },
+        "7": {
+          "character": "後",
+          "accepted": false
+        },
+        "30": {
+          "character": "く",
+          "accepted": true
+        }
+      },
+      "handwriting_036": {
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "24": {
+          "character": "受",
+          "accepted": true
+        },
+        "27": {
+          "character": "置",
+          "accepted": true
+        }
+      },
+      "handwriting_046": {
+        "7": {
+          "character": "後",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "27": {
+          "character": "置",
+          "accepted": false
+        }
+      },
+      "handwriting_047": {
+        "3": {
+          "character": "会",
+          "accepted": true
+        },
+        "7": {
+          "character": "後",
+          "accepted": false
+        },
+        "9": {
+          "character": "時",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "24": {
+          "character": "受",
+          "accepted": false
+        }
+      },
+      "handwriting_048": {
+        "3": {
+          "character": "会",
+          "accepted": false
+        },
+        "15": {
+          "character": "資",
+          "accepted": false
+        },
+        "27": {
+          "character": "置",
+          "accepted": false
+        }
+      }
+    },
+    "seen": {
+      "handwriting_029": {
+        "4": {
+          "character": "議",
+          "accepted": true
+        },
+        "26": {
+          "character": "に",
+          "accepted": true
+        },
+        "28": {
+          "character": "い",
+          "accepted": true
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_030": {
+        "4": {
+          "character": "議",
+          "accepted": false
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "21": {
+          "character": "し",
+          "accepted": true
+        },
+        "26": {
+          "character": "に",
+          "accepted": true
+        },
+        "29": {
+          "character": "て",
+          "accepted": true
+        },
+        "31": {
+          "character": "だ",
+          "accepted": false
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_031": {
+        "1": {
+          "character": "日",
+          "accepted": false
+        },
+        "4": {
+          "character": "議",
+          "accepted": false
+        },
+        "26": {
+          "character": "に",
+          "accepted": false
+        },
+        "28": {
+          "character": "い",
+          "accepted": true
+        },
+        "29": {
+          "character": "て",
+          "accepted": true
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_032": {
+        "4": {
+          "character": "議",
+          "accepted": false
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        }
+      },
+      "handwriting_033": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": true
+        },
+        "5": {
+          "character": "は",
+          "accepted": true
+        },
+        "6": {
+          "character": "午",
+          "accepted": true
+        },
+        "10": {
+          "character": "か",
+          "accepted": true
+        },
+        "11": {
+          "character": "ら",
+          "accepted": true
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "22": {
+          "character": "て",
+          "accepted": true
+        },
+        "25": {
+          "character": "付",
+          "accepted": true
+        },
+        "26": {
+          "character": "に",
+          "accepted": true
+        },
+        "28": {
+          "character": "い",
+          "accepted": true
+        },
+        "29": {
+          "character": "て",
+          "accepted": true
+        },
+        "31": {
+          "character": "だ",
+          "accepted": true
+        },
+        "32": {
+          "character": "さ",
+          "accepted": false
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_034": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "2": {
+          "character": "の",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": true
+        },
+        "6": {
+          "character": "午",
+          "accepted": true
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "31": {
+          "character": "だ",
+          "accepted": false
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_035": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "2": {
+          "character": "の",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": true
+        },
+        "5": {
+          "character": "は",
+          "accepted": true
+        },
+        "10": {
+          "character": "か",
+          "accepted": true
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "26": {
+          "character": "に",
+          "accepted": true
+        },
+        "28": {
+          "character": "い",
+          "accepted": true
+        },
+        "31": {
+          "character": "だ",
+          "accepted": true
+        },
+        "32": {
+          "character": "さ",
+          "accepted": true
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_036": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": true
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "21": {
+          "character": "し",
+          "accepted": true
+        },
+        "22": {
+          "character": "て",
+          "accepted": true
+        },
+        "25": {
+          "character": "付",
+          "accepted": true
+        },
+        "26": {
+          "character": "に",
+          "accepted": true
+        },
+        "28": {
+          "character": "い",
+          "accepted": true
+        },
+        "31": {
+          "character": "だ",
+          "accepted": true
+        },
+        "32": {
+          "character": "さ",
+          "accepted": true
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_046": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "31": {
+          "character": "だ",
+          "accepted": true
+        },
+        "32": {
+          "character": "さ",
+          "accepted": true
+        },
+        "33": {
+          "character": "い",
+          "accepted": true
+        }
+      },
+      "handwriting_047": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "1": {
+          "character": "日",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": false
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        },
+        "31": {
+          "character": "だ",
+          "accepted": false
+        }
+      },
+      "handwriting_048": {
+        "0": {
+          "character": "明",
+          "accepted": true
+        },
+        "4": {
+          "character": "議",
+          "accepted": false
+        },
+        "16": {
+          "character": "料",
+          "accepted": false
+        }
+      }
+    }
+  }
+}

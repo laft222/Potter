@@ -1,0 +1,11 @@
+[study]
+output = "runs/phase2.5"
+phase21 = "phase21.toml"
+phase24 = "runs/phase2.4"
+mark_annotations = "data/phase25-mark-annotations.json"
+writers = ["handwriting_006", "handwriting_011", "handwriting_012"]
+seed = 22526
+letter = "先日はお時間をいただき、ありがとうございました。\nまたお会いできる日を楽しみにしています。"
+daily = "午後に駅で待ち合わせましょう。\nお茶とパンを持っていきます。"
+marks = "風が吹くなかで、ぱっと見えた赤い花。\nピアノがぽろんと響き、窓辺でぶどうを食べた。"
+mixed = "14:30にRoom Aで会いましょう。\n資料は2枚 (A4) です。"

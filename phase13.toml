@@ -1,0 +1,33 @@
+[letters]
+previous = "phase12.toml"
+output = "runs/phase1.3"
+default_writer = "klee"
+compare_writers = ["klee", "mikachan", "tegomin", "tekitou", "yomogi", "tanuki"]
+support_count = 24
+seed = 13026
+
+[[fonts]]
+id = "klee"
+name = "Klee One"
+font = "data/phase1.3/KleeOne-Regular.ttf"
+sha256 = "bf4063f030cc2ae6adf0a11424a1888e5c0eb4438f1f6d02f52294af868e9b3a"
+source = "https://github.com/fontworks-fonts/Klee/tree/8b0532731b63ad8a445ca341d8d7d941079b83ab"
+origin = "Fontworks describes the source as handwriting by pencil or pen; printable outline font."
+download = "https://raw.githubusercontent.com/google/fonts/a881eac792f94326957e5796541b99ac9e434a52/ofl/kleeone/KleeOne-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/google/fonts/a881eac792f94326957e5796541b99ac9e434a52/ofl/kleeone/OFL.txt"
+license_file = "data/phase1.3/KleeOne-OFL.txt"
+license_sha256 = "e376b0df8e8a2345a9533db6f0a5333a1107975569ad9d1973a7ee557161ca38"
+
+[[fonts]]
+id = "yomogi"
+name = "Yomogi"
+font = "data/phase1.3/Yomogi-Regular.ttf"
+sha256 = "ec280f473a03187292905618f24fdb08a6dcbf8620b52637e3b589fe745259b9"
+source = "https://github.com/satsuyako/YomogiFont/tree/ver3.00"
+origin = "Light handwritten-style font by satsuyako. Exact pen and acquisition process not confirmed."
+download = "https://raw.githubusercontent.com/google/fonts/8de12991cb22b33603aa3131bb2c124131b5b236/ofl/yomogi/Yomogi-Regular.ttf"
+license = "OFL-1.1"
+license_url = "https://raw.githubusercontent.com/google/fonts/8de12991cb22b33603aa3131bb2c124131b5b236/ofl/yomogi/OFL.txt"
+license_file = "data/phase1.3/Yomogi-OFL.txt"
+license_sha256 = "bc0330d5973ab1f200553f51b4cb4ef11b81187fdcd0249f7f83992726c02a48"

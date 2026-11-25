@@ -1,0 +1,14 @@
+[kanji]
+source = "phase14.toml"
+characters = "data/phase2/joyo.txt"
+characters_sha256 = "46b07d50378f7dac1e947781c3b3f8ce20783ec0396b0ae14141c20991d8375e"
+output = "runs/phase2"
+primary = "klee"
+external_writers = ["tekitou", "tegomin"]
+extra_samples_per_writer = 560
+validation_count = 128
+test_count = 224
+budgets = [50, 100, 300, 1000, "all"]
+confidence = 0.46
+seed = 22026
+jobs = 3

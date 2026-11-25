@@ -1,0 +1,30 @@
+[experiment]
+source = "phase2.toml"
+output = "runs/phase2.1"
+seed = 22126
+
+[presets.legacy]
+variation = 0.46
+
+[presets.precise]
+variation = 0.32
+neatness = 1.0
+pressure_variation = 0.55
+
+[presets.natural]
+variation = 1.0
+
+[presets.relaxed]
+variation = 1.55
+correlation = 0.62
+
+[presets.expressive]
+variation = 2.6
+stroke_variation = 1.25
+aspect_variation = 1.3
+spacing_variation = 1.25
+
+[presets.faithful]
+variation = 0.65
+neatness = 0.0
+component_variation = 0.75

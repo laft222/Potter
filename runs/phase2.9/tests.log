@@ -1,0 +1,90 @@
+test_family_holdout_and_support_selection_do_not_mix_scripts_or_marks (test_phase12.Phase12Tests.test_family_holdout_and_support_selection_do_not_mix_scripts_or_marks) ... ok
+test_guard_is_deterministic_and_kana_document_exports_pen_states (test_phase12.Phase12Tests.test_guard_is_deterministic_and_kana_document_exports_pen_states) ... ok
+test_neural_gradient_for_dense_and_two_graph_relations (test_phase12.Phase12Tests.test_neural_gradient_for_dense_and_two_graph_relations) ... ok
+test_observed_pen_import_and_repeat_variation (test_phase12.Phase12Tests.test_observed_pen_import_and_repeat_variation) ... ok
+test_piecewise_spline_preserves_reference_and_displacement_knots (test_phase12.Phase12Tests.test_piecewise_spline_preserves_reference_and_displacement_knots) ... ok
+test_writer_adapts_translation_on_character_outside_support (test_phase12.Phase12Tests.test_writer_adapts_translation_on_character_outside_support) ... ok
+test_existing_output_dirs_are_protected (test_phase13.LetterTests.test_existing_output_dirs_are_protected) ... ok
+test_ink_changes_rendering_and_keeps_strokes_and_pen_events (test_phase13.LetterTests.test_ink_changes_rendering_and_keeps_strokes_and_pen_events) ... ok
+test_knot_insertion_and_smoothing_keep_endpoints_and_seams (test_phase13.LetterTests.test_knot_insertion_and_smoothing_keep_endpoints_and_seams) ... ok
+test_missing_outline_selects_a_valid_ordered_candidate (test_phase13.LetterTests.test_missing_outline_selects_a_valid_ordered_candidate) ... ok
+test_varied_letters_are_repeatable_safe_and_keep_whitespace (test_phase13.LetterTests.test_varied_letters_are_repeatable_safe_and_keep_whitespace) ... ok
+test_character_path_with_a_hook_differs_from_stop (test_phase14.MotionTests.test_character_path_with_a_hook_differs_from_stop) ... ok
+test_curve_split_checks_chord_allowance_and_endpoint_positions (test_phase14.MotionTests.test_curve_split_checks_chord_allowance_and_endpoint_positions) ... ok
+test_geometry_gives_stop_and_sweep_and_order_preserving_endpoint_adjustment (test_phase14.MotionTests.test_geometry_gives_stop_and_sweep_and_order_preserving_endpoint_adjustment) ... ok
+test_machine_bounds_continuity_and_holder_response (test_phase14.MotionTests.test_machine_bounds_continuity_and_holder_response) ... ok
+test_modes_keep_ink_and_timing_ablation_and_renderer_data_separate (test_phase14.MotionTests.test_modes_keep_ink_and_timing_ablation_and_renderer_data_separate) ... ok
+test_phase14_cannot_write_into_previous_runs (test_phase14.MotionTests.test_phase14_cannot_write_into_previous_runs) ... ok
+test_short_stroke_velocity_satisfies_energy_both_directions (test_phase14.MotionTests.test_short_stroke_velocity_satisfies_energy_both_directions) ... ok
+test_component_alias_preserves_two_distinct_placement_instances (test_phase2.KanjiTests.test_component_alias_preserves_two_distinct_placement_instances) ... ok
+test_mixed_document_adapter_preserves_stroke_ids_for_motion (test_phase2.KanjiTests.test_mixed_document_adapter_preserves_stroke_ids_for_motion) ... ok
+test_seeded_hierarchical_variants_keep_curve_and_crossing_order (test_phase2.KanjiTests.test_seeded_hierarchical_variants_keep_curve_and_crossing_order) ... ok
+test_train_and_holdout_assignments_are_disjoint (test_phase2.KanjiTests.test_train_and_holdout_assignments_are_disjoint) ... ok
+test_unseen_generator_does_not_open_training_fit_in_fitted_mode (test_phase2.KanjiTests.test_unseen_generator_does_not_open_training_fit_in_fitted_mode) ... ok
+test_unseen_glyph_uses_component_transfer_without_fitted_labels (test_phase2.KanjiTests.test_unseen_glyph_uses_component_transfer_without_fitted_labels) ... ok
+test_correlated_context_is_seeded_and_increases_neighbor_correlation (test_phase21.HierarchicalVariationTests.test_correlated_context_is_seeded_and_increases_neighbor_correlation) ... ok
+test_frozen_phase2_repeated_letter_is_preserved (test_phase21.HierarchicalVariationTests.test_frozen_phase2_repeated_letter_is_preserved) ... ok
+test_motion_controls_change_speed_and_force_on_same_curve (test_phase21.HierarchicalVariationTests.test_motion_controls_change_speed_and_force_on_same_curve) ... ok
+test_smooth_field_and_local_repair_preserve_unaffected_stroke (test_phase21.HierarchicalVariationTests.test_smooth_field_and_local_repair_preserve_unaffected_stroke) ... ok
+test_zero_and_legacy_delegate_without_geometric_changes (test_phase21.HierarchicalVariationTests.test_zero_and_legacy_delegate_without_geometric_changes) ... ok
+test_frozen_coordinates_and_isolated_evaluation (test_phase22.Phase22Tests.test_frozen_coordinates_and_isolated_evaluation) ... ok
+test_input_rejects_path_and_bad_control (test_phase22.Phase22Tests.test_input_rejects_path_and_bad_control) ... ok
+test_pure_svg_is_opaque_black_vector_on_white (test_phase22.Phase22Tests.test_pure_svg_is_opaque_black_vector_on_white) ... ok
+test_absolute_positions_pen_lifts_and_eos (test_phase23.Phase23Tests.test_absolute_positions_pen_lifts_and_eos) ... ok
+test_nested_training_never_uses_query_character_or_kana_family (test_phase23.Phase23Tests.test_nested_training_never_uses_query_character_or_kana_family) ... ok
+test_polyline_cubics_are_exact_and_non_degenerate (test_phase23.Phase23Tests.test_polyline_cubics_are_exact_and_non_degenerate) ... ok
+test_unequal_count_and_order_get_separate_scores (test_phase23.Phase23Tests.test_unequal_count_and_order_get_separate_scores) ... ok
+test_line_alignment_keeps_ocr_and_label_correction_separate (test_phase24.Phase24Tests.test_line_alignment_keeps_ocr_and_label_correction_separate) ... ok
+test_segmentation_keeps_accent_with_character_and_respects_vertical_axis (test_phase24.Phase24Tests.test_segmentation_keeps_accent_with_character_and_respects_vertical_axis) ... ok
+test_zero_style_and_unknown_generation (test_phase24.Phase24Tests.test_zero_style_and_unknown_generation) ... ok
+test_optical_gap_is_translation_equivariant (test_phase25.DocumentGeometry.test_optical_gap_is_translation_equivariant) ... ok
+test_dakuten_changes_only_marks_and_handakuten_keeps_seam (test_phase25.WriterComposition.test_dakuten_changes_only_marks_and_handakuten_keeps_seam) ... ok
+test_geometry_decomposition_reconstructs_displacement (test_phase25.WriterComposition.test_geometry_decomposition_reconstructs_displacement) ... ok
+test_legacy_zero_strength_keeps_full_document (test_phase25.WriterComposition.test_legacy_zero_strength_keeps_full_document) ... ok
+test_vertical_motion_and_output_provenance (test_phase25.WriterComposition.test_vertical_motion_and_output_provenance) ... ok
+test_weights_are_independent_and_validated (test_phase25.WriterComposition.test_weights_are_independent_and_validated) ... ok
+test_reference_corner_is_left_intact (test_phase26.CurveRepair.test_reference_corner_is_left_intact) ... ok
+test_small_reference_free_fold_is_reduced_with_fixed_ends (test_phase26.CurveRepair.test_small_reference_free_fold_is_reduced_with_fixed_ends) ... ok
+test_wrapping_keeps_text_and_uses_punctuation_boundaries (test_phase26.CurveRepair.test_wrapping_keeps_text_and_uses_punctuation_boundaries) ... ok
+test_legacy_routes_to_unmodified_composer (test_phase26.ExhibitionTests.test_legacy_routes_to_unmodified_composer) ... ok
+test_refinement_is_repeatable_and_preserves_pen_events (test_phase26.ExhibitionTests.test_refinement_is_repeatable_and_preserves_pen_events) ... ok
+test_writer_and_character_holdouts_excluded_from_profiles (test_phase26.ExhibitionTests.test_writer_and_character_holdouts_excluded_from_profiles) ... ok
+test_reestimate_follows_observed_off_axis_ink (test_phase27.MethodTests.test_reestimate_follows_observed_off_axis_ink) ... ok
+test_uniform_normalization_preserves_shape (test_phase27.MethodTests.test_uniform_normalization_preserves_shape) ... ok
+test_direct_trajectory_keeps_changed_stroke_counts (test_phase27.WorkshopTests.test_direct_trajectory_keeps_changed_stroke_counts) ... ok
+test_observed_recombined_and_hybrid_return_independent_documents (test_phase27.WorkshopTests.test_observed_recombined_and_hybrid_return_independent_documents) ... ok
+test_split_and_original_inverse_frame (test_phase27.WorkshopTests.test_split_and_original_inverse_frame) ... ok
+test_layout_is_relative_to_parent (test_phase28.Phase28Tests.test_layout_is_relative_to_parent) ... ok
+test_method_selection_and_topology_guard (test_phase28.Phase28Tests.test_method_selection_and_topology_guard) ... ok
+test_mixed_documents_preserve_kana_pen_order_and_motion (test_phase28.Phase28Tests.test_mixed_documents_preserve_kana_pen_order_and_motion) ... ok
+test_nested_components_preserve_stroke_identity (test_phase28.Phase28Tests.test_nested_components_preserve_stroke_identity) ... ok
+test_queries_and_audit_never_enter_fit (test_phase28.Phase28Tests.test_queries_and_audit_never_enter_fit) ... ok
+test_siblings_share_the_parent_axis (test_phase29.AllocationTests.test_siblings_share_the_parent_axis) ... ok
+test_component_donor_never_uses_the_target_glyph (test_phase29.TransferTests.test_component_donor_never_uses_the_target_glyph) ... ok
+test_hybrid_keeps_topology_and_reuses_motion_and_kana (test_phase29.TransferTests.test_hybrid_keeps_topology_and_reuses_motion_and_kana) ... ok
+test_population_support_and_queries_are_separate (test_phase29.TransferTests.test_population_support_and_queries_are_separate) ... ok
+test_zero_anchor_uses_structure_and_training_poses (test_phase29.TransferTests.test_zero_anchor_uses_structure_and_training_poses) ... ok
+test_centerline_metrics_distinguish_translation_direction_and_crossings (test_plotter.GeometryTests.test_centerline_metrics_distinguish_translation_direction_and_crossings) ... ok
+test_pen_events_and_reference_provenance (test_plotter.GeometryTests.test_pen_events_and_reference_provenance) ... ok
+test_split_groups_voicing_small_kana_and_cmap_aliases (test_plotter.GeometryTests.test_split_groups_voicing_small_kana_and_cmap_aliases) ... ok
+test_svg_hierarchy_order_and_exact_deformation (test_plotter.GeometryTests.test_svg_hierarchy_order_and_exact_deformation) ... ok
+test_synthetic_recovery_and_width_invariance (test_plotter.GeometryTests.test_synthetic_recovery_and_width_invariance) ... ok
+test_heldout_is_unread_by_alignment_and_can_be_generated_without_font (test_plotter.PipelineTests.test_heldout_is_unread_by_alignment_and_can_be_generated_without_font) ... 2026-11-25 10:47:35,519 INFO plotter.pipeline Prepared 4 training and 2 held-out glyphs, 1 unavailable
+2026-11-25 10:47:35,636 INFO plotter.pipeline Finished alignment for 4 training glyphs
+2026-11-25 10:47:35,649 INFO plotter.model Learned statistical stages and hybrid from 4 glyphs and 4 strokes
+2026-11-25 10:47:35,650 INFO plotter.cli Saved model /tmp/tmpv4_sjamc/run/model.json
+2026-11-25 10:47:35,979 INFO plotter.cli Exported 3 glyph trajectories to /tmp/tmpv4_sjamc/first
+2026-11-25 10:47:35,996 INFO plotter.cli Exported 3 glyph trajectories to /tmp/tmpv4_sjamc/second
+ok
+test_open_type_cff_and_reference_store (test_plotter.PipelineTests.test_open_type_cff_and_reference_store) ... ok
+test_phase11_saved_targets_separate_training_and_evaluation (test_plotter.PipelineTests.test_phase11_saved_targets_separate_training_and_evaluation) ... 2026-11-25 10:47:36,017 INFO plotter.pipeline Prepared 4 training and 2 held-out glyphs, 1 unavailable
+2026-11-25 10:47:36,086 INFO plotter.stroke_data Estimated train strokes: 4 accepted, 0 low confidence, 0 failed
+2026-11-25 10:47:36,087 INFO plotter.stroke_data Estimated heldout strokes: 2 accepted, 0 low confidence, 0 failed
+2026-11-25 10:47:36,101 INFO plotter.model Learned statistical stages and hybrid from 4 glyphs and 4 strokes
+2026-11-25 10:47:36,254 INFO plotter.stroke_evaluate Evaluated 2 held-out glyphs with /tmp/tmpq72dndth/phase11/geometry/model.json
+ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 92.057s
+
+OK

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>筆跡スタジオ | Plotter</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/phase26.js"></script><script defer src="/phase27.js"></script><script defer src="/phase28.js"></script></head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">✎</span><div><strong>Plotter</strong><span> 筆跡スタジオ</span></div></div><span class="tag"><i></i> ローカル検証</span></header>
+<main>
+<section class="intro"><div><h1>筆跡を、筆画から見る。</h1><p>生成した座標、筆順、運筆を同じ画面で確かめる。</p></div><span class="phase">Phase 2.2</span></section>
+<nav class="tabs" aria-label="展示画面">
+<button data-tab="studio" class="selected">生成スタジオ</button><button data-tab="repeat">反復筆記</button>
+<button data-tab="few">未学習文字</button><button data-tab="transfer">筆跡転移</button>
+<button data-tab="hierarchy">階層の変形</button><button data-tab="motion">運筆シミュレーション</button>
+<button data-tab="research">実験結果</button><button data-tab="comparison">モデル比較</button><button data-tab="image-style" hidden>画像から学習</button><button data-tab="composition" hidden>筆跡合成</button><button data-tab="exhibit" hidden>筆跡展示</button><button data-tab="stroke-study" hidden>実筆跡比較</button><button data-tab="kanji-parts" hidden>漢字の部品</button><button data-tab="component-style" hidden>部品の筆跡</button></nav>
+<div id="workspace" aria-busy="true"></div>
+</main>
+</body>
+</html>

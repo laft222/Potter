@@ -1,0 +1,7462 @@
+{
+  "samples": {
+    "fit": [
+      {
+        "sample": "jawild/29/0",
+        "writer": "jawild_4",
+        "character": "光",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/1",
+        "writer": "jawild_4",
+        "character": "源",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/2",
+        "writer": "jawild_4",
+        "character": "波",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/3",
+        "writer": "jawild_4",
+        "character": "長",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/16",
+        "writer": "jawild_4",
+        "character": "幅",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/31",
+        "writer": "jawild_4",
+        "character": "距",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/32",
+        "writer": "jawild_4",
+        "character": "離",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/40",
+        "writer": "jawild_4",
+        "character": "階",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/41",
+        "writer": "jawild_4",
+        "character": "調",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/42",
+        "writer": "jawild_4",
+        "character": "間",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/43",
+        "writer": "jawild_4",
+        "character": "隔",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/53",
+        "writer": "jawild_4",
+        "character": "一",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/54",
+        "writer": "jawild_4",
+        "character": "次",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/55",
+        "writer": "jawild_4",
+        "character": "主",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/56",
+        "writer": "jawild_4",
+        "character": "極",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/57",
+        "writer": "jawild_4",
+        "character": "大",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/59",
+        "writer": "jawild_4",
+        "character": "明",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/60",
+        "writer": "jawild_4",
+        "character": "暗",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/72",
+        "writer": "jawild_4",
+        "character": "千",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/86",
+        "writer": "jawild_4",
+        "character": "渉",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/87",
+        "writer": "jawild_4",
+        "character": "条",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/93",
+        "writer": "jawild_4",
+        "character": "角",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/94",
+        "writer": "jawild_4",
+        "character": "度",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/29/95",
+        "writer": "jawild_4",
+        "character": "約",
+        "page": "29",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/7",
+        "writer": "jawild_6",
+        "character": "黒",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/9",
+        "writer": "jawild_6",
+        "character": "放",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/30",
+        "writer": "jawild_6",
+        "character": "光",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/31",
+        "writer": "jawild_6",
+        "character": "子",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/38",
+        "writer": "jawild_6",
+        "character": "数",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/39",
+        "writer": "jawild_6",
+        "character": "十",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/44",
+        "writer": "jawild_6",
+        "character": "達",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/60",
+        "writer": "jawild_6",
+        "character": "数",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/78",
+        "writer": "jawild_6",
+        "character": "使",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/85",
+        "writer": "jawild_6",
+        "character": "波",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/86",
+        "writer": "jawild_6",
+        "character": "長",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/99",
+        "writer": "jawild_6",
+        "character": "求",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/104",
+        "writer": "jawild_6",
+        "character": "実",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/109",
+        "writer": "jawild_6",
+        "character": "可",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/31/110",
+        "writer": "jawild_6",
+        "character": "能",
+        "page": "31",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/4",
+        "writer": "jawild_2",
+        "character": "御",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/17",
+        "writer": "jawild_2",
+        "character": "応",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/18",
+        "writer": "jawild_2",
+        "character": "答",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/20",
+        "writer": "jawild_2",
+        "character": "過",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/21",
+        "writer": "jawild_2",
+        "character": "渡",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/23",
+        "writer": "jawild_2",
+        "character": "間",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/55",
+        "writer": "jawild_2",
+        "character": "臨",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/56",
+        "writer": "jawild_2",
+        "character": "界",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/57",
+        "writer": "jawild_2",
+        "character": "増",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/58",
+        "writer": "jawild_2",
+        "character": "幅",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/59",
+        "writer": "jawild_2",
+        "character": "率",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/61",
+        "writer": "jawild_2",
+        "character": "振",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/63",
+        "writer": "jawild_2",
+        "character": "周",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/64",
+        "writer": "jawild_2",
+        "character": "期",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/105",
+        "writer": "jawild_2",
+        "character": "次",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/106",
+        "writer": "jawild_2",
+        "character": "系",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/108",
+        "writer": "jawild_2",
+        "character": "十",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/111",
+        "writer": "jawild_2",
+        "character": "追",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/112",
+        "writer": "jawild_2",
+        "character": "従",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/114",
+        "writer": "jawild_2",
+        "character": "得",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/119",
+        "writer": "jawild_2",
+        "character": "安",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/123",
+        "writer": "jawild_2",
+        "character": "制",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/124",
+        "writer": "jawild_2",
+        "character": "御",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/126",
+        "writer": "jawild_2",
+        "character": "期",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/37/127",
+        "writer": "jawild_2",
+        "character": "待",
+        "page": "37",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/0",
+        "writer": "jawild_4",
+        "character": "離",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/1",
+        "writer": "jawild_4",
+        "character": "散",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/6",
+        "writer": "jawild_4",
+        "character": "変",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/7",
+        "writer": "jawild_4",
+        "character": "換",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/9",
+        "writer": "jawild_4",
+        "character": "実",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/10",
+        "writer": "jawild_4",
+        "character": "装",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/13",
+        "writer": "jawild_4",
+        "character": "際",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/15",
+        "writer": "jawild_4",
+        "character": "窓",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/16",
+        "writer": "jawild_4",
+        "character": "関",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/17",
+        "writer": "jawild_4",
+        "character": "数",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/23",
+        "writer": "jawild_4",
+        "character": "窓",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/25",
+        "writer": "jawild_4",
+        "character": "長",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/31",
+        "writer": "jawild_4",
+        "character": "点",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/33",
+        "writer": "jawild_4",
+        "character": "適",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/34",
+        "writer": "jawild_4",
+        "character": "用",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/42",
+        "writer": "jawild_4",
+        "character": "漏",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/45",
+        "writer": "jawild_4",
+        "character": "抑",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/54",
+        "writer": "jawild_4",
+        "character": "能",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/68",
+        "writer": "jawild_4",
+        "character": "音",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/69",
+        "writer": "jawild_4",
+        "character": "声",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/73",
+        "writer": "jawild_4",
+        "character": "基",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/74",
+        "writer": "jawild_4",
+        "character": "本",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/75",
+        "writer": "jawild_4",
+        "character": "的",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/77",
+        "writer": "jawild_4",
+        "character": "処",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/78",
+        "writer": "jawild_4",
+        "character": "理",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/82",
+        "writer": "jawild_4",
+        "character": "広",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/84",
+        "writer": "jawild_4",
+        "character": "利",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/39/85",
+        "writer": "jawild_4",
+        "character": "用",
+        "page": "39",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/0",
+        "writer": "jawild_5",
+        "character": "熱",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/1",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/16",
+        "writer": "jawild_5",
+        "character": "標",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/17",
+        "writer": "jawild_5",
+        "character": "準",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/18",
+        "writer": "jawild_5",
+        "character": "温",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/19",
+        "writer": "jawild_5",
+        "character": "度",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/20",
+        "writer": "jawild_5",
+        "character": "源",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/27",
+        "writer": "jawild_5",
+        "character": "力",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/28",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/29",
+        "writer": "jawild_5",
+        "character": "力",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/35",
+        "writer": "jawild_5",
+        "character": "非",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/36",
+        "writer": "jawild_5",
+        "character": "線",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/38",
+        "writer": "jawild_5",
+        "character": "補",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/39",
+        "writer": "jawild_5",
+        "character": "正",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/41",
+        "writer": "jawild_5",
+        "character": "数",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/43",
+        "writer": "jawild_5",
+        "character": "二",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/44",
+        "writer": "jawild_5",
+        "character": "次",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/46",
+        "writer": "jawild_5",
+        "character": "項",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/47",
+        "writer": "jawild_5",
+        "character": "式",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/49",
+        "writer": "jawild_5",
+        "character": "近",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/53",
+        "writer": "jawild_5",
+        "character": "補",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/54",
+        "writer": "jawild_5",
+        "character": "正",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/57",
+        "writer": "jawild_5",
+        "character": "作",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/58",
+        "writer": "jawild_5",
+        "character": "成",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/65",
+        "writer": "jawild_5",
+        "character": "範",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/66",
+        "writer": "jawild_5",
+        "character": "囲",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/67",
+        "writer": "jawild_5",
+        "character": "全",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/68",
+        "writer": "jawild_5",
+        "character": "体",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/76",
+        "writer": "jawild_5",
+        "character": "以",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/77",
+        "writer": "jawild_5",
+        "character": "内",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/79",
+        "writer": "jawild_5",
+        "character": "精",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/80",
+        "writer": "jawild_5",
+        "character": "度",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/40/82",
+        "writer": "jawild_5",
+        "character": "維",
+        "page": "40",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/0",
+        "writer": "jawild_6",
+        "character": "有",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/1",
+        "writer": "jawild_6",
+        "character": "限",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/2",
+        "writer": "jawild_6",
+        "character": "要",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/3",
+        "writer": "jawild_6",
+        "character": "素",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/4",
+        "writer": "jawild_6",
+        "character": "法",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/7",
+        "writer": "jawild_6",
+        "character": "造",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/11",
+        "writer": "jawild_6",
+        "character": "頻",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/12",
+        "writer": "jawild_6",
+        "character": "繁",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/14",
+        "writer": "jawild_6",
+        "character": "使",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/16",
+        "writer": "jawild_6",
+        "character": "手",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/17",
+        "writer": "jawild_6",
+        "character": "法",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/24",
+        "writer": "jawild_6",
+        "character": "要",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/25",
+        "writer": "jawild_6",
+        "character": "素",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/43",
+        "writer": "jawild_6",
+        "character": "計",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/46",
+        "writer": "jawild_6",
+        "character": "間",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/48",
+        "writer": "jawild_6",
+        "character": "精",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/49",
+        "writer": "jawild_6",
+        "character": "度",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/58",
+        "writer": "jawild_6",
+        "character": "良",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/61",
+        "writer": "jawild_6",
+        "character": "境",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/62",
+        "writer": "jawild_6",
+        "character": "界",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/63",
+        "writer": "jawild_6",
+        "character": "条",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/64",
+        "writer": "jawild_6",
+        "character": "件",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/66",
+        "writer": "jawild_6",
+        "character": "変",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/68",
+        "writer": "jawild_6",
+        "character": "固",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/71",
+        "writer": "jawild_6",
+        "character": "荷",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/72",
+        "writer": "jawild_6",
+        "character": "重",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/76",
+        "writer": "jawild_6",
+        "character": "明",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/85",
+        "writer": "jawild_6",
+        "character": "力",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/41/95",
+        "writer": "jawild_6",
+        "character": "始",
+        "page": "41",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/10",
+        "writer": "jawild_2",
+        "character": "程",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/40",
+        "writer": "jawild_2",
+        "character": "元",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/41",
+        "writer": "jawild_2",
+        "character": "格",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/42",
+        "writer": "jawild_2",
+        "character": "子",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/48",
+        "writer": "jawild_2",
+        "character": "法",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/50",
+        "writer": "jawild_2",
+        "character": "離",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/51",
+        "writer": "jawild_2",
+        "character": "散",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/57",
+        "writer": "jawild_2",
+        "character": "流",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/61",
+        "writer": "jawild_2",
+        "character": "流",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/65",
+        "writer": "jawild_2",
+        "character": "非",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/66",
+        "writer": "jawild_2",
+        "character": "線",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/69",
+        "writer": "jawild_2",
+        "character": "束",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/83",
+        "writer": "jawild_2",
+        "character": "数",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/89",
+        "writer": "jawild_2",
+        "character": "意",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/95",
+        "writer": "jawild_2",
+        "character": "発",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/54/96",
+        "writer": "jawild_2",
+        "character": "散",
+        "page": "54",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/0",
+        "writer": "jawild_5",
+        "character": "免",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/1",
+        "writer": "jawild_5",
+        "character": "疫",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/10",
+        "writer": "jawild_5",
+        "character": "阻",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/11",
+        "writer": "jawild_5",
+        "character": "害",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/12",
+        "writer": "jawild_5",
+        "character": "剤",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/18",
+        "writer": "jawild_5",
+        "character": "受",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/19",
+        "writer": "jawild_5",
+        "character": "容",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/30",
+        "writer": "jawild_5",
+        "character": "活",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/31",
+        "writer": "jawild_5",
+        "character": "性",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/32",
+        "writer": "jawild_5",
+        "character": "化",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/36",
+        "writer": "jawild_5",
+        "character": "低",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/37",
+        "writer": "jawild_5",
+        "character": "下",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/44",
+        "writer": "jawild_5",
+        "character": "腫",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/45",
+        "writer": "jawild_5",
+        "character": "瘍",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/46",
+        "writer": "jawild_5",
+        "character": "特",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/47",
+        "writer": "jawild_5",
+        "character": "異",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/48",
+        "writer": "jawild_5",
+        "character": "的",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/49",
+        "writer": "jawild_5",
+        "character": "反",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/50",
+        "writer": "jawild_5",
+        "character": "応",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/52",
+        "writer": "jawild_5",
+        "character": "増",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/53",
+        "writer": "jawild_5",
+        "character": "幅",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/57",
+        "writer": "jawild_5",
+        "character": "臨",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/58",
+        "writer": "jawild_5",
+        "character": "床",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/59",
+        "writer": "jawild_5",
+        "character": "試",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/63",
+        "writer": "jawild_5",
+        "character": "進",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/64",
+        "writer": "jawild_5",
+        "character": "行",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/65",
+        "writer": "jawild_5",
+        "character": "肺",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/67",
+        "writer": "jawild_5",
+        "character": "患",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/68",
+        "writer": "jawild_5",
+        "character": "者",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/70",
+        "writer": "jawild_5",
+        "character": "全",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/71",
+        "writer": "jawild_5",
+        "character": "生",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/72",
+        "writer": "jawild_5",
+        "character": "存",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/73",
+        "writer": "jawild_5",
+        "character": "期",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/74",
+        "writer": "jawild_5",
+        "character": "間",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/76",
+        "writer": "jawild_5",
+        "character": "中",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/77",
+        "writer": "jawild_5",
+        "character": "央",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/84",
+        "writer": "jawild_5",
+        "character": "延",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/97/85",
+        "writer": "jawild_5",
+        "character": "長",
+        "page": "97",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_001/0",
+        "writer": "handwriting_001",
+        "character": "明",
+        "page": "handwriting_001",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_001/15",
+        "writer": "handwriting_001",
+        "character": "資",
+        "page": "handwriting_001",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_001/16",
+        "writer": "handwriting_001",
+        "character": "料",
+        "page": "handwriting_001",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_001/24",
+        "writer": "handwriting_001",
+        "character": "受",
+        "page": "handwriting_001",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_001/27",
+        "writer": "handwriting_001",
+        "character": "置",
+        "page": "handwriting_001",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/0",
+        "writer": "handwriting_002",
+        "character": "明",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/1",
+        "writer": "handwriting_002",
+        "character": "日",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/3",
+        "writer": "handwriting_002",
+        "character": "会",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/6",
+        "writer": "handwriting_002",
+        "character": "午",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/16",
+        "writer": "handwriting_002",
+        "character": "料",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/24",
+        "writer": "handwriting_002",
+        "character": "受",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_002/27",
+        "writer": "handwriting_002",
+        "character": "置",
+        "page": "handwriting_002",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_003/1",
+        "writer": "handwriting_003",
+        "character": "日",
+        "page": "handwriting_003",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_003/15",
+        "writer": "handwriting_003",
+        "character": "資",
+        "page": "handwriting_003",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_003/16",
+        "writer": "handwriting_003",
+        "character": "料",
+        "page": "handwriting_003",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_003/27",
+        "writer": "handwriting_003",
+        "character": "置",
+        "page": "handwriting_003",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/0",
+        "writer": "handwriting_004",
+        "character": "明",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/1",
+        "writer": "handwriting_004",
+        "character": "日",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/3",
+        "writer": "handwriting_004",
+        "character": "会",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/15",
+        "writer": "handwriting_004",
+        "character": "資",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/16",
+        "writer": "handwriting_004",
+        "character": "料",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_004/27",
+        "writer": "handwriting_004",
+        "character": "置",
+        "page": "handwriting_004",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_005/0",
+        "writer": "handwriting_005",
+        "character": "明",
+        "page": "handwriting_005",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_005/1",
+        "writer": "handwriting_005",
+        "character": "日",
+        "page": "handwriting_005",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_005/15",
+        "writer": "handwriting_005",
+        "character": "資",
+        "page": "handwriting_005",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_005/16",
+        "writer": "handwriting_005",
+        "character": "料",
+        "page": "handwriting_005",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_005/24",
+        "writer": "handwriting_005",
+        "character": "受",
+        "page": "handwriting_005",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/0",
+        "writer": "handwriting_006",
+        "character": "明",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/1",
+        "writer": "handwriting_006",
+        "character": "日",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/3",
+        "writer": "handwriting_006",
+        "character": "会",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/6",
+        "writer": "handwriting_006",
+        "character": "午",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/15",
+        "writer": "handwriting_006",
+        "character": "資",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/16",
+        "writer": "handwriting_006",
+        "character": "料",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/24",
+        "writer": "handwriting_006",
+        "character": "受",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_006/27",
+        "writer": "handwriting_006",
+        "character": "置",
+        "page": "handwriting_006",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_007/0",
+        "writer": "handwriting_007",
+        "character": "明",
+        "page": "handwriting_007",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_007/1",
+        "writer": "handwriting_007",
+        "character": "日",
+        "page": "handwriting_007",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_007/6",
+        "writer": "handwriting_007",
+        "character": "午",
+        "page": "handwriting_007",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_007/15",
+        "writer": "handwriting_007",
+        "character": "資",
+        "page": "handwriting_007",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_007/27",
+        "writer": "handwriting_007",
+        "character": "置",
+        "page": "handwriting_007",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/0",
+        "writer": "handwriting_008",
+        "character": "明",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/1",
+        "writer": "handwriting_008",
+        "character": "日",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/3",
+        "writer": "handwriting_008",
+        "character": "会",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/15",
+        "writer": "handwriting_008",
+        "character": "資",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/16",
+        "writer": "handwriting_008",
+        "character": "料",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/24",
+        "writer": "handwriting_008",
+        "character": "受",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_008/27",
+        "writer": "handwriting_008",
+        "character": "置",
+        "page": "handwriting_008",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/0",
+        "writer": "handwriting_009",
+        "character": "明",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/1",
+        "writer": "handwriting_009",
+        "character": "日",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/3",
+        "writer": "handwriting_009",
+        "character": "会",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/15",
+        "writer": "handwriting_009",
+        "character": "資",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/16",
+        "writer": "handwriting_009",
+        "character": "料",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/24",
+        "writer": "handwriting_009",
+        "character": "受",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_009/27",
+        "writer": "handwriting_009",
+        "character": "置",
+        "page": "handwriting_009",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/0",
+        "writer": "handwriting_010",
+        "character": "明",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/1",
+        "writer": "handwriting_010",
+        "character": "日",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/3",
+        "writer": "handwriting_010",
+        "character": "会",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/15",
+        "writer": "handwriting_010",
+        "character": "資",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/24",
+        "writer": "handwriting_010",
+        "character": "受",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_010/27",
+        "writer": "handwriting_010",
+        "character": "置",
+        "page": "handwriting_010",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/0",
+        "writer": "handwriting_011",
+        "character": "明",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/1",
+        "writer": "handwriting_011",
+        "character": "日",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/3",
+        "writer": "handwriting_011",
+        "character": "会",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/6",
+        "writer": "handwriting_011",
+        "character": "午",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/15",
+        "writer": "handwriting_011",
+        "character": "資",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/16",
+        "writer": "handwriting_011",
+        "character": "料",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/24",
+        "writer": "handwriting_011",
+        "character": "受",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_011/27",
+        "writer": "handwriting_011",
+        "character": "置",
+        "page": "handwriting_011",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/0",
+        "writer": "handwriting_012",
+        "character": "明",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/1",
+        "writer": "handwriting_012",
+        "character": "日",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/15",
+        "writer": "handwriting_012",
+        "character": "資",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/16",
+        "writer": "handwriting_012",
+        "character": "料",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/24",
+        "writer": "handwriting_012",
+        "character": "受",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_012/27",
+        "writer": "handwriting_012",
+        "character": "置",
+        "page": "handwriting_012",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_013/0",
+        "writer": "handwriting_013",
+        "character": "明",
+        "page": "handwriting_013",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_013/1",
+        "writer": "handwriting_013",
+        "character": "日",
+        "page": "handwriting_013",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/0",
+        "writer": "handwriting_014",
+        "character": "明",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/1",
+        "writer": "handwriting_014",
+        "character": "日",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/3",
+        "writer": "handwriting_014",
+        "character": "会",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/6",
+        "writer": "handwriting_014",
+        "character": "午",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/15",
+        "writer": "handwriting_014",
+        "character": "資",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/16",
+        "writer": "handwriting_014",
+        "character": "料",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/24",
+        "writer": "handwriting_014",
+        "character": "受",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_014/27",
+        "writer": "handwriting_014",
+        "character": "置",
+        "page": "handwriting_014",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/0",
+        "writer": "handwriting_015",
+        "character": "明",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/1",
+        "writer": "handwriting_015",
+        "character": "日",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/3",
+        "writer": "handwriting_015",
+        "character": "会",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/6",
+        "writer": "handwriting_015",
+        "character": "午",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/15",
+        "writer": "handwriting_015",
+        "character": "資",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/16",
+        "writer": "handwriting_015",
+        "character": "料",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/24",
+        "writer": "handwriting_015",
+        "character": "受",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_015/27",
+        "writer": "handwriting_015",
+        "character": "置",
+        "page": "handwriting_015",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_016/0",
+        "writer": "handwriting_016",
+        "character": "明",
+        "page": "handwriting_016",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_016/1",
+        "writer": "handwriting_016",
+        "character": "日",
+        "page": "handwriting_016",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_016/3",
+        "writer": "handwriting_016",
+        "character": "会",
+        "page": "handwriting_016",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_016/15",
+        "writer": "handwriting_016",
+        "character": "資",
+        "page": "handwriting_016",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_016/16",
+        "writer": "handwriting_016",
+        "character": "料",
+        "page": "handwriting_016",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/0",
+        "writer": "handwriting_017",
+        "character": "明",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/1",
+        "writer": "handwriting_017",
+        "character": "日",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/3",
+        "writer": "handwriting_017",
+        "character": "会",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/15",
+        "writer": "handwriting_017",
+        "character": "資",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/16",
+        "writer": "handwriting_017",
+        "character": "料",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_017/24",
+        "writer": "handwriting_017",
+        "character": "受",
+        "page": "handwriting_017",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/0",
+        "writer": "handwriting_018",
+        "character": "明",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/1",
+        "writer": "handwriting_018",
+        "character": "日",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/3",
+        "writer": "handwriting_018",
+        "character": "会",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/6",
+        "writer": "handwriting_018",
+        "character": "午",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/15",
+        "writer": "handwriting_018",
+        "character": "資",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/16",
+        "writer": "handwriting_018",
+        "character": "料",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_018/24",
+        "writer": "handwriting_018",
+        "character": "受",
+        "page": "handwriting_018",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/0",
+        "writer": "handwriting_019",
+        "character": "明",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/1",
+        "writer": "handwriting_019",
+        "character": "日",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/3",
+        "writer": "handwriting_019",
+        "character": "会",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/6",
+        "writer": "handwriting_019",
+        "character": "午",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/15",
+        "writer": "handwriting_019",
+        "character": "資",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/16",
+        "writer": "handwriting_019",
+        "character": "料",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/24",
+        "writer": "handwriting_019",
+        "character": "受",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_019/27",
+        "writer": "handwriting_019",
+        "character": "置",
+        "page": "handwriting_019",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/0",
+        "writer": "handwriting_020",
+        "character": "明",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/1",
+        "writer": "handwriting_020",
+        "character": "日",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/6",
+        "writer": "handwriting_020",
+        "character": "午",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/15",
+        "writer": "handwriting_020",
+        "character": "資",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/16",
+        "writer": "handwriting_020",
+        "character": "料",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/24",
+        "writer": "handwriting_020",
+        "character": "受",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_020/27",
+        "writer": "handwriting_020",
+        "character": "置",
+        "page": "handwriting_020",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/0",
+        "writer": "handwriting_021",
+        "character": "明",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/1",
+        "writer": "handwriting_021",
+        "character": "日",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/3",
+        "writer": "handwriting_021",
+        "character": "会",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/6",
+        "writer": "handwriting_021",
+        "character": "午",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/15",
+        "writer": "handwriting_021",
+        "character": "資",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/24",
+        "writer": "handwriting_021",
+        "character": "受",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_021/27",
+        "writer": "handwriting_021",
+        "character": "置",
+        "page": "handwriting_021",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/0",
+        "writer": "handwriting_022",
+        "character": "明",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/1",
+        "writer": "handwriting_022",
+        "character": "日",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/3",
+        "writer": "handwriting_022",
+        "character": "会",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/15",
+        "writer": "handwriting_022",
+        "character": "資",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/16",
+        "writer": "handwriting_022",
+        "character": "料",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/24",
+        "writer": "handwriting_022",
+        "character": "受",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_022/27",
+        "writer": "handwriting_022",
+        "character": "置",
+        "page": "handwriting_022",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_023/0",
+        "writer": "handwriting_023",
+        "character": "明",
+        "page": "handwriting_023",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_023/1",
+        "writer": "handwriting_023",
+        "character": "日",
+        "page": "handwriting_023",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_023/3",
+        "writer": "handwriting_023",
+        "character": "会",
+        "page": "handwriting_023",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_023/16",
+        "writer": "handwriting_023",
+        "character": "料",
+        "page": "handwriting_023",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_023/24",
+        "writer": "handwriting_023",
+        "character": "受",
+        "page": "handwriting_023",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_024/0",
+        "writer": "handwriting_024",
+        "character": "明",
+        "page": "handwriting_024",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_024/1",
+        "writer": "handwriting_024",
+        "character": "日",
+        "page": "handwriting_024",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_024/3",
+        "writer": "handwriting_024",
+        "character": "会",
+        "page": "handwriting_024",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_024/6",
+        "writer": "handwriting_024",
+        "character": "午",
+        "page": "handwriting_024",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_025/1",
+        "writer": "handwriting_025",
+        "character": "日",
+        "page": "handwriting_025",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_025/3",
+        "writer": "handwriting_025",
+        "character": "会",
+        "page": "handwriting_025",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_025/15",
+        "writer": "handwriting_025",
+        "character": "資",
+        "page": "handwriting_025",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_025/16",
+        "writer": "handwriting_025",
+        "character": "料",
+        "page": "handwriting_025",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_025/27",
+        "writer": "handwriting_025",
+        "character": "置",
+        "page": "handwriting_025",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_026/1",
+        "writer": "handwriting_026",
+        "character": "日",
+        "page": "handwriting_026",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_026/3",
+        "writer": "handwriting_026",
+        "character": "会",
+        "page": "handwriting_026",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_026/27",
+        "writer": "handwriting_026",
+        "character": "置",
+        "page": "handwriting_026",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_027/0",
+        "writer": "handwriting_027",
+        "character": "明",
+        "page": "handwriting_027",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_027/1",
+        "writer": "handwriting_027",
+        "character": "日",
+        "page": "handwriting_027",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_027/15",
+        "writer": "handwriting_027",
+        "character": "資",
+        "page": "handwriting_027",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_027/16",
+        "writer": "handwriting_027",
+        "character": "料",
+        "page": "handwriting_027",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_028/1",
+        "writer": "handwriting_028",
+        "character": "日",
+        "page": "handwriting_028",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_028/15",
+        "writer": "handwriting_028",
+        "character": "資",
+        "page": "handwriting_028",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_028/16",
+        "writer": "handwriting_028",
+        "character": "料",
+        "page": "handwriting_028",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_028/27",
+        "writer": "handwriting_028",
+        "character": "置",
+        "page": "handwriting_028",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_037/0",
+        "writer": "handwriting_037",
+        "character": "明",
+        "page": "handwriting_037",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_037/1",
+        "writer": "handwriting_037",
+        "character": "日",
+        "page": "handwriting_037",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_037/15",
+        "writer": "handwriting_037",
+        "character": "資",
+        "page": "handwriting_037",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_037/16",
+        "writer": "handwriting_037",
+        "character": "料",
+        "page": "handwriting_037",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_038/0",
+        "writer": "handwriting_038",
+        "character": "明",
+        "page": "handwriting_038",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_038/1",
+        "writer": "handwriting_038",
+        "character": "日",
+        "page": "handwriting_038",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_038/6",
+        "writer": "handwriting_038",
+        "character": "午",
+        "page": "handwriting_038",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_038/15",
+        "writer": "handwriting_038",
+        "character": "資",
+        "page": "handwriting_038",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_038/16",
+        "writer": "handwriting_038",
+        "character": "料",
+        "page": "handwriting_038",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_039/0",
+        "writer": "handwriting_039",
+        "character": "明",
+        "page": "handwriting_039",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_039/1",
+        "writer": "handwriting_039",
+        "character": "日",
+        "page": "handwriting_039",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_039/6",
+        "writer": "handwriting_039",
+        "character": "午",
+        "page": "handwriting_039",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_039/15",
+        "writer": "handwriting_039",
+        "character": "資",
+        "page": "handwriting_039",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_040/0",
+        "writer": "handwriting_040",
+        "character": "明",
+        "page": "handwriting_040",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_040/1",
+        "writer": "handwriting_040",
+        "character": "日",
+        "page": "handwriting_040",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_040/3",
+        "writer": "handwriting_040",
+        "character": "会",
+        "page": "handwriting_040",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_040/24",
+        "writer": "handwriting_040",
+        "character": "受",
+        "page": "handwriting_040",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_040/27",
+        "writer": "handwriting_040",
+        "character": "置",
+        "page": "handwriting_040",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_041/0",
+        "writer": "handwriting_041",
+        "character": "明",
+        "page": "handwriting_041",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_041/1",
+        "writer": "handwriting_041",
+        "character": "日",
+        "page": "handwriting_041",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_041/6",
+        "writer": "handwriting_041",
+        "character": "午",
+        "page": "handwriting_041",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_041/16",
+        "writer": "handwriting_041",
+        "character": "料",
+        "page": "handwriting_041",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_041/27",
+        "writer": "handwriting_041",
+        "character": "置",
+        "page": "handwriting_041",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_042/3",
+        "writer": "handwriting_042",
+        "character": "会",
+        "page": "handwriting_042",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_042/6",
+        "writer": "handwriting_042",
+        "character": "午",
+        "page": "handwriting_042",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_042/27",
+        "writer": "handwriting_042",
+        "character": "置",
+        "page": "handwriting_042",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_043/3",
+        "writer": "handwriting_043",
+        "character": "会",
+        "page": "handwriting_043",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_043/15",
+        "writer": "handwriting_043",
+        "character": "資",
+        "page": "handwriting_043",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_043/24",
+        "writer": "handwriting_043",
+        "character": "受",
+        "page": "handwriting_043",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_044/0",
+        "writer": "handwriting_044",
+        "character": "明",
+        "page": "handwriting_044",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_044/3",
+        "writer": "handwriting_044",
+        "character": "会",
+        "page": "handwriting_044",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_044/6",
+        "writer": "handwriting_044",
+        "character": "午",
+        "page": "handwriting_044",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_044/15",
+        "writer": "handwriting_044",
+        "character": "資",
+        "page": "handwriting_044",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "jawild/6/1",
+        "writer": "jawild_2",
+        "character": "列",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/9",
+        "writer": "jawild_2",
+        "character": "称",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/10",
+        "writer": "jawild_2",
+        "character": "行",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/11",
+        "writer": "jawild_2",
+        "character": "列",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/16",
+        "writer": "jawild_2",
+        "character": "成",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/26",
+        "writer": "jawild_2",
+        "character": "有",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/49",
+        "writer": "jawild_2",
+        "character": "固",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/50",
+        "writer": "jawild_2",
+        "character": "有",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/56",
+        "writer": "jawild_2",
+        "character": "標",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/57",
+        "writer": "jawild_2",
+        "character": "準",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/58",
+        "writer": "jawild_2",
+        "character": "基",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/59",
+        "writer": "jawild_2",
+        "character": "底",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/61",
+        "writer": "jawild_2",
+        "character": "一",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/62",
+        "writer": "jawild_2",
+        "character": "致",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/66",
+        "writer": "jawild_2",
+        "character": "行",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/67",
+        "writer": "jawild_2",
+        "character": "列",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/68",
+        "writer": "jawild_2",
+        "character": "式",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/74",
+        "writer": "jawild_2",
+        "character": "正",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/83",
+        "writer": "jawild_2",
+        "character": "固",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/84",
+        "writer": "jawild_2",
+        "character": "有",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/87",
+        "writer": "jawild_2",
+        "character": "正",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/89",
+        "writer": "jawild_2",
+        "character": "逆",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/93",
+        "writer": "jawild_2",
+        "character": "容",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/94",
+        "writer": "jawild_2",
+        "character": "易",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/6/96",
+        "writer": "jawild_2",
+        "character": "求",
+        "page": "6",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/0",
+        "writer": "jawild_2",
+        "character": "星",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/3",
+        "writer": "jawild_2",
+        "character": "融",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/6",
+        "writer": "jawild_2",
+        "character": "質",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/7",
+        "writer": "jawild_2",
+        "character": "量",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/9",
+        "writer": "jawild_2",
+        "character": "軽",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/13",
+        "writer": "jawild_2",
+        "character": "速",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/16",
+        "writer": "jawild_2",
+        "character": "太",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/17",
+        "writer": "jawild_2",
+        "character": "陽",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/19",
+        "writer": "jawild_2",
+        "character": "主",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/20",
+        "writer": "jawild_2",
+        "character": "系",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/21",
+        "writer": "jawild_2",
+        "character": "列",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/22",
+        "writer": "jawild_2",
+        "character": "約",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/27",
+        "writer": "jawild_2",
+        "character": "個",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/29",
+        "writer": "jawild_2",
+        "character": "核",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/31",
+        "writer": "jawild_2",
+        "character": "応",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/33",
+        "writer": "jawild_2",
+        "character": "維",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/43",
+        "writer": "jawild_2",
+        "character": "事",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/44",
+        "writer": "jawild_2",
+        "character": "象",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/47",
+        "writer": "jawild_2",
+        "character": "面",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/60",
+        "writer": "jawild_2",
+        "character": "光",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/62",
+        "writer": "jawild_2",
+        "character": "脱",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/88",
+        "writer": "jawild_2",
+        "character": "膨",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/89",
+        "writer": "jawild_2",
+        "character": "張",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/91",
+        "writer": "jawild_2",
+        "character": "銀",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/96",
+        "writer": "jawild_2",
+        "character": "偏",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/106",
+        "writer": "jawild_2",
+        "character": "動",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/25/107",
+        "writer": "jawild_2",
+        "character": "力",
+        "page": "25",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/0",
+        "writer": "jawild_4",
+        "character": "化",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/1",
+        "writer": "jawild_4",
+        "character": "学",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/2",
+        "writer": "jawild_4",
+        "character": "平",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/3",
+        "writer": "jawild_4",
+        "character": "衡",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/5",
+        "writer": "jawild_4",
+        "character": "正",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/6",
+        "writer": "jawild_4",
+        "character": "逆",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/8",
+        "writer": "jawild_4",
+        "character": "応",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/10",
+        "writer": "jawild_4",
+        "character": "速",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/11",
+        "writer": "jawild_4",
+        "character": "度",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/18",
+        "writer": "jawild_4",
+        "character": "成",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/19",
+        "writer": "jawild_4",
+        "character": "立",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/20",
+        "writer": "jawild_4",
+        "character": "圧",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/21",
+        "writer": "jawild_4",
+        "character": "力",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/23",
+        "writer": "jawild_4",
+        "character": "上",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/27",
+        "writer": "jawild_4",
+        "character": "気",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/28",
+        "writer": "jawild_4",
+        "character": "体",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/29",
+        "writer": "jawild_4",
+        "character": "反",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/30",
+        "writer": "jawild_4",
+        "character": "応",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/32",
+        "writer": "jawild_4",
+        "character": "体",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/33",
+        "writer": "jawild_4",
+        "character": "積",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/34",
+        "writer": "jawild_4",
+        "character": "減",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/36",
+        "writer": "jawild_4",
+        "character": "側",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/41",
+        "writer": "jawild_4",
+        "character": "触",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/42",
+        "writer": "jawild_4",
+        "character": "媒",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/45",
+        "writer": "jawild_4",
+        "character": "衡",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/55",
+        "writer": "jawild_4",
+        "character": "速",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/62",
+        "writer": "jawild_4",
+        "character": "温",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/63",
+        "writer": "jawild_4",
+        "character": "度",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/64",
+        "writer": "jawild_4",
+        "character": "上",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/65",
+        "writer": "jawild_4",
+        "character": "昇",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/67",
+        "writer": "jawild_4",
+        "character": "吸",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/68",
+        "writer": "jawild_4",
+        "character": "熱",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/69",
+        "writer": "jawild_4",
+        "character": "反",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/70",
+        "writer": "jawild_4",
+        "character": "応",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/72",
+        "writer": "jawild_4",
+        "character": "右",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/73",
+        "writer": "jawild_4",
+        "character": "方",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/74",
+        "writer": "jawild_4",
+        "character": "向",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/77",
+        "writer": "jawild_4",
+        "character": "放",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/78",
+        "writer": "jawild_4",
+        "character": "熱",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/79",
+        "writer": "jawild_4",
+        "character": "反",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/80",
+        "writer": "jawild_4",
+        "character": "応",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/83",
+        "writer": "jawild_4",
+        "character": "方",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/64/84",
+        "writer": "jawild_4",
+        "character": "向",
+        "page": "64",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/0",
+        "writer": "jawild_4",
+        "character": "肝",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/1",
+        "writer": "jawild_4",
+        "character": "臓",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/4",
+        "writer": "jawild_4",
+        "character": "糖",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/25",
+        "writer": "jawild_4",
+        "character": "制",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/27",
+        "writer": "jawild_4",
+        "character": "受",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/45",
+        "writer": "jawild_4",
+        "character": "酸",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/55",
+        "writer": "jawild_4",
+        "character": "活",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/57",
+        "writer": "jawild_4",
+        "character": "化",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/67",
+        "writer": "jawild_4",
+        "character": "酸",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/74",
+        "writer": "jawild_4",
+        "character": "新",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/87",
+        "writer": "jawild_4",
+        "character": "需",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/88",
+        "writer": "jawild_4",
+        "character": "要",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/90",
+        "writer": "jawild_4",
+        "character": "応",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/80/100",
+        "writer": "jawild_4",
+        "character": "保",
+        "page": "80",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/0",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/1",
+        "writer": "jawild_5",
+        "character": "池",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/3",
+        "writer": "jawild_5",
+        "character": "半",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/4",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/5",
+        "writer": "jawild_5",
+        "character": "池",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/6",
+        "writer": "jawild_5",
+        "character": "反",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/7",
+        "writer": "jawild_5",
+        "character": "応",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/9",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/11",
+        "writer": "jawild_5",
+        "character": "差",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/13",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/14",
+        "writer": "jawild_5",
+        "character": "流",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/15",
+        "writer": "jawild_5",
+        "character": "供",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/16",
+        "writer": "jawild_5",
+        "character": "給",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/17",
+        "writer": "jawild_5",
+        "character": "標",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/18",
+        "writer": "jawild_5",
+        "character": "準",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/19",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/24",
+        "writer": "jawild_5",
+        "character": "条",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/25",
+        "writer": "jawild_5",
+        "character": "件",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/31",
+        "writer": "jawild_5",
+        "character": "正",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/32",
+        "writer": "jawild_5",
+        "character": "負",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/34",
+        "writer": "jawild_5",
+        "character": "酸",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/35",
+        "writer": "jawild_5",
+        "character": "化",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/36",
+        "writer": "jawild_5",
+        "character": "還",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/37",
+        "writer": "jawild_5",
+        "character": "元",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/39",
+        "writer": "jawild_5",
+        "character": "傾",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/40",
+        "writer": "jawild_5",
+        "character": "向",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/41",
+        "writer": "jawild_5",
+        "character": "示",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/51",
+        "writer": "jawild_5",
+        "character": "高",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/58",
+        "writer": "jawild_5",
+        "character": "度",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/60",
+        "writer": "jawild_5",
+        "character": "携",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/61",
+        "writer": "jawild_5",
+        "character": "帯",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/63",
+        "writer": "jawild_5",
+        "character": "器",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/65",
+        "writer": "jawild_5",
+        "character": "広",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/67",
+        "writer": "jawild_5",
+        "character": "使",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/71",
+        "writer": "jawild_5",
+        "character": "燃",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/72",
+        "writer": "jawild_5",
+        "character": "料",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/73",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/74",
+        "writer": "jawild_5",
+        "character": "池",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/76",
+        "writer": "jawild_5",
+        "character": "水",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/77",
+        "writer": "jawild_5",
+        "character": "素",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/79",
+        "writer": "jawild_5",
+        "character": "酸",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/80",
+        "writer": "jawild_5",
+        "character": "素",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/82",
+        "writer": "jawild_5",
+        "character": "直",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/83",
+        "writer": "jawild_5",
+        "character": "接",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/84",
+        "writer": "jawild_5",
+        "character": "反",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/85",
+        "writer": "jawild_5",
+        "character": "応",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/87",
+        "writer": "jawild_5",
+        "character": "発",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/88",
+        "writer": "jawild_5",
+        "character": "電",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/91",
+        "writer": "jawild_5",
+        "character": "排",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/92",
+        "writer": "jawild_5",
+        "character": "熱",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/94",
+        "writer": "jawild_5",
+        "character": "熱",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/95",
+        "writer": "jawild_5",
+        "character": "供",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/96",
+        "writer": "jawild_5",
+        "character": "給",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/98",
+        "writer": "jawild_5",
+        "character": "利",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/65/99",
+        "writer": "jawild_5",
+        "character": "用",
+        "page": "65",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/0",
+        "writer": "jawild_5",
+        "character": "福",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/1",
+        "writer": "jawild_5",
+        "character": "祉",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/2",
+        "writer": "jawild_5",
+        "character": "政",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/3",
+        "writer": "jawild_5",
+        "character": "策",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/5",
+        "writer": "jawild_5",
+        "character": "高",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/7",
+        "writer": "jawild_5",
+        "character": "地",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/8",
+        "writer": "jawild_5",
+        "character": "域",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/12",
+        "writer": "jawild_5",
+        "character": "住",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/13",
+        "writer": "jawild_5",
+        "character": "民",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/15",
+        "writer": "jawild_5",
+        "character": "士",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/17",
+        "writer": "jawild_5",
+        "character": "信",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/18",
+        "writer": "jawild_5",
+        "character": "頼",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/19",
+        "writer": "jawild_5",
+        "character": "関",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/22",
+        "writer": "jawild_5",
+        "character": "強",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/28",
+        "writer": "jawild_5",
+        "character": "共",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/34",
+        "writer": "jawild_5",
+        "character": "利",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/35",
+        "writer": "jawild_5",
+        "character": "用",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/36",
+        "writer": "jawild_5",
+        "character": "率",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/38",
+        "writer": "jawild_5",
+        "character": "従",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/39",
+        "writer": "jawild_5",
+        "character": "来",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/41",
+        "writer": "jawild_5",
+        "character": "調",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/42",
+        "writer": "jawild_5",
+        "character": "査",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/44",
+        "writer": "jawild_5",
+        "character": "約",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/48",
+        "writer": "jawild_5",
+        "character": "上",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/49",
+        "writer": "jawild_5",
+        "character": "回",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/51",
+        "writer": "jawild_5",
+        "character": "傾",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/52",
+        "writer": "jawild_5",
+        "character": "向",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/54",
+        "writer": "jawild_5",
+        "character": "見",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/58",
+        "writer": "jawild_5",
+        "character": "政",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/59",
+        "writer": "jawild_5",
+        "character": "策",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/60",
+        "writer": "jawild_5",
+        "character": "立",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/61",
+        "writer": "jawild_5",
+        "character": "案",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/66",
+        "writer": "jawild_5",
+        "character": "実",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/67",
+        "writer": "jawild_5",
+        "character": "証",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/68",
+        "writer": "jawild_5",
+        "character": "的",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/69",
+        "writer": "jawild_5",
+        "character": "根",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/70",
+        "writer": "jawild_5",
+        "character": "拠",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/74",
+        "writer": "jawild_5",
+        "character": "重",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/75",
+        "writer": "jawild_5",
+        "character": "要",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/76",
+        "writer": "jawild_5",
+        "character": "視",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/85",
+        "writer": "jawild_5",
+        "character": "地",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/86",
+        "writer": "jawild_5",
+        "character": "方",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/87",
+        "writer": "jawild_5",
+        "character": "自",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/88",
+        "writer": "jawild_5",
+        "character": "治",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/89",
+        "writer": "jawild_5",
+        "character": "体",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/93",
+        "writer": "jawild_5",
+        "character": "配",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/116/97",
+        "writer": "jawild_5",
+        "character": "影",
+        "page": "116",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/0",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/1",
+        "writer": "jawild_6",
+        "character": "気",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/2",
+        "writer": "jawild_6",
+        "character": "化",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/3",
+        "writer": "jawild_6",
+        "character": "学",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/8",
+        "writer": "jawild_6",
+        "character": "陽",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/9",
+        "writer": "jawild_6",
+        "character": "極",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/11",
+        "writer": "jawild_6",
+        "character": "酸",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/12",
+        "writer": "jawild_6",
+        "character": "化",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/14",
+        "writer": "jawild_6",
+        "character": "進",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/17",
+        "writer": "jawild_6",
+        "character": "陰",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/18",
+        "writer": "jawild_6",
+        "character": "極",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/20",
+        "writer": "jawild_6",
+        "character": "還",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/21",
+        "writer": "jawild_6",
+        "character": "元",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/23",
+        "writer": "jawild_6",
+        "character": "起",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/28",
+        "writer": "jawild_6",
+        "character": "標",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/29",
+        "writer": "jawild_6",
+        "character": "準",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/30",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/31",
+        "writer": "jawild_6",
+        "character": "極",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/32",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/35",
+        "writer": "jawild_6",
+        "character": "正",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/37",
+        "writer": "jawild_6",
+        "character": "物",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/38",
+        "writer": "jawild_6",
+        "character": "質",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/41",
+        "writer": "jawild_6",
+        "character": "自",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/42",
+        "writer": "jawild_6",
+        "character": "発",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/43",
+        "writer": "jawild_6",
+        "character": "的",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/45",
+        "writer": "jawild_6",
+        "character": "還",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/46",
+        "writer": "jawild_6",
+        "character": "元",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/53",
+        "writer": "jawild_6",
+        "character": "実",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/57",
+        "writer": "jawild_6",
+        "character": "銀",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/58",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/59",
+        "writer": "jawild_6",
+        "character": "極",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/61",
+        "writer": "jawild_6",
+        "character": "銅",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/62",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/63",
+        "writer": "jawild_6",
+        "character": "極",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/70",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/71",
+        "writer": "jawild_6",
+        "character": "圧",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/72",
+        "writer": "jawild_6",
+        "character": "差",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/74",
+        "writer": "jawild_6",
+        "character": "約",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/84",
+        "writer": "jawild_6",
+        "character": "電",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/85",
+        "writer": "jawild_6",
+        "character": "流",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/86",
+        "writer": "jawild_6",
+        "character": "方",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/87",
+        "writer": "jawild_6",
+        "character": "向",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/89",
+        "writer": "jawild_6",
+        "character": "逆",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/90",
+        "writer": "jawild_6",
+        "character": "転",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/93",
+        "writer": "jawild_6",
+        "character": "様",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/58/94",
+        "writer": "jawild_6",
+        "character": "子",
+        "page": "58",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/17",
+        "writer": "jawild_6",
+        "character": "強",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/18",
+        "writer": "jawild_6",
+        "character": "吸",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/19",
+        "writer": "jawild_6",
+        "character": "収",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/20",
+        "writer": "jawild_6",
+        "character": "帯",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/29",
+        "writer": "jawild_6",
+        "character": "伸",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/30",
+        "writer": "jawild_6",
+        "character": "縮",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/31",
+        "writer": "jawild_6",
+        "character": "振",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/32",
+        "writer": "jawild_6",
+        "character": "動",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/55",
+        "writer": "jawild_6",
+        "character": "変",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/57",
+        "writer": "jawild_6",
+        "character": "帯",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/59",
+        "writer": "jawild_6",
+        "character": "有",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/60",
+        "writer": "jawild_6",
+        "character": "無",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/78",
+        "writer": "jawild_6",
+        "character": "伸",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/79",
+        "writer": "jawild_6",
+        "character": "縮",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/81",
+        "writer": "jawild_6",
+        "character": "弱",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/86",
+        "writer": "jawild_6",
+        "character": "香",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/87",
+        "writer": "jawild_6",
+        "character": "環",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/98",
+        "writer": "jawild_6",
+        "character": "支",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/99",
+        "writer": "jawild_6",
+        "character": "配",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/100",
+        "writer": "jawild_6",
+        "character": "的",
+        "page": "74",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/74/103",
+        "writer": "jawild_6",
+        "character": "論",
+        "page": "74",
+        "license": "Apache-2.0"
+      }
+    ],
+    "validation": [
+      {
+        "sample": "jawild/22/6",
+        "writer": "jawild_7",
+        "character": "方",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/8",
+        "writer": "jawild_7",
+        "character": "式",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/11",
+        "writer": "jawild_7",
+        "character": "場",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/13",
+        "writer": "jawild_7",
+        "character": "磁",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/14",
+        "writer": "jawild_7",
+        "character": "場",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/22",
+        "writer": "jawild_7",
+        "character": "本",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/23",
+        "writer": "jawild_7",
+        "character": "式",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/26",
+        "writer": "jawild_7",
+        "character": "間",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/27",
+        "writer": "jawild_7",
+        "character": "変",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/31",
+        "writer": "jawild_7",
+        "character": "磁",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/32",
+        "writer": "jawild_7",
+        "character": "場",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/34",
+        "writer": "jawild_7",
+        "character": "渦",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/36",
+        "writer": "jawild_7",
+        "character": "場",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/38",
+        "writer": "jawild_7",
+        "character": "生",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/48",
+        "writer": "jawild_7",
+        "character": "則",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/51",
+        "writer": "jawild_7",
+        "character": "磁",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/52",
+        "writer": "jawild_7",
+        "character": "波",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/54",
+        "writer": "jawild_7",
+        "character": "光",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/55",
+        "writer": "jawild_7",
+        "character": "速",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/70",
+        "writer": "jawild_7",
+        "character": "波",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/71",
+        "writer": "jawild_7",
+        "character": "長",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/74",
+        "writer": "jawild_7",
+        "character": "周",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/75",
+        "writer": "jawild_7",
+        "character": "波",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/79",
+        "writer": "jawild_7",
+        "character": "関",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/81",
+        "writer": "jawild_7",
+        "character": "式",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/91",
+        "writer": "jawild_7",
+        "character": "偏",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/92",
+        "writer": "jawild_7",
+        "character": "光",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/94",
+        "writer": "jawild_7",
+        "character": "振",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/95",
+        "writer": "jawild_7",
+        "character": "動",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/96",
+        "writer": "jawild_7",
+        "character": "面",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/101",
+        "writer": "jawild_7",
+        "character": "偏",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/102",
+        "writer": "jawild_7",
+        "character": "光",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/103",
+        "writer": "jawild_7",
+        "character": "板",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/105",
+        "writer": "jawild_7",
+        "character": "制",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/22/106",
+        "writer": "jawild_7",
+        "character": "御",
+        "page": "22",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/0",
+        "writer": "jawild_7",
+        "character": "理",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/1",
+        "writer": "jawild_7",
+        "character": "想",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/2",
+        "writer": "jawild_7",
+        "character": "気",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/5",
+        "writer": "jawild_7",
+        "character": "状",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/6",
+        "writer": "jawild_7",
+        "character": "態",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/7",
+        "writer": "jawild_7",
+        "character": "方",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/9",
+        "writer": "jawild_7",
+        "character": "式",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/17",
+        "writer": "jawild_7",
+        "character": "使",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/69",
+        "writer": "jawild_7",
+        "character": "室",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/76",
+        "writer": "jawild_7",
+        "character": "果",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/81",
+        "writer": "jawild_7",
+        "character": "致",
+        "page": "34",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/34/95",
+        "writer": "jawild_7",
+        "character": "描",
+        "page": "34",
+        "license": "Apache-2.0"
+      }
+    ],
+    "test": [
+      {
+        "sample": "jawild/36/0",
+        "writer": "jawild_8",
+        "character": "熱",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/1",
+        "writer": "jawild_8",
+        "character": "伝",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/3",
+        "writer": "jawild_8",
+        "character": "解",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/4",
+        "writer": "jawild_8",
+        "character": "析",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/6",
+        "writer": "jawild_8",
+        "character": "対",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/7",
+        "writer": "jawild_8",
+        "character": "流",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/8",
+        "writer": "jawild_8",
+        "character": "係",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/9",
+        "writer": "jawild_8",
+        "character": "数",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/11",
+        "writer": "jawild_8",
+        "character": "壁",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/16",
+        "writer": "jawild_8",
+        "character": "設",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/17",
+        "writer": "jawild_8",
+        "character": "定",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/20",
+        "writer": "jawild_8",
+        "character": "際",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/22",
+        "writer": "jawild_8",
+        "character": "実",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/23",
+        "writer": "jawild_8",
+        "character": "測",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/68",
+        "writer": "jawild_8",
+        "character": "算",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/69",
+        "writer": "jawild_8",
+        "character": "出",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/72",
+        "writer": "jawild_8",
+        "character": "値",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/87",
+        "writer": "jawild_8",
+        "character": "温",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/36/103",
+        "writer": "jawild_8",
+        "character": "束",
+        "page": "36",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/34",
+        "writer": "jawild_8",
+        "character": "表",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/36",
+        "writer": "jawild_8",
+        "character": "近",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/40",
+        "writer": "jawild_8",
+        "character": "一",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/42",
+        "writer": "jawild_8",
+        "character": "度",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/44",
+        "writer": "jawild_8",
+        "character": "形",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/45",
+        "writer": "jawild_8",
+        "character": "成",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/49",
+        "writer": "jawild_8",
+        "character": "度",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/51",
+        "writer": "jawild_8",
+        "character": "調",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/52",
+        "writer": "jawild_8",
+        "character": "整",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/69",
+        "writer": "jawild_8",
+        "character": "分",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/71",
+        "writer": "jawild_8",
+        "character": "持",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/74",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/75",
+        "writer": "jawild_8",
+        "character": "晶",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/76",
+        "writer": "jawild_8",
+        "character": "再",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/82",
+        "writer": "jawild_8",
+        "character": "除",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/83",
+        "writer": "jawild_8",
+        "character": "去",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/85",
+        "writer": "jawild_8",
+        "character": "同",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/86",
+        "writer": "jawild_8",
+        "character": "時",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/43/88",
+        "writer": "jawild_8",
+        "character": "進",
+        "page": "43",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/0",
+        "writer": "jawild_8",
+        "character": "流",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/1",
+        "writer": "jawild_8",
+        "character": "体",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/2",
+        "writer": "jawild_8",
+        "character": "力",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/5",
+        "writer": "jawild_8",
+        "character": "講",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/29",
+        "writer": "jawild_8",
+        "character": "超",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/41",
+        "writer": "jawild_8",
+        "character": "基",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/42",
+        "writer": "jawild_8",
+        "character": "準",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/53",
+        "writer": "jawild_8",
+        "character": "流",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/75",
+        "writer": "jawild_8",
+        "character": "条",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/76",
+        "writer": "jawild_8",
+        "character": "件",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/78",
+        "writer": "jawild_8",
+        "character": "計",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/79",
+        "writer": "jawild_8",
+        "character": "算",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/82",
+        "writer": "jawild_8",
+        "character": "実",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/83",
+        "writer": "jawild_8",
+        "character": "験",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/84",
+        "writer": "jawild_8",
+        "character": "値",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/50/86",
+        "writer": "jawild_8",
+        "character": "比",
+        "page": "50",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/1",
+        "writer": "jawild_8",
+        "character": "価",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/2",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/3",
+        "writer": "jawild_8",
+        "character": "合",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/5",
+        "writer": "jawild_8",
+        "character": "電",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/6",
+        "writer": "jawild_8",
+        "character": "子",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/7",
+        "writer": "jawild_8",
+        "character": "対",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/10",
+        "writer": "jawild_8",
+        "character": "有",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/17",
+        "writer": "jawild_8",
+        "character": "安",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/18",
+        "writer": "jawild_8",
+        "character": "定",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/19",
+        "writer": "jawild_8",
+        "character": "化",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/23",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/24",
+        "writer": "jawild_8",
+        "character": "合",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/26",
+        "writer": "jawild_8",
+        "character": "電",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/27",
+        "writer": "jawild_8",
+        "character": "荷",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/29",
+        "writer": "jawild_8",
+        "character": "引",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/34",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/40",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/41",
+        "writer": "jawild_8",
+        "character": "合",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/44",
+        "writer": "jawild_8",
+        "character": "由",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/45",
+        "writer": "jawild_8",
+        "character": "電",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/46",
+        "writer": "jawild_8",
+        "character": "子",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/48",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/49",
+        "writer": "jawild_8",
+        "character": "晶",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/50",
+        "writer": "jawild_8",
+        "character": "全",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/51",
+        "writer": "jawild_8",
+        "character": "体",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/53",
+        "writer": "jawild_8",
+        "character": "広",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/57",
+        "writer": "jawild_8",
+        "character": "位",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/58",
+        "writer": "jawild_8",
+        "character": "結",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/61",
+        "writer": "jawild_8",
+        "character": "中",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/75",
+        "writer": "jawild_8",
+        "character": "電",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/77",
+        "writer": "jawild_8",
+        "character": "対",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/79",
+        "writer": "jawild_8",
+        "character": "受",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/84",
+        "writer": "jawild_8",
+        "character": "位",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/85",
+        "writer": "jawild_8",
+        "character": "子",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/89",
+        "writer": "jawild_8",
+        "character": "形",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/61/90",
+        "writer": "jawild_8",
+        "character": "成",
+        "page": "61",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/2",
+        "writer": "jawild_19",
+        "character": "細",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/3",
+        "writer": "jawild_19",
+        "character": "胞",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/16",
+        "writer": "jawild_19",
+        "character": "開",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/17",
+        "writer": "jawild_19",
+        "character": "始",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/50",
+        "writer": "jawild_19",
+        "character": "合",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/51",
+        "writer": "jawild_19",
+        "character": "成",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/66",
+        "writer": "jawild_19",
+        "character": "成",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/68",
+        "writer": "jawild_19",
+        "character": "最",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/70",
+        "writer": "jawild_19",
+        "character": "的",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/92",
+        "writer": "jawild_19",
+        "character": "除",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/93",
+        "writer": "jawild_19",
+        "character": "去",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/98",
+        "writer": "jawild_19",
+        "character": "正",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/77/100",
+        "writer": "jawild_19",
+        "character": "行",
+        "page": "77",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_029/4",
+        "writer": "handwriting_029",
+        "character": "議",
+        "page": "handwriting_029",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_029/15",
+        "writer": "handwriting_029",
+        "character": "資",
+        "page": "handwriting_029",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_030/15",
+        "writer": "handwriting_030",
+        "character": "資",
+        "page": "handwriting_030",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_030/27",
+        "writer": "handwriting_030",
+        "character": "置",
+        "page": "handwriting_030",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/0",
+        "writer": "handwriting_033",
+        "character": "明",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/1",
+        "writer": "handwriting_033",
+        "character": "日",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/4",
+        "writer": "handwriting_033",
+        "character": "議",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/6",
+        "writer": "handwriting_033",
+        "character": "午",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/7",
+        "writer": "handwriting_033",
+        "character": "後",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/9",
+        "writer": "handwriting_033",
+        "character": "時",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/24",
+        "writer": "handwriting_033",
+        "character": "受",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/25",
+        "writer": "handwriting_033",
+        "character": "付",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_033/27",
+        "writer": "handwriting_033",
+        "character": "置",
+        "page": "handwriting_033",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/0",
+        "writer": "handwriting_034",
+        "character": "明",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/1",
+        "writer": "handwriting_034",
+        "character": "日",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/3",
+        "writer": "handwriting_034",
+        "character": "会",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/4",
+        "writer": "handwriting_034",
+        "character": "議",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/6",
+        "writer": "handwriting_034",
+        "character": "午",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_034/7",
+        "writer": "handwriting_034",
+        "character": "後",
+        "page": "handwriting_034",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_035/0",
+        "writer": "handwriting_035",
+        "character": "明",
+        "page": "handwriting_035",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_035/1",
+        "writer": "handwriting_035",
+        "character": "日",
+        "page": "handwriting_035",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_035/3",
+        "writer": "handwriting_035",
+        "character": "会",
+        "page": "handwriting_035",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_035/4",
+        "writer": "handwriting_035",
+        "character": "議",
+        "page": "handwriting_035",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/0",
+        "writer": "handwriting_036",
+        "character": "明",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/1",
+        "writer": "handwriting_036",
+        "character": "日",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/4",
+        "writer": "handwriting_036",
+        "character": "議",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/24",
+        "writer": "handwriting_036",
+        "character": "受",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/25",
+        "writer": "handwriting_036",
+        "character": "付",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_036/27",
+        "writer": "handwriting_036",
+        "character": "置",
+        "page": "handwriting_036",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_046/0",
+        "writer": "handwriting_046",
+        "character": "明",
+        "page": "handwriting_046",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_046/1",
+        "writer": "handwriting_046",
+        "character": "日",
+        "page": "handwriting_046",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_047/0",
+        "writer": "handwriting_047",
+        "character": "明",
+        "page": "handwriting_047",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_047/1",
+        "writer": "handwriting_047",
+        "character": "日",
+        "page": "handwriting_047",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_047/3",
+        "writer": "handwriting_047",
+        "character": "会",
+        "page": "handwriting_047",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "ingcrowd/handwriting_048/0",
+        "writer": "handwriting_048",
+        "character": "明",
+        "page": "handwriting_048",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "sample": "jawild/55/0",
+        "writer": "jawild_3",
+        "character": "応",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/7",
+        "writer": "jawild_3",
+        "character": "線",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/12",
+        "writer": "jawild_3",
+        "character": "超",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/16",
+        "writer": "jawild_3",
+        "character": "塑",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/17",
+        "writer": "jawild_3",
+        "character": "性",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/30",
+        "writer": "jawild_3",
+        "character": "用",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/39",
+        "writer": "jawild_3",
+        "character": "曲",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/40",
+        "writer": "jawild_3",
+        "character": "線",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/46",
+        "writer": "jawild_3",
+        "character": "数",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/47",
+        "writer": "jawild_3",
+        "character": "値",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/48",
+        "writer": "jawild_3",
+        "character": "実",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/49",
+        "writer": "jawild_3",
+        "character": "装",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/54",
+        "writer": "jawild_3",
+        "character": "小",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/55",
+        "writer": "jawild_3",
+        "character": "数",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/57",
+        "writer": "jawild_3",
+        "character": "書",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/60",
+        "writer": "jawild_3",
+        "character": "演",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/61",
+        "writer": "jawild_3",
+        "character": "算",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/62",
+        "writer": "jawild_3",
+        "character": "誤",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/63",
+        "writer": "jawild_3",
+        "character": "差",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/65",
+        "writer": "jawild_3",
+        "character": "曲",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/55/66",
+        "writer": "jawild_3",
+        "character": "線",
+        "page": "55",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/13",
+        "writer": "jawild_3",
+        "character": "水",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/15",
+        "writer": "jawild_3",
+        "character": "溶",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/20",
+        "writer": "jawild_3",
+        "character": "酸",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/37",
+        "writer": "jawild_3",
+        "character": "酸",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/44",
+        "writer": "jawild_3",
+        "character": "酸",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/45",
+        "writer": "jawild_3",
+        "character": "性",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/47",
+        "writer": "jawild_3",
+        "character": "示",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/54",
+        "writer": "jawild_3",
+        "character": "化",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/75",
+        "writer": "jawild_3",
+        "character": "化",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/84",
+        "writer": "jawild_3",
+        "character": "成",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/85",
+        "writer": "jawild_3",
+        "character": "芳",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/92",
+        "writer": "jawild_3",
+        "character": "電",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/95",
+        "writer": "jawild_3",
+        "character": "共",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/96",
+        "writer": "jawild_3",
+        "character": "鳴",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/98",
+        "writer": "jawild_3",
+        "character": "電",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/99",
+        "writer": "jawild_3",
+        "character": "荷",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/100",
+        "writer": "jawild_3",
+        "character": "分",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/101",
+        "writer": "jawild_3",
+        "character": "布",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/103",
+        "writer": "jawild_3",
+        "character": "安",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/104",
+        "writer": "jawild_3",
+        "character": "定",
+        "page": "63",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/63/105",
+        "writer": "jawild_3",
+        "character": "化",
+        "page": "63",
+        "license": "Apache-2.0"
+      }
+    ],
+    "validation_support": [
+      {
+        "sample": "jawild/42/7",
+        "writer": "jawild_7",
+        "character": "例",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/9",
+        "writer": "jawild_7",
+        "character": "積",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/12",
+        "writer": "jawild_7",
+        "character": "微",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/16",
+        "writer": "jawild_7",
+        "character": "要",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/17",
+        "writer": "jawild_7",
+        "character": "素",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/19",
+        "writer": "jawild_7",
+        "character": "構",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/40",
+        "writer": "jawild_7",
+        "character": "例",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/45",
+        "writer": "jawild_7",
+        "character": "上",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/50",
+        "writer": "jawild_7",
+        "character": "答",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/81",
+        "writer": "jawild_7",
+        "character": "以",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/82",
+        "writer": "jawild_7",
+        "character": "下",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/42/84",
+        "writer": "jawild_7",
+        "character": "抑",
+        "page": "42",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/0",
+        "writer": "jawild_7",
+        "character": "材",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/1",
+        "writer": "jawild_7",
+        "character": "料",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/3",
+        "writer": "jawild_7",
+        "character": "学",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/7",
+        "writer": "jawild_7",
+        "character": "疲",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/8",
+        "writer": "jawild_7",
+        "character": "労",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/9",
+        "writer": "jawild_7",
+        "character": "限",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/10",
+        "writer": "jawild_7",
+        "character": "界",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/31",
+        "writer": "jawild_7",
+        "character": "程",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/35",
+        "writer": "jawild_7",
+        "character": "許",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/36",
+        "writer": "jawild_7",
+        "character": "容",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/49/53",
+        "writer": "jawild_7",
+        "character": "幅",
+        "page": "49",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/0",
+        "writer": "jawild_7",
+        "character": "赤",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/6",
+        "writer": "jawild_7",
+        "character": "官",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/7",
+        "writer": "jawild_7",
+        "character": "能",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/27",
+        "writer": "jawild_7",
+        "character": "現",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/33",
+        "writer": "jawild_7",
+        "character": "伸",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/34",
+        "writer": "jawild_7",
+        "character": "縮",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/36",
+        "writer": "jawild_7",
+        "character": "約",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/46",
+        "writer": "jawild_7",
+        "character": "強",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/49",
+        "writer": "jawild_7",
+        "character": "収",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/57",
+        "writer": "jawild_7",
+        "character": "効",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/61",
+        "writer": "jawild_7",
+        "character": "接",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/70",
+        "writer": "jawild_7",
+        "character": "弱",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/75",
+        "writer": "jawild_7",
+        "character": "帯",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/85",
+        "writer": "jawild_7",
+        "character": "試",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/86",
+        "writer": "jawild_7",
+        "character": "料",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/88",
+        "writer": "jawild_7",
+        "character": "薄",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/89",
+        "writer": "jawild_7",
+        "character": "膜",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/95",
+        "writer": "jawild_7",
+        "character": "吸",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/97",
+        "writer": "jawild_7",
+        "character": "強",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/100",
+        "writer": "jawild_7",
+        "character": "約",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/104",
+        "writer": "jawild_7",
+        "character": "倍",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/106",
+        "writer": "jawild_7",
+        "character": "増",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/107",
+        "writer": "jawild_7",
+        "character": "加",
+        "page": "60",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/60/113",
+        "writer": "jawild_7",
+        "character": "観",
+        "page": "60",
+        "license": "Apache-2.0"
+      }
+    ],
+    "test_support": [
+      {
+        "sample": "jawild/68/1",
+        "writer": "jawild_8",
+        "character": "極",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/5",
+        "writer": "jawild_8",
+        "character": "標",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/7",
+        "writer": "jawild_8",
+        "character": "還",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/8",
+        "writer": "jawild_8",
+        "character": "元",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/13",
+        "writer": "jawild_8",
+        "character": "金",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/14",
+        "writer": "jawild_8",
+        "character": "属",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/19",
+        "writer": "jawild_8",
+        "character": "金",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/20",
+        "writer": "jawild_8",
+        "character": "属",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/32",
+        "writer": "jawild_8",
+        "character": "大",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/37",
+        "writer": "jawild_8",
+        "character": "自",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/38",
+        "writer": "jawild_8",
+        "character": "発",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/52",
+        "writer": "jawild_8",
+        "character": "参",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/53",
+        "writer": "jawild_8",
+        "character": "照",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/55",
+        "writer": "jawild_8",
+        "character": "極",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/57",
+        "writer": "jawild_8",
+        "character": "銀",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/59",
+        "writer": "jawild_8",
+        "character": "塩",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/61",
+        "writer": "jawild_8",
+        "character": "銀",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/73",
+        "writer": "jawild_8",
+        "character": "補",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/80",
+        "writer": "jawild_8",
+        "character": "考",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/81",
+        "writer": "jawild_8",
+        "character": "慮",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/84",
+        "writer": "jawild_8",
+        "character": "必",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/85",
+        "writer": "jawild_8",
+        "character": "要",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/92",
+        "writer": "jawild_8",
+        "character": "密",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/96",
+        "writer": "jawild_8",
+        "character": "極",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/99",
+        "writer": "jawild_8",
+        "character": "積",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/101",
+        "writer": "jawild_8",
+        "character": "割",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/113",
+        "writer": "jawild_8",
+        "character": "統",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/119",
+        "writer": "jawild_8",
+        "character": "較",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/121",
+        "writer": "jawild_8",
+        "character": "容",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/68/122",
+        "writer": "jawild_8",
+        "character": "易",
+        "page": "68",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/37",
+        "writer": "jawild_8",
+        "character": "核",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/39",
+        "writer": "jawild_8",
+        "character": "移",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/43",
+        "writer": "jawild_8",
+        "character": "転",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/44",
+        "writer": "jawild_8",
+        "character": "写",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/45",
+        "writer": "jawild_8",
+        "character": "活",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/52",
+        "writer": "jawild_8",
+        "character": "倍",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/57",
+        "writer": "jawild_8",
+        "character": "増",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/58",
+        "writer": "jawild_8",
+        "character": "殖",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/64",
+        "writer": "jawild_8",
+        "character": "増",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/65",
+        "writer": "jawild_8",
+        "character": "幅",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/73",
+        "writer": "jawild_8",
+        "character": "系",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/90",
+        "writer": "jawild_8",
+        "character": "活",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/93/100",
+        "writer": "jawild_8",
+        "character": "抑",
+        "page": "93",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/19",
+        "writer": "jawild_3",
+        "character": "導",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/50",
+        "writer": "jawild_3",
+        "character": "起",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/65",
+        "writer": "jawild_3",
+        "character": "閉",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/66",
+        "writer": "jawild_3",
+        "character": "回",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/67",
+        "writer": "jawild_3",
+        "character": "路",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/69",
+        "writer": "jawild_3",
+        "character": "抵",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/70",
+        "writer": "jawild_3",
+        "character": "抗",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/28/90",
+        "writer": "jawild_3",
+        "character": "発",
+        "page": "28",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/0",
+        "writer": "jawild_3",
+        "character": "疲",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/1",
+        "writer": "jawild_3",
+        "character": "労",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/2",
+        "writer": "jawild_3",
+        "character": "寿",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/3",
+        "writer": "jawild_3",
+        "character": "命",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/4",
+        "writer": "jawild_3",
+        "character": "評",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/9",
+        "writer": "jawild_3",
+        "character": "鋼",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/10",
+        "writer": "jawild_3",
+        "character": "材",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/41",
+        "writer": "jawild_3",
+        "character": "幅",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/49",
+        "writer": "jawild_3",
+        "character": "以",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/50",
+        "writer": "jawild_3",
+        "character": "下",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/54",
+        "writer": "jawild_3",
+        "character": "領",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/55",
+        "writer": "jawild_3",
+        "character": "域",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/71",
+        "writer": "jawild_3",
+        "character": "部",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/72",
+        "writer": "jawild_3",
+        "character": "品",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/74",
+        "writer": "jawild_3",
+        "character": "寿",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/75",
+        "writer": "jawild_3",
+        "character": "命",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/88",
+        "writer": "jawild_3",
+        "character": "保",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/38/89",
+        "writer": "jawild_3",
+        "character": "証",
+        "page": "38",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/3",
+        "writer": "jawild_3",
+        "character": "取",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/4",
+        "writer": "jawild_3",
+        "character": "得",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/29",
+        "writer": "jawild_3",
+        "character": "約",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/39",
+        "writer": "jawild_3",
+        "character": "能",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/41",
+        "writer": "jawild_3",
+        "character": "得",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/52",
+        "writer": "jawild_3",
+        "character": "以",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/53",
+        "writer": "jawild_3",
+        "character": "下",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/55",
+        "writer": "jawild_3",
+        "character": "抑",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/58",
+        "writer": "jawild_3",
+        "character": "必",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/59",
+        "writer": "jawild_3",
+        "character": "要",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/83",
+        "writer": "jawild_3",
+        "character": "帯",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/84",
+        "writer": "jawild_3",
+        "character": "域",
+        "page": "45",
+        "license": "Apache-2.0"
+      },
+      {
+        "sample": "jawild/45/100",
+        "writer": "jawild_3",
+        "character": "絞",
+        "page": "45",
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  "held_characters": [
+    "付",
+    "伝",
+    "位",
+    "価",
+    "係",
+    "値",
+    "再",
+    "出",
+    "分",
+    "前",
+    "去",
+    "合",
+    "同",
+    "壁",
+    "定",
+    "対",
+    "引",
+    "形",
+    "後",
+    "憲",
+    "持",
+    "整",
+    "時",
+    "晶",
+    "曜",
+    "最",
+    "析",
+    "構",
+    "機",
+    "比",
+    "測",
+    "由",
+    "確",
+    "算",
+    "細",
+    "結",
+    "胞",
+    "表",
+    "製",
+    "複",
+    "観",
+    "解",
+    "設",
+    "講",
+    "謝",
+    "識",
+    "議",
+    "護",
+    "超",
+    "較",
+    "鑑",
+    "開",
+    "除",
+    "響",
+    "験",
+    "鬱"
+  ],
+  "phase28_fit_crops": 405,
+  "extra_candidates": {
+    "population": 310,
+    "validation_support": 92,
+    "test_support": 160,
+    "test": 59
+  },
+  "added_sources": {
+    "6": {
+      "role": "population",
+      "writer": "jawild_2",
+      "sha256": "58f82510de8eabd5c1d5826cfa5a87531de2afdb1d506a071220e93a74defe4b",
+      "tool": "tablet"
+    },
+    "25": {
+      "role": "population",
+      "writer": "jawild_2",
+      "sha256": "9f69be2eed54ef158ca507d95dce862e0d24bb35a576efb86df244b2ca75ee5f",
+      "tool": "tablet"
+    },
+    "64": {
+      "role": "population",
+      "writer": "jawild_4",
+      "sha256": "fdb91dc56dc9b3d941da89c7ed3c26ea065a9f2e3189e6abd5ec019c0f4009fa",
+      "tool": "tablet"
+    },
+    "80": {
+      "role": "population",
+      "writer": "jawild_4",
+      "sha256": "5eb1fd2965896880b5a30fff7f6718231d5fe84102ff5f63c8f363a1c3419317",
+      "tool": "tablet"
+    },
+    "65": {
+      "role": "population",
+      "writer": "jawild_5",
+      "sha256": "1dde8afdd864814f3d0d93bc718827689dedddda22fcdc19dbec374e43ca766f",
+      "tool": "tablet"
+    },
+    "116": {
+      "role": "population",
+      "writer": "jawild_5",
+      "sha256": "f31abd0dc04e9187cfb5a7166b1ed697af54e25e6414b602f7cc9894a86c44ef",
+      "tool": "tablet"
+    },
+    "58": {
+      "role": "population",
+      "writer": "jawild_6",
+      "sha256": "513314f99dbf77ea351412a745c21d4fb752ef99ceda4aba28af77be2059c255",
+      "tool": "tablet"
+    },
+    "74": {
+      "role": "population",
+      "writer": "jawild_6",
+      "sha256": "5afffd92cfd36467957497eb0a4d77764758a6e41a7e9c371a39932e902e3973",
+      "tool": "tablet"
+    },
+    "42": {
+      "role": "validation_support",
+      "writer": "jawild_7",
+      "sha256": "5ca94fd4f685f8c6e935566e75329f6bffd4013c62eb64d5e9994f64ecbed768",
+      "tool": "tablet"
+    },
+    "49": {
+      "role": "validation_support",
+      "writer": "jawild_7",
+      "sha256": "60f6f5673774452e65b90ecde74ef994a641adae90e080a26a29cecfea47d0da",
+      "tool": "tablet"
+    },
+    "60": {
+      "role": "validation_support",
+      "writer": "jawild_7",
+      "sha256": "cebd9541904a847bd561a8c7338ef75549de4992096a786b968816be407e4ad5",
+      "tool": "tablet"
+    },
+    "68": {
+      "role": "test_support",
+      "writer": "jawild_8",
+      "sha256": "7805b321db59d28c2b30597956f6c38e6038d7c2d590e3ed55f179a56b656660",
+      "tool": "tablet"
+    },
+    "93": {
+      "role": "test_support",
+      "writer": "jawild_8",
+      "sha256": "e20f735f841c9736702523fbb82ed43e83ae7efa2122bc3f7a46124010c97897",
+      "tool": "tablet"
+    },
+    "28": {
+      "role": "test_support",
+      "writer": "jawild_3",
+      "sha256": "f9f6e87c108328211858d2810d2bf3a58d2df1f166344c7141ca7346fe96fbca",
+      "tool": "whilte_bord"
+    },
+    "38": {
+      "role": "test_support",
+      "writer": "jawild_3",
+      "sha256": "7a0380af46cc841a4e5ad4192cd614f6e107d0eba6c81ad56030214ad54c5839",
+      "tool": "whilte_bord"
+    },
+    "45": {
+      "role": "test_support",
+      "writer": "jawild_3",
+      "sha256": "6feb500f8f69e2dba0df822cbdad7d6a4d33671daa189953c5f9376c071db933",
+      "tool": "whilte_bord"
+    },
+    "55": {
+      "role": "test",
+      "writer": "jawild_3",
+      "sha256": "109d13f4d13322f5decac62eb687128df9a5c107ae54aeff084f7fa2b50546f4",
+      "tool": "whilte_bord"
+    },
+    "63": {
+      "role": "test",
+      "writer": "jawild_3",
+      "sha256": "f8c2e9a4a8db2ead6350174aa57bb48bf7bcc895e495c2c77606b8d6391ad70e",
+      "tool": "whilte_bord"
+    }
+  }
+}
