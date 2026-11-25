@@ -14,22 +14,27 @@ from .ocr import box_original, ink
 RESOLUTION = 144
 
 
+def normalization(box, reference):
+    """Resize and paste parameters used by normalizing a thresholded crop."""
+    extent = np.asarray(box[2:]) - box[:2]
+    rect = curve_bounds(reference)
+    scale = min(88.0, np.ptp(rect, axis=0).max()) / max(extent)
+    size = np.maximum(1, np.round(extent * scale / CELL * RESOLUTION).astype(int))
+    center = np.clip(rect.mean(axis=0), 17, 92) / CELL * RESOLUTION
+    left = np.clip(np.round(center - size / 2).astype(int), 1, RESOLUTION - size - 1)
+    return size, left
+
+
 def normalized_ink(mask, box, reference):
     x0, y0, x1, y1 = box
     crop = mask[y0:y1, x0:x1]
     if min(crop.shape) < 2 or not crop.any():
         raise ValueError("Character box has insufficient visible ink")
-    rect = curve_bounds(reference)
-    scale = min(88.0, np.ptp(rect, axis=0).max()) / max(crop.shape)
-    size = np.maximum(
-        1, np.round(np.array(crop.shape[::-1]) * scale / CELL * RESOLUTION).astype(int)
-    )
+    size, left = normalization(box, reference)
     dest = Image.new("L", (RESOLUTION, RESOLUTION))
     patch = Image.fromarray(crop.astype("uint8") * 255).resize(
         tuple(size), Image.Resampling.NEAREST
     )
-    center = np.clip(rect.mean(axis=0), 17, 92) / CELL * RESOLUTION
-    left = np.clip(np.round(center - size / 2).astype(int), 1, RESOLUTION - size - 1)
     dest.paste(patch, tuple(left))
     return np.asarray(dest) > 0
 

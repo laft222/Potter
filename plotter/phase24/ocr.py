@@ -35,16 +35,19 @@ def distance(a, b):
     return row[-1]
 
 
-def ink(image):
+def ink(image, *, trace=None):
     im = np.asarray(image.convert("L"), dtype=np.uint8)
     local = threshold_sauvola(im, window_size=29, k=0.13)
-    components, _ = label(im < np.minimum(local, 219))
+    binary = im < np.minimum(local, 219)
+    if trace is not None:
+        trace["threshold"] = binary
+    components, _ = label(binary)
     areas = np.bincount(components.ravel())
     areas[0] = 0
     return areas[components] >= 5
 
 
-def prepare(path):
+def prepare(path, *, trace=None):
     with Image.open(path) as original:
         if max(original.size) > 16000 or math.prod(original.size) > 30_000_000:
             raise ValueError("Image exceeds 30 megapixels or 16,000 pixels on one side")
@@ -54,11 +57,15 @@ def prepare(path):
     size = gray.size
     scale = min(1.0, 2700 / max(size))
     gray = gray.resize(tuple(round(s * scale) for s in size), Image.Resampling.LANCZOS)
+    if trace is not None:
+        trace["resized"] = gray
     raster = np.asarray(gray, dtype=np.float32)
     bg = gaussian_filter(raster, 15)
     corrected = Image.fromarray(
         np.clip(raster * 250 / np.maximum(bg, 15), 0, 255).astype("uint8")
     )
+    if trace is not None:
+        trace["illumination"] = corrected
     mask = ink(corrected)
 
     def concentration(count):

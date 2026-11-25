@@ -103,7 +103,8 @@ class StyleEngine:
         }
 
     def train(
-        self, rows, analyses, provenance, seed=22426, *, signature=None, prior=None
+        self, rows, analyses, provenance, seed=22426, *, signature=None, prior=None,
+        include_native=True,
     ):
         if len(rows) < 3:
             raise ValueError(
@@ -127,7 +128,7 @@ class StyleEngine:
             items.append(
                 (c, {"confidence": max(w), "global": global_mean, "local": local_mean})
             )
-        native = train(items, features, seed, methods=NATIVE)
+        native = train(items, features, seed, methods=NATIVE) if include_native else None
         weights = np.array([r["confidence"] for _, r in items])
         expected = np.average([r["global"] for _, r in items], axis=0, weights=weights)
         inputs = np.vstack([features(c)["style"] for c, _ in items])

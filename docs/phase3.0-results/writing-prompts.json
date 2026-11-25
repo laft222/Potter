@@ -1,0 +1,566 @@
+{
+  "glyphs": [
+    {
+      "character": "残",
+      "added_component_roles": [
+        "component|一|1|",
+        "component|一|1|bottom",
+        "component|一|1|top",
+        "component|三|1|",
+        "component|三|2|",
+        "component|丶|1|",
+        "component|丿|1|",
+        "component|夕|3|",
+        "component|弋|1|",
+        "component|弋|2|",
+        "component|戈|4|",
+        "component|戋|6|right",
+        "component|歹|4|left"
+      ],
+      "strokes": 10
+    },
+    {
+      "character": "狭",
+      "added_component_roles": [
+        "component|⺨|3|left",
+        "component|二|1|",
+        "component|人|1|left",
+        "component|人|2|right",
+        "component|从|3|",
+        "component|大|1|",
+        "component|大|2|",
+        "component|夹|6|right"
+      ],
+      "strokes": 9
+    },
+    {
+      "character": "慈",
+      "added_component_roles": [
+        "component|亠|1|",
+        "component|八|1|",
+        "component|兹|9|top",
+        "component|幺|3|",
+        "component|心|4|bottom",
+        "component|玄|1|",
+        "component|玄|3|left",
+        "component|玄|3|right",
+        "component|艹|3|top"
+      ],
+      "strokes": 13
+    },
+    {
+      "character": "艶",
+      "added_component_roles": [
+        "component|十|1|",
+        "component|己|4|",
+        "component|巴|4|bottom",
+        "component|廾|3|",
+        "component|日|1|",
+        "component|日|2|",
+        "component|曲|6|top",
+        "component|色|6|right",
+        "component|豆|7|bottom",
+        "component|豊|13|left",
+        "component|𠂊|2|top"
+      ],
+      "strokes": 19
+    },
+    {
+      "character": "摯",
+      "added_component_roles": [
+        "component|䒑|1|",
+        "component|䒑|2|",
+        "component|丸|3|right",
+        "component|乙|1|",
+        "component|九|2|",
+        "component|十|2|",
+        "component|土|3|top",
+        "component|執|11|top",
+        "component|干|3|bottom",
+        "component|幸|8|left",
+        "component|手|4|bottom",
+        "component|𢆉|5|"
+      ],
+      "strokes": 15
+    },
+    {
+      "character": "務",
+      "added_component_roles": [
+        "component|マ|2|top",
+        "component|乂|2|bottom",
+        "component|亅|1|",
+        "component|了|2|bottom",
+        "component|予|4|",
+        "component|力|2|bottom",
+        "component|攵|4|top",
+        "component|矛|5|left",
+        "component|𠂉|2|top"
+      ],
+      "strokes": 11
+    },
+    {
+      "character": "璧",
+      "added_component_roles": [
+        "component|亠|2|top",
+        "component|十|2|bottom",
+        "component|口|3|",
+        "component|尸|3|enclosure",
+        "component|玉|5|bottom",
+        "component|王|4|",
+        "component|立|5|top",
+        "component|辛|7|right",
+        "component|辟|13|top",
+        "component|𡰪|6|"
+      ],
+      "strokes": 18
+    },
+    {
+      "character": "擬",
+      "added_component_roles": [
+        "component|マ|2|",
+        "component|人|2|",
+        "component|匕|2|",
+        "component|卜|2|",
+        "component|大|3|",
+        "component|天|4|",
+        "component|扌|3|left",
+        "component|疋|5|",
+        "component|疑|14|right",
+        "component|矢|5|"
+      ],
+      "strokes": 17
+    },
+    {
+      "character": "購",
+      "added_component_roles": [
+        "component|三|5|top",
+        "component|八|2|bottom",
+        "component|冂|2|",
+        "component|冉|5|",
+        "component|再|1|",
+        "component|再|5|bottom",
+        "component|冓|10|right",
+        "component|土|3|",
+        "component|目|5|top",
+        "component|貝|7|left"
+      ],
+      "strokes": 17
+    },
+    {
+      "character": "蜜",
+      "added_component_roles": [
+        "component|丨|1|",
+        "component|中|4|",
+        "component|冖|2|",
+        "component|宀|3|",
+        "component|宓|8|top",
+        "component|心|1|",
+        "component|心|3|",
+        "component|必|5|",
+        "component|虫|6|bottom"
+      ],
+      "strokes": 14
+    },
+    {
+      "character": "勘",
+      "added_component_roles": [
+        "component|丿|1|left",
+        "component|儿|2|",
+        "component|八|2|",
+        "component|力|2|right",
+        "component|匚|1|",
+        "component|匹|4|bottom",
+        "component|廿|1|",
+        "component|廿|3|",
+        "component|甘|5|top",
+        "component|甚|9|left"
+      ],
+      "strokes": 11
+    },
+    {
+      "character": "簿",
+      "added_component_roles": [
+        "component|寸|3|bottom",
+        "component|専|3|",
+        "component|専|6|",
+        "component|尃|10|right",
+        "component|氵|3|left",
+        "component|溥|13|bottom",
+        "component|用|5|",
+        "component|甫|7|top",
+        "component|竹|6|top"
+      ],
+      "strokes": 19
+    },
+    {
+      "character": "郡",
+      "added_component_roles": [
+        "component|⺕|3|",
+        "component|⻏|3|right",
+        "component|君|7|left",
+        "component|尸|1|",
+        "component|尸|2|",
+        "component|尹|4|"
+      ],
+      "strokes": 10
+    },
+    {
+      "character": "殻",
+      "added_component_roles": [
+        "component|冖|2|bottom",
+        "component|几|2|",
+        "component|几|2|top",
+        "component|又|2|bottom",
+        "component|士|3|top",
+        "component|壳|7|left",
+        "component|殳|4|right"
+      ],
+      "strokes": 11
+    },
+    {
+      "character": "騎",
+      "added_component_roles": [
+        "component|丁|1|",
+        "component|可|5|bottom",
+        "component|大|3|top",
+        "component|奇|8|right",
+        "component|灬|4|",
+        "component|馬|10|left"
+      ],
+      "strokes": 18
+    },
+    {
+      "character": "巣",
+      "added_component_roles": [
+        "component|⺍|3|top",
+        "component|日|4|",
+        "component|木|4|",
+        "component|果|8|bottom",
+        "component|田|1|",
+        "component|田|4|"
+      ],
+      "strokes": 11
+    },
+    {
+      "character": "税",
+      "added_component_roles": [
+        "component|丿|1|top",
+        "component|儿|2|bottom",
+        "component|兄|5|bottom",
+        "component|兌|7|right",
+        "component|八|2|top",
+        "component|口|3|top",
+        "component|木|4|bottom",
+        "component|禾|5|left"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "督",
+      "added_component_roles": [
+        "component|上|3|top",
+        "component|又|2|right",
+        "component|叔|8|top",
+        "component|小|3|bottom",
+        "component|尗|6|left",
+        "component|目|5|bottom"
+      ],
+      "strokes": 13
+    },
+    {
+      "character": "焼",
+      "added_component_roles": [
+        "component|兀|1|",
+        "component|十|2|top",
+        "component|卉|5|top",
+        "component|尭|8|right",
+        "component|廾|3|bottom",
+        "component|火|4|left"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "壇",
+      "added_component_roles": [
+        "component|㐭|8|",
+        "component|亶|13|right",
+        "component|囗|1|",
+        "component|囗|2|",
+        "component|回|6|",
+        "component|土|3|left",
+        "component|日|4|top",
+        "component|旦|5|bottom"
+      ],
+      "strokes": 16
+    },
+    {
+      "character": "型",
+      "added_component_roles": [
+        "component|刂|2|",
+        "component|刑|6|top",
+        "component|土|3|bottom",
+        "component|干|1|",
+        "component|干|3|",
+        "component|开|4|"
+      ],
+      "strokes": 9
+    },
+    {
+      "character": "礎",
+      "added_component_roles": [
+        "component|木|4|left",
+        "component|木|4|right",
+        "component|林|8|top",
+        "component|楚|13|right",
+        "component|疋|5|bottom",
+        "component|石|5|left"
+      ],
+      "strokes": 18
+    },
+    {
+      "character": "慌",
+      "added_component_roles": [
+        "component|亠|2|",
+        "component|亡|3|top",
+        "component|匸|1|",
+        "component|川|3|bottom",
+        "component|忄|3|left",
+        "component|荒|9|right"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "魔",
+      "added_component_roles": [
+        "component|厂|2|",
+        "component|厶|2|",
+        "component|广|3|",
+        "component|林|8|",
+        "component|田|5|",
+        "component|甶|6|top",
+        "component|鬼|10|",
+        "component|麻|11|enclosure"
+      ],
+      "strokes": 21
+    },
+    {
+      "character": "儀",
+      "added_component_roles": [
+        "component|䒑|3|",
+        "component|亻|2|left",
+        "component|戈|1|",
+        "component|戈|3|",
+        "component|我|7|bottom",
+        "component|羊|6|top",
+        "component|義|13|right"
+      ],
+      "strokes": 15
+    },
+    {
+      "character": "窟",
+      "added_component_roles": [
+        "component|凵|2|",
+        "component|出|5|",
+        "component|宀|3|top",
+        "component|屈|8|bottom",
+        "component|山|3|",
+        "component|穴|5|top"
+      ],
+      "strokes": 13
+    },
+    {
+      "character": "膨",
+      "added_component_roles": [
+        "component|吉|3|",
+        "component|吉|6|",
+        "component|士|3|",
+        "component|壴|9|left",
+        "component|彡|3|right",
+        "component|彭|12|right",
+        "component|月|4|left",
+        "component|豆|1|",
+        "component|豆|3|"
+      ],
+      "strokes": 16
+    },
+    {
+      "character": "戯",
+      "added_component_roles": [
+        "component|七|2|",
+        "component|业|5|",
+        "component|戈|4|right",
+        "component|虍|6|enclosure",
+        "component|虚|11|left"
+      ],
+      "strokes": 15
+    },
+    {
+      "character": "媛",
+      "added_component_roles": [
+        "component|⺤|4|top",
+        "component|又|2|",
+        "component|友|4|",
+        "component|女|3|left",
+        "component|爰|9|right"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "憩",
+      "added_component_roles": [
+        "component|千|3|top",
+        "component|口|3|bottom",
+        "component|心|4|",
+        "component|息|4|bottom",
+        "component|息|6|right",
+        "component|目|5|",
+        "component|自|6|",
+        "component|舌|6|left"
+      ],
+      "strokes": 16
+    },
+    {
+      "character": "隣",
+      "added_component_roles": [
+        "component|⻖|3|left",
+        "component|㐄|4|right",
+        "component|夕|3|left",
+        "component|米|6|top",
+        "component|粦|13|right",
+        "component|舛|7|bottom"
+      ],
+      "strokes": 16
+    },
+    {
+      "character": "御",
+      "added_component_roles": [
+        "component|亻|2|",
+        "component|午|4|",
+        "component|卜|1|",
+        "component|卩|2|right",
+        "component|卸|9|right",
+        "component|干|2|",
+        "component|彳|3|left",
+        "component|止|1|",
+        "component|正|2|bottom",
+        "component|正|3|"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "輝",
+      "added_component_roles": [
+        "component|⺌|3|top",
+        "component|兀|3|bottom",
+        "component|光|6|left",
+        "component|冖|2|top",
+        "component|車|7|bottom",
+        "component|軍|9|right"
+      ],
+      "strokes": 15
+    },
+    {
+      "character": "願",
+      "added_component_roles": [
+        "component|CDP-8BC4|8|",
+        "component|厂|2|enclosure",
+        "component|原|10|left",
+        "component|小|3|",
+        "component|日|4|bottom",
+        "component|白|5|",
+        "component|貝|7|",
+        "component|頁|9|right"
+      ],
+      "strokes": 19
+    },
+    {
+      "character": "欄",
+      "added_component_roles": [
+        "component|口|1|",
+        "component|口|2|",
+        "component|木|1|",
+        "component|木|3|",
+        "component|束|8|",
+        "component|柬|8|",
+        "component|門|8|enclosure",
+        "component|闌|16|right"
+      ],
+      "strokes": 20
+    },
+    {
+      "character": "醸",
+      "added_component_roles": [
+        "component|㐮|13|right",
+        "component|三|2|bottom",
+        "component|六|4|",
+        "component|西|1|",
+        "component|西|5|",
+        "component|酉|7|left",
+        "component|𧘇|4|bottom"
+      ],
+      "strokes": 20
+    },
+    {
+      "character": "縫",
+      "added_component_roles": [
+        "component|⻌|3|",
+        "component|三|3|",
+        "component|丰|4|",
+        "component|夂|3|",
+        "component|夆|7|",
+        "component|糸|6|left",
+        "component|逢|10|right"
+      ],
+      "strokes": 16
+    },
+    {
+      "character": "熊",
+      "added_component_roles": [
+        "component|䏍|6|left",
+        "component|匕|2|bottom",
+        "component|匕|2|top",
+        "component|厶|2|top",
+        "component|月|4|bottom",
+        "component|灬|4|bottom",
+        "component|能|10|top"
+      ],
+      "strokes": 14
+    },
+    {
+      "character": "喫",
+      "added_component_roles": [
+        "component|刀|2|right",
+        "component|口|3|left",
+        "component|大|3|bottom",
+        "component|契|9|right",
+        "component|龶|4|left"
+      ],
+      "strokes": 12
+    },
+    {
+      "character": "艦",
+      "added_component_roles": [
+        "component|皿|5|bottom",
+        "component|監|15|right",
+        "component|臣|7|left",
+        "component|舟|6|left",
+        "component|𠂉|2|"
+      ],
+      "strokes": 21
+    }
+  ],
+  "writing_lines": [
+    "残狭慈艶摯務璧擬購蜜",
+    "勘簿郡殻騎巣税督焼壇",
+    "型礎慌魔儀窟膨戯媛憩",
+    "隣御輝願欄醸縫熊喫艦"
+  ],
+  "additional_role_coverage": 308,
+  "paper_note": "Writing prompts, not collected samples",
+  "second_context_lines": [
+    "執溝霧凝挟堪卸薄壁態",
+    "鼓犠嬢悦磁醜噴寂原密"
+  ],
+  "repeat_line": "残狭慈艶摯務璧擬購蜜",
+  "second_context_coverage": 151
+}

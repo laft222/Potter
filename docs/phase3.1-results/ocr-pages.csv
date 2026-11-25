@@ -1,0 +1,10 @@
+﻿page,writer,state,expected_lines,detected_lines,matched_lines,expected_chars,match,substitution,deletion,insertion,cer
+22,jawild_7,measured,5,5,5,110,85,20,5,6,0.2818181818181818
+34,jawild_7,measured,5,5,5,99,87,10,2,0,0.12121212121212122
+36,jawild_8,measured,4,4,4,107,97,6,4,0,0.09345794392523364
+43,jawild_8,measured,3,3,3,92,89,0,3,1,0.043478260869565216
+50,jawild_8,measured,3,3,3,91,87,4,0,0,0.04395604395604396
+55,jawild_3,measured,7,6,6,102,75,17,10,4,0.30392156862745096
+61,jawild_8,measured,5,5,5,91,89,2,0,3,0.054945054945054944
+63,jawild_3,measured,8,8,8,108,105,2,1,6,0.08333333333333333
+77,jawild_19,measured,4,4,4,103,99,3,1,0,0.038834951456310676

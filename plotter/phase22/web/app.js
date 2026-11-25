@@ -993,18 +993,22 @@ function compositionStudio(){
   }).catch(e=>status(message,e.message,true));
 }
 
-const routes={studio:()=>studio(),motion:()=>studio(true),repeat,few,transfer,hierarchy,research,comparison:modelComparison,'image-style':imageStyle,composition:compositionStudio,exhibit:()=>exhibition(),'stroke-study':()=>handwritingStudy(),'kanji-parts':()=>kanjiPartStudy(),'component-style':()=>kanjiPartStudy('phase29')};
+const routes={studio:()=>studio(),motion:()=>studio(true),repeat,few,transfer,hierarchy,research,comparison:modelComparison,'image-style':imageStyle,composition:compositionStudio,exhibit:()=>exhibition(),'stroke-study':()=>handwritingStudy(),'kanji-parts':()=>kanjiPartStudy(),'component-style':()=>kanjiPartStudy('phase29'),'writer-analysis':()=>writerAnalysis(),'stroke-audit':()=>strokeAudit(),'recognition-audit':()=>recognitionAudit(),'native-audit':()=>nativeAudit()};
 function route(name){
   epoch++;activePlayer?.pause();activePlayer=null;workspace.replaceChildren();
   for(const b of document.querySelectorAll('[data-tab]')){
     const active=b.dataset.tab===name;b.classList.toggle('selected',active);b.setAttribute('aria-current',active?'page':'false');
   }
   const version=document.querySelector(".intro .phase");
-  if(version)version.textContent=({'component-style':'Phase 2.9','kanji-parts':'Phase 2.8','stroke-study':'Phase 2.7',exhibit:'Phase 2.6'})[name]||'Phase 2.2';
+  if(version)version.textContent=({'native-audit':'Phase 3.3','recognition-audit':'Phase 3.2','stroke-audit':'Phase 3.1','writer-analysis':'Phase 3.0','component-style':'Phase 2.9','kanji-parts':'Phase 2.8','stroke-study':'Phase 2.7',exhibit:'Phase 2.6'})[name]||'Phase 2.2';
   routes[name]();
 }
 api('/api/info').then(data=>{
   info=data;workspace.setAttribute('aria-busy','false');
+  if(data.nativeAudit)document.querySelector('[data-tab="native-audit"]').hidden=false;
+  if(data.recognitionAudit)document.querySelector('[data-tab="recognition-audit"]').hidden=false;
+  if(data.strokeAudit)document.querySelector('[data-tab="stroke-audit"]').hidden=false;
+  if(data.writerAnalysis)document.querySelector('[data-tab="writer-analysis"]').hidden=false;
   if(data.componentStyle)document.querySelector('[data-tab="component-style"]').hidden=false;
   if(data.kanjiHierarchy)document.querySelector('[data-tab="kanji-parts"]').hidden=false;
   if(data.strokeStudy)document.querySelector('[data-tab="stroke-study"]').hidden=false;
@@ -1012,7 +1016,11 @@ api('/api/info').then(data=>{
   if(data.compositionStudio)document.querySelector('[data-tab="composition"]').hidden=false;
   if(data.imageLearning)document.querySelector('[data-tab="image-style"]').hidden=false;
   for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>route(b.dataset.tab);
-  route(data.componentStyle && location.hash==='#component-style'?'component-style':
+  route(data.nativeAudit && location.hash==='#native-audit'?'native-audit':
+    data.recognitionAudit && location.hash==='#recognition-audit'?'recognition-audit':
+    data.strokeAudit && location.hash==='#stroke-audit'?'stroke-audit':
+    data.writerAnalysis && location.hash==='#writer-analysis'?'writer-analysis':
+    data.componentStyle && location.hash==='#component-style'?'component-style':
     data.kanjiHierarchy && location.hash==='#kanji-parts'?'kanji-parts':
     data.strokeStudy && location.hash==='#stroke-study'?'stroke-study':
     data.qualityExhibit && location.hash==='#exhibit'?'exhibit':'studio');

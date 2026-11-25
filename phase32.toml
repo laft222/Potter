@@ -1,0 +1,10 @@
+[study]
+output = "runs/phase3.2"
+phase31 = "phase31.toml"
+validation_pages = ["22", "34"]
+test_pages = ["36", "43", "50", "55", "61", "63", "77"]
+proposals = 2
+top_k = 5
+context_weights = [0.25, 0.55, 1.0]
+adoption_thresholds = [0.40, 0.55, 0.70, 0.85]
+bert = true

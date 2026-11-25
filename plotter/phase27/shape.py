@@ -35,18 +35,21 @@ def visible_frame(paths):
     return anchored(cloud(paths, 36)) * 80.0
 
 
-def ink_refit(paths, skeleton):
+def ink_refit(paths, skeleton, *, trace=None):
     """Re-estimate the image centerline with image evidence and stable branch identity."""
     before = [arc_samples(p, 36) for p in paths]
     distances = cdist(np.concatenate(before), skeleton)
     owner = distances.min(axis=0).reshape(1, -1)
     assigned = distances.reshape(len(before), 36, -1).min(axis=1)
     pieces = []
+    adjusted = []
     for i, (p, current) in enumerate(zip(before, paths, strict=True)):
         # Ink shared by neighboring branches is downweighted rather than reassigned.
         allowed = assigned[i] <= owner[0] + 0.8
         if not allowed.any():
             pieces.append(current)
+            if trace is not None:
+                adjusted.append(p)
             continue
         points = skeleton[allowed]
         dist = cdist(p, points)
@@ -57,9 +60,15 @@ def ink_refit(paths, skeleton):
         d = gaussian_filter1d(match * weights[:, None], 1.6, axis=0, mode="nearest")
         fitted = polyline(p + d, smooth=True)
         pieces.append(fitted)
+        if trace is not None:
+            adjusted.append(p + d)
     base_cost = chamfer(cdist(cloud(paths, 48), skeleton))
     new_cost = chamfer(cdist(cloud(pieces, 48), skeleton))
-    return pieces if new_cost < base_cost * 0.99 else paths
+    accepted = new_cost < base_cost * 0.99
+    if trace is not None:
+        trace.update({"knots": adjusted, "candidate": pieces, "accepted": accepted,
+                      "before_skeleton_cost": base_cost, "candidate_skeleton_cost": new_cost})
+    return pieces if accepted else paths
 
 
 def descriptor(paths):

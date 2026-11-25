@@ -1,0 +1,8 @@
+[study]
+input = "runs/phase3.2"
+audit = "phase31.toml"
+output = "runs/phase3.3"
+confidence = 0.85
+max_edge_contact = 0.04
+branch_radius_ratio = 0.85
+curve_error_px = 0.50

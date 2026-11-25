@@ -1,0 +1,63 @@
+﻿id,page,fold,writer,expected,legacy_sample,ocr,combined,changed,cut_changed,ocr_box,combined_box,prior_crop_rejection,quality,review,teacher,correction,stratum
+36-1-34,36,test,jawild_8,u,jawild/36/61,U,1,True,False,"[1832, 487, 1839, 533]","[1832, 487, 1839, 533]",False,0.13270956084132196,False,False,still_wrong,changed_label
+55-1-3,55,test,jawild_3,σ,jawild/55/19,o,6,True,False,"[542, 587, 641, 677]","[542, 587, 641, 677]",False,0.207280992269516,False,False,still_wrong,changed_label
+22-1-16,22,validation,jawild_7,フ,jawild/22/41,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-1-19,22,validation,jawild_7,デ,jawild/22/44,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-1-22,22,validation,jawild_7,法,jawild/22/47,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-2-11,22,validation,jawild_7,0,jawild/22/61,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-3-12,22,validation,jawild_7,c,jawild/22/82,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+34-1-8,34,validation,jawild_7,、,jawild/34/28,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+34-2-12,34,validation,jawild_7,≈,jawild/34/58,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-1-23,22,validation,jawild_7,則,jawild/22/48,酸,酸,False,False,"[1946, 384, 2002, 478]","[1946, 384, 2002, 478]",False,0.1615287295145944,False,True,unchanged,low_evidence
+36-1-38,36,test,jawild_8,√,jawild/36/65,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+36-1-39,36,test,jawild_8,u,jawild/36/66,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+36-2-27,36,test,jawild_8,±,jawild/36/95,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+36-2-28,36,test,jawild_8,3,jawild/36/96,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+43-0-6,43,test,jawild_8,ハ,jawild/43/6,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+43-2-8,43,test,jawild_8,°,jawild/43/64,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+43-2-9,43,test,jawild_8,C,jawild/43/65,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+55-1-10,55,test,jawild_3,ε,jawild/55/26,,,False,False,,,False,0.0,False,False,deletion,low_evidence
+22-2-18,22,validation,jawild_7,わ,jawild/22/68,れ,れ,False,True,"[1449, 609, 1558, 694]","[1449, 609, 1541, 694]",False,0.13281486430764197,False,False,unchanged,changed_crop
+34-0-17,34,validation,jawild_7,使,jawild/34/17,良,良,False,True,"[1782, 136, 1867, 213]","[1782, 143, 1838, 213]",False,0.22880701112292523,False,True,unchanged,changed_crop
+22-3-7,22,validation,jawild_7,f,jawild/22/77,と,と,False,True,"[878, 857, 964, 945]","[878, 857, 924, 945]",False,0.30190538849715337,False,False,unchanged,changed_crop
+34-2-20,34,validation,jawild_7,、,jawild/34/66,.,.,False,True,"[1558, 505, 1590, 601]","[1583, 587, 1590, 601]",False,0.5481059228535742,False,False,unchanged,changed_crop
+34-2-18,34,validation,jawild_7,a,jawild/34/64,a,a,False,True,"[1346, 494, 1420, 591]","[1346, 494, 1442, 591]",False,0.22779523786012554,False,False,unchanged,changed_crop
+22-0-7,22,validation,jawild_7,程,jawild/22/7,程,程,False,True,"[615, 132, 692, 220]","[615, 132, 697, 220]",False,0.2279677218975703,False,False,unchanged,changed_crop
+22-3-5,22,validation,jawild_7,波,jawild/22/75,波,波,False,True,"[670, 866, 772, 946]","[670, 866, 760, 946]",False,0.24236489386484025,False,True,unchanged,changed_crop
+34-2-3,34,validation,jawild_7,5,jawild/34/49,5,5,False,True,"[299, 517, 353, 611]","[299, 517, 340, 611]",False,0.2663044170051201,False,False,unchanged,changed_crop
+55-0-0,55,test,jawild_3,応,jawild/55/0,o,o,False,True,"[216, 255, 303, 472]","[188, 255, 303, 476]",False,0.5093245465086966,False,True,unchanged,changed_crop
+55-0-5,55,test,jawild_3,ε,jawild/55/5,e,e,False,True,"[676, 395, 714, 439]","[699, 428, 714, 439]",False,0.7798922204971314,False,False,unchanged,changed_crop
+55-6-1,55,test,jawild_3,数,jawild/55/84,数,数,False,True,"[304, 1485, 430, 1635]","[304, 1485, 448, 1635]",False,0.19988316425308586,False,False,unchanged,changed_crop
+50-1-27,50,test,jawild_8,m,jawild/50/56,m,m,False,True,"[1808, 514, 1841, 555]","[1808, 513, 1853, 582]",False,0.22769848315145372,False,False,unchanged,changed_crop
+55-4-14,55,test,jawild_3,る,jawild/55/74,る,る,False,True,"[1771, 1164, 1888, 1248]","[1771, 1170, 1869, 1248]",False,0.22990702284872533,False,False,unchanged,changed_crop
+55-6-2,55,test,jawild_3,ス,jawild/55/85,ス,ス,False,True,"[430, 1523, 566, 1613]","[448, 1502, 597, 1613]",False,0.23205797258019448,False,False,unchanged,changed_crop
+55-0-4,55,test,jawild_3,E,jawild/55/4,E,E,False,True,"[633, 396, 676, 444]","[633, 395, 699, 444]",False,0.233772698700428,False,False,unchanged,changed_crop
+63-3-1,63,test,jawild_3,ス,jawild/63/51,ス,ス,False,True,"[323, 1105, 388, 1173]","[323, 1105, 381, 1173]",False,0.25671894308924675,False,False,unchanged,changed_crop
+34-1-22,34,validation,jawild_7,·,jawild/34/42,.,.,False,False,"[1403, 358, 1413, 366]","[1403, 358, 1413, 366]",False,0.9194709426164628,False,False,unchanged,high_evidence
+34-3-8,34,validation,jawild_7,結,jawild/34/75,結,結,False,False,"[1029, 699, 1130, 820]","[1029, 699, 1130, 820]",False,0.8560991033911705,False,False,unchanged,high_evidence
+22-4-2,22,validation,jawild_7,は,jawild/22/93,は,は,False,False,"[381, 1099, 448, 1157]","[381, 1099, 448, 1157]",False,0.8650760953128338,False,False,unchanged,high_evidence
+22-4-11,22,validation,jawild_7,光,jawild/22/102,光,光,False,False,"[1220, 1056, 1302, 1143]","[1220, 1056, 1302, 1143]",False,0.8749268430471421,False,True,unchanged,high_evidence
+22-4-12,22,validation,jawild_7,板,jawild/22/103,板,板,False,False,"[1311, 1056, 1405, 1151]","[1311, 1056, 1405, 1151]",False,0.8825381724536419,False,True,unchanged,high_evidence
+34-1-3,34,validation,jawild_7,.,jawild/34/23,.,.,False,False,"[304, 415, 310, 420]","[304, 415, 310, 420]",False,0.8845405024290085,False,False,unchanged,high_evidence
+22-3-9,22,validation,jawild_7,関,jawild/22/79,関,関,False,False,"[1059, 847, 1129, 942]","[1059, 847, 1129, 942]",False,0.8849752557309241,False,True,unchanged,high_evidence
+34-0-0,34,validation,jawild_7,理,jawild/34/0,理,理,False,False,"[78, 114, 227, 241]","[78, 114, 227, 241]",False,0.8850486555695534,False,True,unchanged,high_evidence
+22-1-14,22,validation,jawild_7,む,jawild/22/39,ず,む,True,False,"[1511, 376, 1579, 458]","[1511, 376, 1579, 458]",False,0.154600943364203,False,False,fixed,changed_label
+22-4-0,22,validation,jawild_7,偏,jawild/22/91,信,偏,True,False,"[157, 1083, 257, 1176]","[157, 1083, 257, 1176]",False,0.1883155807107687,False,True,fixed,changed_label
+34-2-14,34,validation,jawild_7,1,jawild/34/60,M,1,True,False,"[1120, 519, 1161, 595]","[1120, 519, 1161, 595]",False,0.2228565762833101,False,False,fixed,changed_label
+22-1-11,22,validation,jawild_7,場,jawild/22/36,流,場,True,False,"[1226, 381, 1321, 476]","[1226, 381, 1321, 476]",False,0.4079686957597733,False,True,fixed,changed_label
+63-4-4,63,test,jawild_3,塩,jawild/63/67,塩,塩,False,True,"[581, 1302, 725, 1463]","[581, 1302, 733, 1463]",True,0.25346030813455583,False,True,unchanged,previous_rejection
+55-6-0,55,test,jawild_3,対,jawild/55/83,対,対,False,False,"[143, 1470, 291, 1660]","[143, 1470, 291, 1660]",True,0.3493579850571405,False,True,unchanged,previous_rejection
+63-0-11,63,test,jawild_3,基,jawild/63/11,基,基,False,False,"[1247, 593, 1302, 649]","[1247, 593, 1302, 649]",True,0.44956178989213014,False,True,unchanged,previous_rejection
+55-3-4,55,test,jawild_3,時,jawild/55/50,時,時,False,False,"[663, 946, 792, 1099]","[663, 946, 792, 1099]",True,0.6463842947483948,False,True,unchanged,previous_rejection
+55-0-8,55,test,jawild_3,形,jawild/55/8,形,形,False,False,"[1173, 275, 1326, 452]","[1173, 275, 1326, 452]",True,0.725538102843956,False,True,unchanged,previous_rejection
+63-3-12,63,test,jawild_3,換,jawild/63/62,換,換,False,False,"[1378, 1059, 1489, 1188]","[1378, 1059, 1489, 1188]",True,0.7587893215360964,False,True,unchanged,previous_rejection
+55-4-10,55,test,jawild_3,然,jawild/55/70,然,然,False,False,"[1294, 1141, 1366, 1348]","[1294, 1141, 1366, 1348]",True,0.7588314263469575,False,True,unchanged,previous_rejection
+55-0-10,55,test,jawild_3,域,jawild/55/10,域,域,False,False,"[1521, 285, 1651, 429]","[1521, 285, 1651, 429]",True,0.7599983875712838,False,True,unchanged,previous_rejection
+61-4-9,61,test,jawild_8,を,jawild/61/88,を,を,False,False,"[192, 998, 253, 1059]","[192, 998, 253, 1059]",False,0.8516063934564592,False,False,unchanged,high_evidence
+55-3-9,55,test,jawild_3,数,jawild/55/55,数,数,False,False,"[1319, 952, 1461, 1076]","[1319, 952, 1461, 1076]",False,0.852880193889141,False,True,unchanged,high_evidence
+50-2-1,50,test,jawild_8,度,jawild/50/61,度,度,False,False,"[207, 590, 265, 681]","[207, 590, 265, 681]",False,0.8542734482884408,False,False,unchanged,high_evidence
+50-1-30,50,test,jawild_8,、,jawild/50/59,、,、,False,False,"[1931, 554, 1946, 569]","[1931, 554, 1946, 569]",False,0.85465002566576,False,False,unchanged,high_evidence
+63-7-9,63,test,jawild_3,る,jawild/63/107,る,る,False,False,"[1308, 2072, 1374, 2187]","[1308, 2072, 1374, 2187]",False,0.8552512510167435,False,False,unchanged,high_evidence
+77-1-0,77,test,jawild_19,プ,jawild/77/20,プ,プ,False,False,"[597, 1173, 644, 1220]","[597, 1173, 644, 1220]",False,0.8571107683539595,False,False,unchanged,high_evidence
+43-2-22,43,test,jawild_8,列,jawild/43/78,列,列,False,False,"[1198, 473, 1252, 531]","[1198, 473, 1252, 531]",False,0.8573601242899894,False,False,unchanged,high_evidence
+36-0-7,36,test,jawild_8,流,jawild/36/7,流,流,False,False,"[597, 350, 667, 432]","[597, 350, 667, 432]",False,0.8578615636370676,False,True,unchanged,high_evidence

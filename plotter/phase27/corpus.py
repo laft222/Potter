@@ -13,9 +13,8 @@ from skimage.morphology import skeletonize
 
 from ..data import atomic_bytes, digest, read_json, write_json
 from ..geometry import CELL
-from ..phase13.letter import curve_bounds
 from ..phase22.service import Studio
-from ..phase24.estimate import RESOLUTION, derive
+from ..phase24.estimate import RESOLUTION, derive, normalization
 from ..phase24.ocr import box_original, ink, normalize, segment
 from ..phase24.ocr import prepare as prepare_image
 from ..phase26 import corpus as phase26
@@ -197,12 +196,7 @@ def frame(row):
     """Map from the exact normalized_ink frame to corrected page pixel coordinates."""
     start = np.array(row["box"][:2])
     extent = np.array(row["box"][2:]) - start
-    reference = [np.asarray(p) for p in row["reference"]]
-    box = curve_bounds(reference)
-    scale = min(88.0, np.ptp(box, axis=0).max()) / max(extent)
-    size = np.maximum(1, np.round(extent * scale / CELL * RESOLUTION).astype(int))
-    center = np.clip(box.mean(0), 17, 92) / CELL * RESOLUTION
-    left = np.clip(np.round(center - size / 2).astype(int), 1, RESOLUTION - size - 1)
+    size, left = normalization(row["box"], [np.asarray(p) for p in row["reference"]])
     return extent / size * (RESOLUTION / CELL), start - left * extent / size
 
 

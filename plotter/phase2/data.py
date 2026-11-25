@@ -15,7 +15,7 @@ from skimage.morphology import skeletonize
 
 from ..data import Reference, WriterFont, atomic_bytes, digest, write_json
 from ..geometry import CELL, evaluate, global_design
-from ..phase12.curves import field_basis, warp_glyph
+from ..phase12.curves import field_basis, stroke_breaks, warp_glyph
 from ..phase12.data import verify_source
 from ..phase14.config import load_settings
 from ..raster import at_points, image_points
@@ -141,7 +141,7 @@ def match(points, anchors, axis, strength, tree):
     return distance, anchors[indices]
 
 
-def estimate(glyph, mask, clipped=False):
+def estimate(glyph, mask, clipped=False, *, trace=None):
     """Regularized symmetric centerline registration with six knots per stroke."""
     anchors = image_points(skeletonize(mask))
     if len(anchors) < 2:
@@ -211,6 +211,23 @@ def estimate(glyph, mask, clipped=False):
             result = np.clip(lstsq(a, b, lapack_driver="gelsy")[0], -16, 16)
             local[i] += 0.77 * (result - local[i])
     curves = warp_glyph(glyph, global_params, local.reshape(len(local), -1))
+    if trace is not None:
+        t = np.linspace(0, 1, 81)
+        raw = np.array([evaluate(stroke.cubics, t) for stroke in glyph.strokes])
+        affine = raw + (global_design(raw.reshape(-1, 2)) @ global_params).reshape(raw.shape)
+        field = affine + field_basis(t) @ local
+        encoded = np.array([
+            evaluate(curve, np.interp(t, breaks, np.linspace(0, 1, len(breaks))))
+            for stroke, curve in zip(glyph.strokes, curves, strict=True)
+            for breaks in [stroke_breaks(len(stroke.cubics))]
+        ])
+        locations = global_xy + basis @ local
+        distance, target_xy = match(locations, anchors, axes, reliability, tree)
+        trace.update({
+            "affine": affine, "field": field, "encoded": encoded, "knots": locations,
+            "matched_skeleton": target_xy, "match_distances": distance,
+            "encoding_error": np.linalg.norm(field - encoded, axis=2).max(1),
+        })
     fitted = np.concatenate(
         [evaluate(curve, np.linspace(0, 1, 41)) for curve in curves]
     )

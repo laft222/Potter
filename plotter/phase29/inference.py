@@ -31,10 +31,15 @@ class Control(Engine):
         self.predictions = {}
 
 
-def fill(points, box):
+def fill(points, box, preserve_aspect=False):
     flat = points.reshape(-1, 2)
     span = np.maximum(np.ptp(flat, axis=0), 0.025)
     midpoint = (flat.min(0) + flat.max(0)) / 2
+    if preserve_aspect:
+        scale = np.ptp(box, axis=0) / span
+        # A geometrically flat stroke should be filled along its nonzero axis.
+        scale = min(scale[np.ptp(flat, axis=0) >= 0.025], default=0.0)
+        return (points - midpoint) * scale + box.mean(0)
     return (points - midpoint) / span * np.ptp(box, axis=0) + box.mean(0)
 
 
@@ -75,21 +80,27 @@ def isolated_repair(reference, control, candidate):
     return control, len(candidate), 0.0
 
 
+def load_model(root):
+    model = read_pack(root / "model.json.gz")
+    if any(digest(root / f) != checksum for f, checksum in model["sha256"].items()):
+        raise ValueError("The fitted sources changed, run phase29 train")
+    return model
+
+
 class Documents(PreviousDocuments):
     phase = "phase29"
     methods = METHODS
 
     def __init__(self, study):
-        self.study = study
-        self.gen = study.generator()
-        path = study.out / "model.json.gz"
-        self.model = read_pack(path)
-        if self.model["legacy_sha256"] != self.gen.model_hash or any(
-            digest(study.out / f) != checksum
-            for f, checksum in self.model["sha256"].items()
-        ):
-            raise ValueError("The fitted sources changed, run phase29 train")
-        self.sha = digest(path)
+        gen = study.generator()
+        model = load_model(study.out)
+        if model["legacy_sha256"] != gen.model_hash:
+            raise ValueError("The legacy checkpoint changed, run phase29 train")
+        self.configure(study, gen, model)
+
+    def configure(self, study, gen, model):
+        self.study, self.gen, self.model = study, gen, model
+        self.sha = digest(study.out / "model.json.gz")
         self.population = read_pack(study.out / "fit.json.gz")
         self.support = read_pack(study.out / "support.json.gz")
         self.records = self.population + self.support
@@ -131,11 +142,27 @@ class Documents(PreviousDocuments):
         eligible = [r for r in self.support_items if r["writer"] == writer]
         return Bank(self.population_items + eligible)
 
-    def glyph(self, char, method, writer=None, *, anchor=None, policy=None):
+    def glyph(
+        self,
+        char,
+        method,
+        writer=None,
+        *,
+        anchor=None,
+        policy=None,
+        trace=False,
+        preserve_aspect=False,
+    ):
         if method == "auto":
             selected = self.options.get("method", "a")
             paths, note = self.glyph(
-                char, selected, writer, anchor=anchor, policy=policy
+                char,
+                selected,
+                writer,
+                anchor=anchor,
+                policy=policy,
+                trace=trace,
+                preserve_aspect=preserve_aspect,
             )
             return paths, {**note, "method": "auto", "selected": selected}
         if method == "g":
@@ -156,10 +183,9 @@ class Documents(PreviousDocuments):
         if method == "a":
             return base, {"method": method, "routes": {}}
         tree = self.structure(char)
-        old = self.controls(writer)
         prior_boxes = None
         if method in {"b", "c"}:
-            curves, note = old.glyph(char, "d", writer)
+            curves, note = self.controls(writer).glyph(char, "d", writer)
             if method == "b":
                 return curves, {
                     **note,
@@ -184,6 +210,7 @@ class Documents(PreviousDocuments):
             )
         )
         if method == "d":
+            old = self.controls(writer)
             output, routes = recursive(tree, boxes, base, old.library, writer, "d")
             return output, {
                 "method": method,
@@ -193,11 +220,21 @@ class Documents(PreviousDocuments):
             }
         bank = self.bank(
             writer
-            if writer is not None and self.controls(writer) is not self.control
+            if writer is not None
+            and any(row["writer"] == writer for row in self.support)
             else None
         )
         paths, routes = self.assemble(
-            char, tree, descriptor, boxes, bank, base, writer, policy
+            char,
+            tree,
+            descriptor,
+            boxes,
+            bank,
+            base,
+            writer,
+            policy,
+            trace=trace,
+            preserve_aspect=preserve_aspect,
         )
         note = {
             "method": method,
@@ -215,10 +252,25 @@ class Documents(PreviousDocuments):
                 [s.cubics for s in self.gen.glyphs[char].strokes], base, paths
             )
             note.update({"retained_fraction": ratio, "substituted_strokes": changed})
+            if trace:
+                note["pre_repair"] = paths
             return fixed, note
         return paths, note
 
-    def assemble(self, char, tree, descriptor, boxes, bank, base, writer, policy):
+    def assemble(
+        self,
+        char,
+        tree,
+        descriptor,
+        boxes,
+        bank,
+        base,
+        writer,
+        policy,
+        *,
+        trace=False,
+        preserve_aspect=False,
+    ):
         nodes, children = tree["nodes"], tree["children"]
         paths, routes = [None] * len(base), {}
         work = [0]
@@ -242,7 +294,9 @@ class Documents(PreviousDocuments):
             )
             if matched:
                 points, note = matched
-                placed = fill(points, boxes[i])
+                placed = fill(points, boxes[i], preserve_aspect)
+                if trace:
+                    note.update({"native_points": points, "placed_points": placed})
                 for j, stroke in enumerate(node.indexes):
                     paths[stroke] = polyline(placed[j], smooth=True)
                 note["native_aspect"] = float(

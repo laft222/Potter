@@ -1,0 +1,21 @@
+[study]
+output = "runs/phase3.0"
+phase29 = "runs/phase2.9"
+reference = "data/kanjivg.zip"
+# The tracked Phase 2.9 bundle omits the legacy Klee checkpoint.
+# Set to "legacy" with the matching upstream checkpoints for exact Phase 2.9 inference.
+canonical = "reference"
+seed = 23026
+budgets = [0, 4, 12, 24]
+replicates = 3
+
+[jawild_sha256]
+22 = "c2d915cf03a145d256986f5cadbfeb3b45754ff4f72a2afc57b54eb580b07cef"
+34 = "2fd991d2f7ec2bf47fcd6beb0bb3840741a96c3cd7155f362528fd2134428630"
+36 = "24e90fe6b0d5be9cc7a21262e6bf66dfdae0c8039b5538cad309ab1dbbb6816e"
+43 = "bd55026c2b3f41862dd2d2506f84506f9be3aeefa655a35605bc01f0bf0c5e09"
+50 = "c73c62d4840198a947011994327d401d3839bd3e1b0fdf194c9ee6cd038aae1e"
+55 = "109d13f4d13322f5decac62eb687128df9a5c107ae54aeff084f7fa2b50546f4"
+61 = "1d9d1890ae57509f4f387708e97ea9d78a3ab77d7fc5fa3650539a50089374af"
+63 = "f8c2e9a4a8db2ead6350174aa57bb48bf7bcc895e495c2c77606b8d6391ad70e"
+77 = "de3eb9c0eb6a3bdbdb90af72d4b061cabc366b9d674da294b04fe3b38422180d"

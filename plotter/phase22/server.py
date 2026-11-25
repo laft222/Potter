@@ -7,6 +7,7 @@ from functools import lru_cache
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 
 from .render import pure_svg
@@ -19,6 +20,10 @@ STATIC = {
     "/phase26.js": ("phase26.js", "text/javascript"),
     "/phase27.js": ("phase27.js", "text/javascript"),
     "/phase28.js": ("phase28.js", "text/javascript"),
+    "/phase30.js": ("phase30.js", "text/javascript"),
+    "/phase31.js": ("phase31.js", "text/javascript"),
+    "/phase33.js": ("phase33.js", "text/javascript"),
+    "/phase32.js": ("phase32.js", "text/javascript"),
     "/style.css": ("style.css", "text/css"),
 }
 OUTPUT_FILES = {
@@ -38,6 +43,9 @@ def build_parser(commands):
     sub = p.add_subparsers(dest="action", required=True)
     serve = sub.add_parser("serve")
     serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument("--recognition-results", type=Path, help="Phase 3.2 result directory")
+    serve.add_argument("--audit-results", type=Path, help="Phase 3.1 result directory")
+    serve.add_argument("--analysis-results", type=Path, help="Phase 3.0 result directory")
     sub.add_parser("figures")
 
 
@@ -50,16 +58,47 @@ def dispatch(args):
     else:
         if not 0 <= args.port <= 65535:
             raise ValueError("ポート番号が不正です")
-        serve(studio, args.port)
+        serve(studio, args.port, args.analysis_results, args.audit_results, args.recognition_results)
 
 
-def handler(studio):
+def handler(studio, phase30_results=None, phase31_results=None, phase32_results=None):
     root24 = studio.previous.parent / "phase2.4"
     root25 = studio.previous.parent / "phase2.5"
     root26 = studio.previous.parent / "phase2.6"
     root27 = studio.previous.parent / "phase2.7"
     root28 = studio.previous.parent / "phase2.8"
     root29 = studio.previous.parent / "phase2.9"
+    root30 = Path(phase30_results) if phase30_results else studio.previous.parent / "phase3.0"
+
+    root31 = Path(phase31_results) if phase31_results else studio.previous.parent / "phase3.1"
+
+    root33 = studio.previous.parent / "phase3.3"
+    root32 = Path(phase32_results) if phase32_results else studio.previous.parent / "phase3.2"
+    recognition_workspace = None
+    recognition_lock = Lock()
+
+    def recognition_audit():
+        from ..phase32.source import Study
+        from ..phase32.service import Workspace
+
+        nonlocal recognition_workspace
+        with recognition_lock:
+            if recognition_workspace is None:
+                recognition_workspace = Workspace(Study(studio.previous.parent.parent / "phase32.toml", output=root32))
+            return recognition_workspace
+
+    audit_workspace = None
+    audit_lock = Lock()
+
+    def stroke_audit():
+        from ..phase31.corpus import Study
+        from ..phase31.service import Workspace
+
+        nonlocal audit_workspace
+        with audit_lock:
+            if audit_workspace is None:
+                audit_workspace = Workspace(Study(studio.previous.parent.parent / "phase31.toml", output=root31))
+            return audit_workspace
 
     @lru_cache(maxsize=1)
     def component_style():
@@ -141,7 +180,58 @@ def handler(studio):
                         manifest["kanjiHierarchy"] = True
                     if (root29 / "model.json.gz").is_file():
                         manifest["componentStyle"] = True
+                    if (root30 / "index.json").is_file():
+                        manifest["writerAnalysis"] = True
+                    if (root31 / "index.json").is_file():
+                        manifest["strokeAudit"] = True
+                    if (root32 / "index.json").is_file():
+                        manifest["recognitionAudit"] = True
+                    if (root33 / "index.json").is_file():
+                        manifest["nativeAudit"] = True
                     return self.reply(manifest)
+                if parsed.path == "/phase33/index.json":
+                    return self.respond(200, (root33 / "index.json").read_bytes(), "application/json")
+                native_case = re.fullmatch(r"/phase33/cases/([0-9]+-(?:[0-9]+|i)-[0-9]+(?:-[0-9]+)?)", parsed.path)
+                if native_case:
+                    path = root33 / "cases" / (native_case[1] + ".json")
+                    return self.respond(200, path.read_bytes(), "application/json")
+                native_table = re.fullmatch(r"/phase33/tables/(summary|regions|stages|stage-summary|characters|writers|folds|writer-variation)\.csv", parsed.path)
+                if native_table:
+                    path = root33 / (native_table[1] + ".csv")
+                    return self.respond(200, path.read_bytes(), "text/csv; charset=utf-8")
+                if parsed.path == "/phase32/index.json":
+                    return self.respond(200, (root32 / "index.json").read_bytes(), "application/json; charset=utf-8")
+                if parsed.path.startswith("/phase32/cases/"):
+                    return self.reply(recognition_audit().load(parsed.path.removeprefix("/phase32/cases/")))
+                table32 = re.fullmatch(r"/phase32/tables/(summary|writers|characters|teacher-audit|teacher-summary|review-queue|review-sample|forced-alignment)\.csv", parsed.path)
+                if table32:
+                    return self.respond(200, (root32 / f"{table32[1]}.csv").read_bytes(), "text/csv; charset=utf-8")
+                if parsed.path == "/phase31/index.json":
+                    return self.respond(200, (root31 / "index.json").read_bytes(), "application/json; charset=utf-8")
+                page31 = re.fullmatch(r"/phase31/pages/([0-9]{1,4})/(original\.png|resized\.png|illumination\.png|corrected\.png|regions\.png|inspection\.json)", parsed.path)
+                if page31:
+                    page, name = page31.groups()
+                    file = root31 / "pages" / page / name
+                    return self.respond(200, file.read_bytes(), "image/png" if name.endswith(".png") else "application/json; charset=utf-8")
+                case31 = re.fullmatch(r"/phase31/(cases|images)/([0-9]{1,4}-[0-9]{1,4})", parsed.path)
+                if case31:
+                    if case31[1] == "images":
+                        return self.respond(200, stroke_audit().image(case31[2]), "image/png")
+                    return self.reply(stroke_audit().load(case31[2])[1])
+                table31 = re.fullmatch(r"/phase31/tables/(stages|methods|strokes|frames|failures|ocr-pages|ocr-alignment|writer-contrast)\.csv", parsed.path)
+                if table31:
+                    return self.respond(200, (root31 / f"{table31[1]}.csv").read_bytes(), "text/csv; charset=utf-8")
+                if parsed.path == "/phase30/index.json":
+                    return self.respond(200, (root30 / "index.json").read_bytes(),
+                                        "application/json; charset=utf-8")
+                case = re.fullmatch(r"/phase30/cases/(0|[1-9][0-9]{0,4})\.json", parsed.path)
+                if case:
+                    file = root30 / "cases" / f"{case[1]}.json"
+                    return self.respond(200, file.read_bytes(), "application/json; charset=utf-8")
+                table = re.fullmatch(r"/phase30/tables/(writer|character|component)-stages\.csv", parsed.path)
+                if table:
+                    file = root30 / f"{table[1]}-stages.csv"
+                    return self.respond(200, file.read_bytes(), "text/csv; charset=utf-8")
                 if parsed.path == "/phase29/library":
                     from ..phase29 import METHODS, POLICIES
 
@@ -282,13 +372,28 @@ def handler(studio):
                     return self.reply({"error": "JSONを送ってください"}, 415)
                 count = int(self.headers.get("Content-Length", 0))
                 size_limit = (
-                    14_000_000 if self.path.startswith("/api/phase24/") else 32768
+                    14_000_000 if self.path.startswith("/api/phase24/")
+                    else 350_000 if self.path == "/api/phase31/review" else 32768
                 )
                 if not 0 < count <= size_limit:
                     return self.reply({"error": "入力サイズが不正です"}, 413)
                 payload = json.loads(self.rfile.read(count))
                 if not isinstance(payload, dict):
                     raise ValueError("入力が不正です")
+                if self.path == "/api/phase32/review":
+                    from ..phase31.service import ReviewConflict
+
+                    try:
+                        return self.reply(recognition_audit().save(payload))
+                    except ReviewConflict as e:
+                        return self.reply({"error": str(e)}, 409)
+                if self.path == "/api/phase31/review":
+                    from ..phase31.service import ReviewConflict
+
+                    try:
+                        return self.reply(stroke_audit().save(payload))
+                    except ReviewConflict as e:
+                        return self.reply({"error": str(e)}, 409)
                 if self.path == "/api/phase29/inspect":
                     settings = {k:payload.get(k) for k in ("anchor", "policy")}
                     return self.reply(component_style().inspect(
@@ -366,8 +471,8 @@ def handler(studio):
     return Handler
 
 
-def serve(studio, port):
-    with ThreadingHTTPServer(("127.0.0.1", port), handler(studio)) as server:
+def serve(studio, port, phase30_results=None, phase31_results=None, phase32_results=None):
+    with ThreadingHTTPServer(("127.0.0.1", port), handler(studio, phase30_results, phase31_results, phase32_results)) as server:
         print(f"Phase 2.2 · http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

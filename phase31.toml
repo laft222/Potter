@@ -1,0 +1,7 @@
+[audit]
+output = "runs/phase3.1"
+phase30 = "phase30.toml"
+detector = "runs/phase2.4/dependencies/ndlocr-lite-1f3adc7af311af1ce4cbbd4d9089f30781d01313"
+kana_per_page = 6
+# Published lines keep A comparable with Phase 2.9. NDLOCR-Lite is scored in parallel.
+ocr = true

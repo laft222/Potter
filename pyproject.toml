@@ -21,10 +21,11 @@ dependencies = [
 plotter = "plotter.cli:main"
 
 [project.optional-dependencies]
+phase32 = ["transformers==4.52.4", "torch>=2.6,<3"]
 phase28 = ["torch>=2.3,<3"]
 
 [tool.setuptools]
-packages = ["plotter", "plotter.phase12", "plotter.phase13", "plotter.phase14", "plotter.phase2", "plotter.phase21", "plotter.phase22", "plotter.phase23", "plotter.phase24", "plotter.phase25", "plotter.phase26", "plotter.phase27", "plotter.phase28", "plotter.phase29"]
+packages = ["plotter", "plotter.phase12", "plotter.phase13", "plotter.phase14", "plotter.phase2", "plotter.phase21", "plotter.phase22", "plotter.phase23", "plotter.phase24", "plotter.phase25", "plotter.phase26", "plotter.phase27", "plotter.phase28", "plotter.phase29", "plotter.phase30", "plotter.phase31", "plotter.phase32", "plotter.phase33"]
 
 [tool.setuptools.package-data]
 "plotter.phase22" = ["web/*.html", "web/*.css", "web/*.js"]

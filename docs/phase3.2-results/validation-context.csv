@@ -1,0 +1,15 @@
+﻿language,weight,method,errors,harm,fixed,still_wrong,n
+image_only,0.0,C,39,0,4,0,209
+image_only,0.0,E,40,0,3,0,209
+ngram,0.25,C,40,0,3,0,209
+ngram,0.25,E,40,0,3,0,209
+ngram,0.55,C,41,0,2,0,209
+ngram,0.55,E,41,0,2,0,209
+ngram,1.0,C,42,1,2,0,209
+ngram,1.0,E,42,1,2,0,209
+bert,0.25,C,39,0,4,0,209
+bert,0.25,E,39,0,4,0,209
+bert,0.55,C,41,1,3,0,209
+bert,0.55,E,41,1,3,0,209
+bert,1.0,C,41,1,3,0,209
+bert,1.0,E,41,1,3,0,209

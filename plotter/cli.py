@@ -111,6 +111,10 @@ def build_parser():
     from .phase27.cli import add_phase27
     from .phase28.cli import add_phase28
     from .phase29.cli import add_phase29
+    from .phase30.cli import add_phase30
+    from .phase31.cli import add_phase31
+    from .phase32.cli import add_phase32
+    from .phase33.cli import add_phase33
 
     add_phase12(sub)
     add_phase13(sub)
@@ -125,6 +129,10 @@ def build_parser():
     add_phase27(sub)
     add_phase28(sub)
     add_phase29(sub)
+    add_phase30(sub)
+    add_phase31(sub)
+    add_phase32(sub)
+    add_phase33(sub)
     return parser
 
 
@@ -186,6 +194,22 @@ def print_summary(report):
 
 
 def dispatch(args):
+    if args.command == "phase33":
+        from .phase33.evaluate import run
+
+        return run(args.config, args.workers)
+    if args.command == "phase32":
+        from .phase32.cli import dispatch_phase32
+
+        return dispatch_phase32(args)
+    if args.command == "phase31":
+        from .phase31.cli import dispatch_phase31
+
+        return dispatch_phase31(args)
+    if args.command == "phase30":
+        from .phase30.cli import dispatch_phase30
+
+        return dispatch_phase30(args)
     if args.command == "phase29":
         from .phase29.cli import dispatch_phase29
 
