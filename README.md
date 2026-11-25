@@ -1,15 +1,50 @@
-# plotter
+# Plotter — 日本語手書きストローク生成
 
-実際の紙の手書きから作られたフォントを使い、KanjiVG の筆順付き中心軌跡の変位を学習する Python CLI です。未学習のひらがな・カタカナを、ペンの上げ下げと筆記方向を持つ区分三次 Bézier 曲線として出力します。
+日本語の手書き原稿・フォントから筆記者の字形を推定し、任意の文章を筆順付きのベクトルストロークとして生成する研究開発プロジェクト。単なる手書き風の画像生成ではなく、ペンプロッターに渡せる中心軌跡、ペン状態、座標、模擬運筆情報の生成を目指す。
 
-## 実行
+**開発状況：Phase 2.9 / Python パッケージ `plotter-strokes` 0.1.0 / 研究用プロトタイプ**
 
-Python 3.11 以上。以下はプロジェクトのルートで実行します。
+調査基準：2026-11-25、[Potter/main のコミット `6bf6852`](https://github.com/laft222/Potter/commit/6bf6852a531db934d38c1fd770a171567cc1f59c)。従来の README は [README_LEGACY.md](README_LEGACY.md) に原文のまま保存。
+
+## 1. できること・できないこと
+
+| 機能 | 状態 |
+|---|---|
+| 仮名181字、常用漢字2,136字の筆順付き生成 | 実装・範囲監査済み（全字の自然さは未保証） |
+| 静的フォントと紙原稿からの中心軌跡推定 | 実装・比較済み。実測筆順・時間ではない |
+| 筆記者適応、未学習字への転移 | 実装・限定条件で評価済み |
+| 部品の形、親に対する配置、兄弟部品の相対配分 | Phase 2.8/2.9で実験実装 |
+| 字間・縦横比・揺らぎ・横書き／縦書き | 実装。自然さの人手評価は未実施 |
+| SVG・JSON・PNG出力、ブラウザでの構造確認 | 実装、保存済みブラウザ試験記録あり |
+| 速度・荷重・Z軸・インク付着の模擬運筆 | 実装。実測／実機校正ではない |
+| 実機用G-code・実機による紙への筆記 | 本調査では実装・実証を確認できず |
+| 商用利用可能なモデル・データ一式 | 未確立。IngCrowd由来の現行モデルは非商用研究用 |
+
+## 2. 最新方式の選択
+
+Phase 2.9では、部品形状の独立学習と相対空間配分を導入。共通データでA〜Fおよび参考GNNを比較した。標準座標を取り除いたEは部品サイズ比と交差が悪化。Fは修復により交差を抑えるが、従来方式への戻りが多い。検証集合での複数指標に基づき、実用上の既定は **A（階層変位）**、部品形状ポリシーは `conditional`。GNNは参考比較であり、Phase 2.9 CLIの選択肢には含まれない。
+
+| 手法 | 字形Chamfer ↓ | 部品サイズ比誤差 ↓ | 追加交差／字 ↓ |
+|---|---:|---:|---:|
+| A 階層変位 | 4.173 | 0.219 | 0.022 |
+| B Phase 2.8部品生成 | 4.265 | 0.259 | 0.694 |
+| C 筆記者別部品形状 | 4.289 | 0.263 | 0.711 |
+| D 相対空間配分 | 4.885 | 0.362 | 1.761 |
+| E 標準座標なし | 4.985 | 0.389 | 1.939 |
+| F 統合＋構造補正 | 4.332 | 0.225 | 0.022 |
+| 参考 階層GNN | 4.148 | 0.234 | 0.106 |
+
+詳細は [検証結果](docs/VALIDATION.md) と [Phase 2.9 原報](https://github.com/laft222/Potter/blob/6bf6852a531db934d38c1fd770a171567cc1f59c/docs/phase2.9.md)。
+
+## 3. セットアップ
+
+Python 3.11以上。以下は Bash でリポジトリのルートから実行。
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
+plotter --help
 plotter fetch
 plotter inspect
 plotter --config smoke.toml run
@@ -17,78 +52,65 @@ plotter run
 plotter generate 'ぎドゕ' --variants 4 --seed 2026
 ```
 
-`fetch` は固定リビジョンの KanjiVG と「たぬき油性マジック」1.22 を取得し、SHA-256 を検証します。利用条件を含む付属テキストも `data/` に保存します。初回は 36 字のスモーク設定から実行できます。無指定の `experiment.toml` は対応する標準仮名ブロック全体を使います。CLI は `python -m plotter` でも起動できます。用いたフォントと筆者の由来の根拠は調査記録に記載しています。[データと先行研究](docs/research.md)
+これはPhase 1の導入手順。Phase 2.9の再学習には旧Phaseの中間成果物、KanjiVG、追加データ、Torch等が必要。PNGエクスポート等でInkscapeを使用する工程がある。
 
-`generate` の各文字は独立した筆記枠を持ちます。空白を区切りとして扱い、入力は Unicode NFC に正規化します。各文字の `v00` が標準形で、`v01` 以降がシードで再現できる変形です。上記の例では「ぎ」「ド」を検証用に取り置き、「ゕ」は対象フォントの cmap にありません。生成に必要な入力は保存済みモデルと基準ストロークです。
-
-## コマンドと成果物
-
-| コマンド | 入出力 |
-| --- | --- |
-| `fetch`、`inspect` | データ取得、ライセンス・由来・仮名の収録範囲の確認 |
-| `prepare` | 座標枠、基準のハッシュ、分割、除外理由を `split.json` に記録 |
-| `fit` | 学習側だけの輪郭を対応付け、変位・線幅・信頼度を `alignments.json` に保存 |
-| `train` | 統計モデルとハイブリッドモデルを `model.json` に保存。`--statistics-only` で `stats-model.json` |
-| `reference 'あア'` | 基準の SVG・JSON・PNG |
-| `generate 'ぎドゕ'` | 生成ストロークの SVG・JSON・PNG と `index.json` |
-| `evaluate` | `evaluation/report.json`、`metrics.csv`、`failures.json`、比較 PNG と例示 SVG |
-| `run` | `prepare` → `fit` → `train` → `evaluate`。`--example 'ぎドゕ'` で追加出力 |
-
-既定の出力先は `runs/phase1/` です。`generate --method` で段階を選べます。生成・評価の `--model` で保存済みモデルを指定できます。生成・基準出力は `--formats json,svg,png` で選択できます。各コマンドの `--help` に引数の一覧があります。
-
-JSON の `pen_events` は `move` → `lower` → `trace_curve` → `lift` を筆順で並べます。`trace_curve` は同じ `stroke_id` の三次 Bézier セグメントを始点から順にたどります。PNG は推定した線幅プロファイルを使い、SVG は各ストロークに代表幅を設定した中心軌跡プレビューです。[座標、スキーマ、設計](docs/design.md)
-
-## ローカルのフォント
-
-`experiment.toml` を複製して `writer` を次のように設定し、`plotter --config my.toml inspect` と `plotter --config my.toml run` を実行します。パスは設定ファイルからの相対パスか絶対パスです。`origin`、`source`、`license`、`license_url` の指定を実験に記録できます。
-
-```toml
-[writer]
-preset = "local"
-path = "data/my-handwriting.otf"
-id = "writer-01"
-em = 100
-baseline = 92
-```
-
-Unicode cmap を持つ TTF または OTF を使えます。`em` と `baseline` は 109 単位の筆記枠内の大きさとベースライン位置です。実験を作り直すときは `output.path` を変更して条件を区別できます。`training.holdout` に文字を指定すると、同書体内の濁音・半濁音・小書きの仲間もまとめて取り置きます。
-
-## 検証済みの範囲
-
-Phase 2.9では、同じ筆記者が別の漢字で書いた部品から形状と相対配置を学習しました。Webの「部品の筆跡」で基準への依存度と学習方式を切り替えられます。[実験と再実行手順](docs/phase2.9.md)
-
-Phase 2.8では、手書き原稿から漢字部品の形と配置を別々に学び、従来方式を含む6方式を比較しました。ローカルWebの「漢字の部品」で階層、元原稿、生成線を確認できます。[実験と再実行手順](docs/phase2.8.md)
-
-Phase 2.7では、原稿由来の軌跡の再利用・部品合成と、実原稿に適応させたSDTを従来方式と比較しました。「実筆跡比較」から原稿と生成結果をA/B評価できます。[実験と再実行手順](docs/phase2.7.md)
-
-Phase 2.6では、実際のボールペン原稿を追加し、筆画の継ぎ目と文章内の英数字の配置を改善しました。ローカルUIの「筆跡展示」で同じ文章のA/B評価、学習元の確認、運筆再生ができます。[比較と再実行手順](docs/phase2.6.md)
-
-Phase 2.5では、手書きメモから配置を学習し、筆画・構成要素・内部余白・字間を筆記者ごとに混ぜられます。ローカルUIの「筆跡合成」で横書き・縦書きの比較と座標の保存ができます。[実験結果と起動手順](docs/phase2.5.md)
-
-Phase 2.4では実際の日本語手書き画像をOCRで領域に分け、筆跡を既存ストロークに転移します。ローカルの「画像から学習」から試せます。[学習元・未学習字の評価・実行手順](docs/phase2.4.md)
-
-Phase 2.3では公式の日本語SDTを実行し、共通の見本12・50・100字で既存方式と比較しました。Web UIの「モデル比較」から生成済みの座標を確認できます。[比較結果と再実行手順](docs/phase2.3.md)
-
-Phase 2.2では、既存モデルが出力した座標、筆順、制御点と模擬運筆をブラウザで確認できます。リポジトリのルートで `plotter phase22 serve` を実行して `http://127.0.0.1:8765/` を開きます。[デモの操作・再現手順と描画監査](docs/phase2.2.md)
-
-Phase 2.1では、文字・筆画・配置・筆圧の揺らぎを個別に調整できます。同じ文字を30回繰り返す試験と、同じ礼状の6プリセット比較を収録しました。[Phase 2.1の結果と実行手順](docs/phase2.1.md)
-
-Phase 2 は常用漢字2,136字に対応します。文字・構成要素・筆画ごとの変位学習を比較し、未学習の漢字を含む礼状と運筆付きの出力を検証しました。[Phase 2 の実験と再実行手順](docs/phase2.md)
-
-Phase 1.4 では、仮名のBézier曲線に速度・荷重と運筆に応じた線幅を加えます。A1 miniの暫定制約との比較、実時間の動画、仮名181字の比較表を収録しました。[Phase 1.4 の運筆シミュレーション](docs/phase1.4.md)
-
-Phase 1.3 では、礼状向けに仮名181字の中心線を作り、直接推定と学習モデルを字ごとに使い分けます。全字一覧、文章例、変動強度の比較、`plotter phase13` の再実行手順を掲載しています。[Phase 1.3 の手紙向け仮名](docs/phase1.3.md)
-
-Phase 1.2 では、複数筆記者の仮名の変位を共有モデルで学習し、別の筆記者の見本から未学習の文字を生成しました。実験の結果、比較画像、仮名だけのお礼状、`plotter phase12` の実行手順を掲載しています。[Phase 1.2 の仮名実験](docs/phase1.2.md)
-
-中心軌跡を直接比較した [Phase 1.1 の評価と再実行手順](docs/phase1.1.md) には、保存済みモデルの再評価、線幅なしでの再学習、既知軌跡からの復元実験があります。
-
-ボールペン字の「みかちゃん」での再学習は、[別設定と短報](docs/ballpoint.md) にまとめています。
-
-実データで学習138字、取り置き35字を評価しました。取り置き字の輪郭 IoU は共通の線幅で基準形状 **0.281**、筆画別幾何 **0.305**、ハイブリッド **0.313** でした。検証時に字形を直接参照した当てはめは **0.763** で、形状の転移に改善余地があります。本人の軌跡、筆圧、速度、反復筆記は静的フォントから観測できず、筆順・筆記方向は基準由来です。個体差は字種をまたいだ変位残差から推定しています。[実験結果と失敗例](docs/experiment.md)
+**重要：このGitHubスナップショットだけでは最新版の再実行は完結しない。** `data/` の主要データと `runs/phase1`〜`runs/phase2.8` が未収録で、Phase 2.9の `query.json.gz` や追加原稿の切り出しもない。旧成果物を復元した環境で以下を実行する。詳細は [開発・再現工程書](docs/DEVELOPMENT.md)。
 
 ```bash
+python -m pip install -e '.[phase28]'
+plotter phase29 prepare --workers 3
+plotter phase29 train
+plotter phase29 evaluate
+plotter phase29 audit
+plotter phase29 gallery
+plotter phase29 inspect 議 --method e --writer jawild_8 --anchor 0
+plotter phase29 generate '感謝をお伝えします。' --method f --writer jawild_8 --variation 0.2 --motion
 python -m unittest discover -s tests -v
+plotter phase22 serve --port 8765
 ```
 
-自動テストには、TTF・OpenType CFF、筆順・曲線の連続性、取り置きの分離、モデルの保存と読込、フォントなしの生成、3種の出力およびシード再現性を含みます。
+Web UI：<http://127.0.0.1:8765/#component-style>（起動した端末のみ）。A〜F／auto、筆記者、形状推定ポリシー `example`・`cluster`・`conditional`、基準座標への依存度を切替可能。`inspect` の既定はE、`generate` の既定はauto（保存済み選択A）。
+
+## 4. データフロー
+
+```mermaid
+flowchart TD
+  A[KanjiVG 筆順・階層] --> C[筆画対応と基準構造]
+  B[フォント・原稿画像] --> D[OCR・切り出し・骨格推定]
+  C --> E[学習・検証・評価分割]
+  D --> E
+  E --> F[階層変位・部品形状・相対配置学習]
+  F --> G[筆記者条件付き字形生成]
+  G --> H[構造検査・フォールバック]
+  H --> I[文章配置・揺らぎ]
+  I --> J[JSON・SVG・PNG]
+  I --> K[運筆シミュレーション]
+  K --> L[将来の実機接続]
+```
+
+## 5. ディレクトリ
+
+- `plotter/`：CLI、基本モデル、ストローク推定・評価・出力
+- `plotter/phase12`〜`phase29/`：各Phaseの研究実装。Phase 2.9は `phase29`。
+- `plotter/phase22/web/`：統合Web UI（HTML/CSS/JavaScript）
+- `deploy/browser/`：Pyodideベースのブラウザ実行パッケージ。最新Phase対応は未確認。
+- `docs/`：原技術設計、先行研究、Phase別レポート
+- `tests/`：Python unittest、Node/Playwrightブラウザ試験
+- `runs/phase2.9/`：最新のモデル、実験表、生成例、監査、テストログ
+- `data/`：一部の注釈のみ収録。データ本体はローカル取得。
+
+## 6. 文書索引
+
+| 文書 | 内容 |
+|---|---|
+| [技術設計書](docs/ARCHITECTURE.md) | アーキテクチャ、主要モジュール、データ・API・制約 |
+| [開発・再現工程書](docs/DEVELOPMENT.md) | Phase順の再構築、依存関係、操作と試験 |
+| [開発履歴](docs/CHANGELOG.md) | Phase 1〜2.9の経緯、採用／非採用判断 |
+| [検証結果・技術評価](docs/VALIDATION.md) | 数値、評価限界、Phase 2.9の詳細 |
+| [データ・ライセンス管理](docs/DATA_AND_LICENSE.md) | データの由来、権利、分割、再現性 |
+| [課題・開発候補](docs/ROADMAP.md) | 現状の不足、提案と検証ゲート（未承認） |
+| [調査記録](docs/AUDIT_SCOPE.md) | 調査範囲・根拠・確認限界 |
+
+## 7. データの権利と利用範囲
+
+KanjiVGはCC BY-SA 3.0、JaWildTextはApache 2.0、IngCrowdはCC BY-NC 4.0。フォント・外部モデル・学習済み重みはそれぞれ条件が異なる。現行Phase 2.9のIngCrowd由来のモデル・見本は非商用研究用。リポジトリの非公開設定は利用許諾を意味しない。実データ・重みの再配布、商用化、第三者の筆跡再現に先立ち権利・本人の許可を確認する。
