@@ -41,8 +41,8 @@ def bounds(document):
     return cloud.min(0) - 13, cloud.max(0) + 13
 
 
-def raster(document, scale=1, *, centerlines=False):
-    lo, hi = bounds(document)
+def raster(document, scale=1, *, centerlines=False, frame=None):
+    lo, hi = bounds(document) if frame is None else frame
     if np.max((hi - lo) * scale) > 5500:
         raise ValueError("Page dimensions exceed rendering limit; add line breaks")
     size = tuple(np.ceil((hi - lo) * scale).astype(int))

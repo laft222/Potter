@@ -2,6 +2,8 @@
 
 可読性と筆記らしい個性を備えた日本語の手書き文字・文章を、筆順付きのベクトルストロークとして生成するPythonプロジェクトです。書体、複数原稿の変形統計、筆画・部品の階層生成を比較し、漢字・仮名・数字・記号を横書きと縦書きで出力できます。 [実際の生成例と新しい評価方針](docs/natural-handwriting.md)
 
+文章の字配りを試す場合は `python -m plotter.natural_hand --text '春の便りが届きました。' --rhythm balanced --output runs/paragraph-rhythm/example` を使えます。回転・せん断・筆画の変形に加え、隣接するインクの形と実原稿の行内相関から配置を調整します。 [手紙・長文・縦書きの新旧比較と評価](docs/paragraph-rhythm.md)
+
 従来のコマンドでは、手書き由来の書体とKanjiVGから変位を学び、ひらがな・カタカナを区分三次Bézier曲線として出力します。
 
 ## 実行

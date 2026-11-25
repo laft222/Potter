@@ -1,0 +1,19 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+letter-current,Tesseract,0.012195121951219513,0.012987012987012988,佐藤 さん へ||先日 は 、 春の 写真 を 送っ て くだ さり|あり が と う ご さ ざい まし た 。||4 月 12 日 、 午後 3 時 に 駅 前 の カフ ェ で|お 会 いで きる の を 楽し み に し て いま す 。|花 の 便り が 届く ころ に 。 美咲,38590aac710952f69d76408cf8f301701aac625aa6224a76c8177d410adf17aa
+letter-current,NDLOCR-Lite,0.012195121951219513,0.0,"佐藤さんへ先日は、春の写真を送ってくださりありがとうございました。4月12日、午後3時に駅前のカフェでお会いできるのを楽しみにしています。花の便りが届くころに,美咲",38590aac710952f69d76408cf8f301701aac625aa6224a76c8177d410adf17aa
+letter-expressive,Tesseract,0.04878048780487805,0.025974025974025976,佐 藤 さん へ||先日 は 、 森 の 写真 を 送っ て くだ さり|あり が と う ご ざ いま し た 。||4 月 12 日 午後 3 時 に 駅 前 の カフ ェ で|お 会 いで きる の を 楽し み に し て ます|花 の 便り が 届く ころ に 。 美咲,e140237a159e2f6a9df1eefaff9757771ddb65f5c4f3c26a3c9ef3b21034e584
+letter-expressive,NDLOCR-Lite,0.0,0.0,佐藤さんへ先日は、春の写真を送ってくださりありがとうございました。4月12日、午後3時に駅前のカフェでお会いできるのを楽しみにしています。花の便りが届くころに。美咲,e140237a159e2f6a9df1eefaff9757771ddb65f5c4f3c26a3c9ef3b21034e584
+letter-balanced,Tesseract,0.036585365853658534,0.012987012987012988,佐藤 さん へ||先日 は 、 春 の 写真 を 疾 っ て くだ さり|あり が と う ご ざ いま し た 。||4 月 12 日 午後 3 時 に 駅 前 の カフ ェ で|お 会 いで きる の を 楽し み に し て いま す|花 の 便り が 届く ころ に 。 美 咲,fa0f3096d66de70b38f24eb7e82ed6570c550bd74f22f70a59e4f1f018d6cf51
+letter-balanced,NDLOCR-Lite,0.0,0.0,佐藤さんへ先日は、春の写真を送ってくださりありがとうございました。4月12日、午後3時に駅前のカフェでお会いできるのを楽しみにしています。花の便りが届くころに。美咲,fa0f3096d66de70b38f24eb7e82ed6570c550bd74f22f70a59e4f1f018d6cf51
+vertical-current,Tesseract,0.06976744186046512,0.08108108108108109,者の便り||窓を開けると、風が通った。|「ありがとうLと小さく書く。|ノートには者の色が残る。,f4ad8ae3d4d33b649e97426b8fe773d6b682b1f7537bb9cc9d1f5888d51ac697
+vertical-current,NDLOCR-Lite,0.0,0.0,春の便り窓を開けると、風が通った。「ありがとう」と小さく書く。ノートには春の色が残る。,f4ad8ae3d4d33b649e97426b8fe773d6b682b1f7537bb9cc9d1f5888d51ac697
+vertical-expressive,Tesseract,0.18604651162790697,0.1891891891891892,者の便り||窓を間けると、必が通」2に。|「ありがとうLと小さく書く。|ノートには者の色が残る。,8a7f90d8761a723cf30a6ef4f7d4a4ccc6d7fec38baddee4c5db2d32304c311c
+vertical-expressive,NDLOCR-Lite,0.046511627906976744,0.02702702702702703,春の便り窓を開けると、風が通った。「あり。かとう」と小さく書く。ノートには春の色が残る。,8a7f90d8761a723cf30a6ef4f7d4a4ccc6d7fec38baddee4c5db2d32304c311c
+vertical-balanced,Tesseract,0.046511627906976744,0.05405405405405406,者の便り||窓を開けると、風が通った。|「ありがとうLと小さく書く。|ノートには春の色が残る。,10c0bf6b4a8807d2d5f29ca2c6d1cd3f17266dc529b130217ce22b7ad71f1b7c
+vertical-balanced,NDLOCR-Lite,0.0,0.0,春の便り窓を開けると、風が通った。「ありがとう」と小さく書く。ノートには春の色が残る。,10c0bf6b4a8807d2d5f29ca2c6d1cd3f17266dc529b130217ce22b7ad71f1b7c
+mixed-current,Tesseract,0.125,0.14285714285714285,明日 の メモ : A 案 は 3 ペー ジ 。|4A「 の 人 殴 料 と ノー ト を 持っ て 、B 室 へ 。,ec533ff02d281469f903efe178e1382e697a6043c97dbedaee1ab6205f94084c
+mixed-current,NDLOCR-Lite,0.03125,0.03571428571428571,明日のメモ:A案は3ページ。Alの資料とノートを持って、B室へ。,ec533ff02d281469f903efe178e1382e697a6043c97dbedaee1ab6205f94084c
+mixed-expressive,Tesseract,0.5,0.5,明 上 ミル A 案 | は さ は 3 ペー ジ 。|Al の 軟 夫 | に ノー ト を 持っ で B 二 へ 。,da5626d89f8df719bc9358267e64c9caf33c37a36dcbecebbb3e63c8e7da25e4
+mixed-expressive,NDLOCR-Lite,0.0625,0.03571428571428571,明日のメモ:A案は3ページ。Alの資料とノートを持ってB室へ。,da5626d89f8df719bc9358267e64c9caf33c37a36dcbecebbb3e63c8e7da25e4
+mixed-balanced,Tesseract,0.1875,0.21428571428571427,明 口 の メモ : A 案 は 3 ペー ジ 。|Al の 軟 疾 | に ノート を 持っ て 、B 室 へ 。,0ac44f48e345515316bf674e386aecaf5491f42d11015d7c32db683ff5d1ffeb
+mixed-balanced,NDLOCR-Lite,0.03125,0.03571428571428571,明日のメモ:A案は3ページ。Alの資料とノートを持って、B室へ。,0ac44f48e345515316bf674e386aecaf5491f42d11015d7c32db683ff5d1ffeb

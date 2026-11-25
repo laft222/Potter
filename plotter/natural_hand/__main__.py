@@ -4,6 +4,8 @@ import argparse
 from pathlib import Path
 
 from ..data import Reference, atomic_bytes, read_json, write_json
+from ..rhythm.layout import compose
+from ..rhythm.model import MODELS
 from .assets import acquire
 from .generate import METHODS, STYLES, Writer
 from .render import png, raster, svg
@@ -23,6 +25,21 @@ def main():
         "--direction", choices=["vertical", "horizontal"], default="horizontal"
     )
     parser.add_argument("--variation", type=float, default=1.0)
+    parser.add_argument(
+        "--rhythm",
+        choices=("balanced", "full"),
+        help="Apply a learned paragraph layout",
+    )
+    parser.add_argument(
+        "--rhythm-model",
+        type=Path,
+        default=Path("docs/paragraph-rhythm-results/rhythm-model.json"),
+    )
+    parser.add_argument("--rhythm-process", choices=MODELS)
+    parser.add_argument("--rotation", type=float, default=1.0)
+    parser.add_argument("--shear", type=float, default=1.0)
+    parser.add_argument("--local", type=float, default=1.0)
+
     args = parser.parse_args()
     root = Path("runs/natural-hand")
     assets = root / "assets"
@@ -50,6 +67,17 @@ def main():
         )
         doc = writer.make(
             content, args.style, args.method, args.direction, args.seed, args.variation
+        )
+    if args.rhythm:
+        doc = compose(
+            doc,
+            read_json(args.rhythm_model),
+            args.rhythm,
+            mode=args.rhythm_process,
+            amount=args.variation,
+            rotation=args.rotation,
+            shear=args.shear,
+            local=args.local,
         )
     png(raster(doc, 0.83), args.output.with_suffix(".png"))
     write_json(args.output.with_suffix(".json"), doc)

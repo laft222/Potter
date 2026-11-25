@@ -37,17 +37,24 @@ REPEATS = "春 春 春 春 春 春\nの の の の の の\nラ ラ ラ ラ ラ
 AUDIT_TWO = "夕方のバスは6時です。\n切符を2枚、お願いします。"
 
 
-def montage(pairs, path):
-    width = max(im.width for _, im in pairs) + 36
-    height = sum(im.height + 48 for _, im in pairs) + 12
+def montage(pairs, path, *, side_by_side=False):
+    if side_by_side:
+        width = sum(im.width + 18 for _, im in pairs) + 18
+        height = max(im.height for _, im in pairs) + 60
+    else:
+        width = max(im.width for _, im in pairs) + 36
+        height = sum(im.height + 48 for _, im in pairs) + 12
     sheet = Image.new("RGB", (width, height), "#f0f3f1")
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=18)
-    y = 10
+    x, y = 18, 10
     for label, im in pairs:
-        draw.text((18, y + 5), label, font=font, fill="#243e39")
-        sheet.paste(im, (18, y + 31))
-        y += im.height + 48
+        draw.text((x, y + 5), label, font=font, fill="#243e39")
+        sheet.paste(im, (x, y + 31))
+        if side_by_side:
+            x += im.width + 18
+        else:
+            y += im.height + 48
     png(sheet, path)
 
 
