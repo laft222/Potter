@@ -1,0 +1,54 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+requested-current,Tesseract,0.03125,0.016666666666666666,あり が と う ご ざ いま し た 。||いつ も お 世 話 に な っ て お り ま す 。||また お 会 いで きる こと を 楽し み に し て いま す 。|これ か ら も よろ し く お 願 いし ま か,a09a875e474b804a444f4ed33db2e3d0913ab6eaf2ddee857ce2d7818ed4b7c0
+requested-online,Tesseract,0.234375,0.23333333333333334,る カリ が と うさ ざい まし た 。||いつ も お 世話 に な っ ィ お り ま や||また お 会 いで る る こと る 楽し みい し て は ほす 。|これ か 5 も よろ うろ しく お 願い し ます 。,3303859d3b41f07dc32bb2954beab690bc9e553eb4fdd95652970a9b8dc5fb10
+requested-base,Tesseract,0.59375,0.5833333333333334,が と うこ ざま し な 。||ソン 2 お 世話 いな っ (お ます||まな お 会 ヽ で きる 楽し が し 人 まる|(注い も ゃ いい [ へ の 届 っ か し,a5c33ffc7c046f6735e4baf844774f8c43cbbdc7874d245e352287cd821f0c43
+requested-habits,Tesseract,0.59375,0.5666666666666667,人 ペペ いて||ヽ と 2 お 世話 いな っ (お まる||すま か お 会 ヽ で き 人 と & 楽 し が し 人 まる|、 れ が よく お 願 ヽ し ます,bd780ba2eb7638112bc3b272fc8427fed8c6f79add389215a3e6f1c47cb9455b
+requested-mature,Tesseract,0.59375,0.5666666666666667,人 ペペ いで||ヽ 24 お 世話 いな っ (お まる||すま か お 会 ヽ で さき と & 楽 し し まあ|、 れ が も よう し < く お願い し まず,3915049feef037bb60246aa13b665d6b4f3e691a6fbbc67c56bb6a99b2f30b9e
+kana-current,Tesseract,0.07142857142857142,0.04,あさ は も うす ぐ で す|ま と を あけ て 、 ゆ っ くり そ と を み ま す 。,65bc41588ef8a9aead897ecc8c73932d1363c7a5fff0472d5a97ca7116dd01f9
+kana-online,Tesseract,0.25,0.28,あざ は も うす ぐ で うす 。|ま び る あけ て 、 ゆ っ くり イィ と を の ます 。,2335d602aab0fc50aa57bcbad7301493ee5c7c363d6fdd1e3cd44125cbe4f970
+kana-base,Tesseract,0.42857142857142855,0.36,あこ は も 393 すぐ で すす|ま ど あけ て ゆっ くり を / 紀 ます,18074ffc5c084395f863fafe159452d552cab65be76728868ac3fe55e0c518e2
+kana-habits,Tesseract,0.7857142857142857,0.76,あこ は も 93 ぐ で ああ|か へ の もい へ へ,b5c5a0f596dc0e01e8878b725690dbdc9e6691597fe5c9aa039b32511a8b7489
+kana-mature,Tesseract,0.75,0.72,あこ は も う 23 ぐ で ああ|ゃ へ の っ ない 人 へ,76ff919fc16ede753d8846e4984a9bcdd3e1f46f97b3838a62c745a0cf3561a0
+kana-cells,Tesseract,0.2857142857142857,0.32,あさ は も うす ぐ で す 。|ま ど と さあ け て イ 、 ゆっ くり そ ン て さがす ます 。,08fc57e8787dd9b839b9c6274719365669db9d56a6213a4d3caf8be86ab379ee
+letter-current,Tesseract,0.016666666666666666,0.0,関 さ ん へ||いつ も お 世話 に な っ て お り ま す 。||先日 は お 手紙 を あり が と う ご ざ いま し た 。|また お 会 いで きる こと を 楽し み に し て いま す 。,0e45d0e4ecaf7d5258f84dcd4254802bb40923a85154829a40f737652269eee0
+letter-online,Tesseract,0.2,0.19642857142857142,関 そ ん へ||いつ も お 世話 に な っ て お り ま す 。||先日 お 紙 を あり が と 2 う 2 ござ こい まし ム か 。|また お 会 いで る 2 こと を 楽し み に し て こま す 。,342b99cc92ae19d9e5aaf039cb1295141e7f333629db7e60577c5d512f560ced
+letter-base,Tesseract,0.5,0.48214285714285715,関 く ん へ||ヽ ソン 24 お 世話 いな 2( お ます||先日 お 手紙 り が と うこ ざい すう し な 。|まお 会 ヽ で き 2 ン と & 楽 し が し 人 まる,c38bb7b666ee58baf5b5d19a747ae3dd0f719f752b495ad7ea9b5154656cc2aa
+letter-habits,Tesseract,0.5,0.4642857142857143,関 く ん へ||\ い も お 世話 いな っ (まあ||先日 に お 手紙 め りり が と 2 ざし た|すま か お 会 ヽ で き 色 て 楽し し まる,b2cce038f3cba4cc001a268bb110ee3abf98714ebeec18da944e71b6f61f3bd8
+letter-mature,Tesseract,0.5,0.44642857142857145,関 さ ん へ||\ い お 世話 いな っ (お まる||先日 はお 手紙 り が と べべ ぶす た|ま か お 会 ヽ で き 人 て & 楽 し し まあ,fdd628383e92e2a533c82d9124b157c3e568cd847774d220480305faaad86a6a
+memo-current,Tesseract,0.05263157894736842,0.02857142857142857,本 を 奴 し に 行き ます 。|夕方 まで に は 家 に 帰り ます|何 か あ っ た ら 連 絡 し て くだ さい 。,ecd0e6c080b8e9db87a38de368198692765b032fe25b283b87395aa0dacc645c
+memo-online,Tesseract,0.2894736842105263,0.2857142857142857,本 返し に 行 \ ま すず|ググ まで に は 家 い 帰 り ます 。|何 か あ っ な 5 宮 絡 し て くだ な さい,2d45f1b74a6a1e8c2ccf6124c3b7ed1ca49a2e143e0b80664d4300caaa51225a
+memo-base,Tesseract,0.5526315789473685,0.5142857142857142,"本 & 返 し い 行 さま|グ カ まで (は 家屋"" る|何 か ぁ っ な ら 宮 絡 し (くだ なさ 、",27b5d4e63724e1bece3588c116c72eca3c8b9b41da271d963057656c1fb69dfd
+memo-habits,Tesseract,0.7105263157894737,0.6857142857142857,本 & 返 し い 行 さま あ|グ 記 まで い は 家 に 属す|近い 人 が,d38ef0c4777debc6f20d712908c96507d2cce8f2f10a9a8ffde59b496c15fe22
+memo-mature,Tesseract,0.5789473684210527,0.5428571428571428,本 & 返 し い 行 さま る|グ 記 まで い は 家 い 属 ' な|何 な かぁ あっ なら 宮 給 し くだ な さい,b547363b10dd5c32a6684e92ba07e287ce48a769ec5f03a49839430f2c023131
+held-rain-current,Tesseract,0.027777777777777776,0.03125,十 が 上 が っ た の で 、 駅 まで 歩き まし た 。|本 を 返し て か ら 、 夕 方 に 家 へ 帰り ます 。,bdc3b8dfc86d68eb5608cb03ab5071f5d28b29f5ade6ae60cb606c103dde3967
+held-rain-online,Tesseract,0.2222222222222222,0.21875,叩 が 上 が っ た の で 、 駅 まで 歩 * ま し な 。|本 を 返し て か 5、 包 方 に 家 へ 必 り 9 ます,15b18f8cd34ac5e25dcae8e915d5776aee5bc2b09b9b0cadf1fcf6cd554f0c0a
+held-rain-base,Tesseract,0.5277777777777778,0.5625,"呈 が 上 が っ なの で 、 駅 まで 湊 さ まし か な 。|本 & 返 し (て が ムク グ カ いい 家 へ 属 "" ほ すず",d1820744b431bf03b34b6ebdfa79aa8b5b1ee76cb0d5725e11ff0e1347e117b3
+held-rain-habits,Tesseract,0.4722222222222222,0.46875,"二 が 上 が っ ム の で 、 駅 まで 歩 さ まし か た 。|本 & 返 し (が ムク いい 家 へ 属 "" ほ る",4132cee408ef2fe14ccbcae3ba00a0b5d176ceb5453eb97a9d89262747f47563
+held-rain-mature,Tesseract,0.3888888888888889,0.375,二 が 上 が っ ム の で 、 駅 まで 歩 さ まし か 。|本 & 返 し (が ムク 方 い 家 へ 帰す,88bab5d0c2affb694a270681019e5381dc84bcaf294a7f90f235e7abd96be485
+held-rain-cells,Tesseract,0.2222222222222222,0.25,十 が 上 が っ た の で 、 駅 まで 歩 さ まし な 。|本 返し て イ か りう ゥ 、 夕方 に 家 へ 帰り ます 。,9463b6b7b054cd5e62fc7b9a5dfc6b637b3485ef45262ba6e6f0c847f64817fa
+held-window-current,Tesseract,0.1,0.1111111111111111,倫 の 風 が 入る よう に 、 部 屋 の 窓 を 少し 開け まし た 。|近く まで 来 た ら 、 お 和 拓 いら せく だ さい 。,98980b3b02d3df89f98af591fbda7dd0814bc8e254b74e7fac41d4273d703bdb
+held-window-online,Tesseract,0.35,0.3333333333333333,春の 属 が 2 ょ う (、 部 屋 の を し 開 ( ま し が|聞く まで 来 た 5、 お 知 3 せく だ さい,6c3dd4dc203de6b546858adc3a7e64acca0ab0b5872051ed56b08da4be6a1e4d
+held-window-base,Tesseract,0.35,0.3333333333333333,春の 風 が 入 . な う ( 部屋 の 容 を ルル 開け あし た 。|近く まで 来 な 色 お 知ら せく だ ざる ゝ,37b88d7f565b16548e743f22d72145d82d2a287b6478f5692cd7bd301b149f9a
+held-window-habits,Tesseract,0.3,0.25,春の 風 が 入 2 な うい 部 屋 の 應 を 少し 開け まし か た 。|近く まで 来 た な お 知ら せく < だ ざさ,47b899e0bf120690e89f17d82708f8f0efeb2a7437f787a8f39e06b1595824d7
+held-window-mature,Tesseract,0.3,0.2777777777777778,春の 風 が 入る 2 よう いい 部 屋 の 容 を ルル 開け まし た 。|近く まで 来 な お 知ら せく だ ざさ,2df567e4749c371ac3269b2f9c1cbd1d02259efb980834014d59ec59a021a409
+held-window-cells,Tesseract,0.1,0.1111111111111111,谷 の 風 が 入る よう い 、 部 屋 の 窓 を 少し 開け まし な 。|近く まで 来 た 5、 お 知ら せく だ さい 。,41698d3012b41c350962b2443134b57985cd6fd83ff28c18f1bad37766061fe3
+held-meeting-current,Tesseract,0.0,0.0,週末 は 家 で 本 を 読み まし た 。|次 に 会 うと き 、 気 に 入っ た 話 を 聞い て くだ さい 。,2925f011514c74ae4de47f4f3ba000ead450329caa7ac72017e4d72ff8165e60
+held-meeting-online,Tesseract,0.22857142857142856,0.1875,週末 は 家 で 本 き 読み まし た|次 に 会 うと 所 気に入っ た 話 る 聞い て くだ な ざ ぃ 。,1a693309dec8788dc21fdd3891636396a2ca98ba376d31fb4da853c92735df23
+held-meeting-base,Tesseract,0.6571428571428571,0.625,: 周 末 は 家 で 本 & 読 みか 。|次 いい 会 うく ふ 気 いっ か 結 婦 洲 《< だ る さ,b3c0260b5c60bc3682f6164ac84e4b9baeb00a51ec4b2176960b626741d87c32
+held-meeting-habits,Tesseract,0.5714285714285714,0.5625,3 周 示 は 家 で 本 & 読 すま し か 。|次 いい 会 うく 気 い へ か 話 & 剛 いて くだ な る,174c656be6d8addc5bab586cda794959079adb824b3952b9c5f042758510f20d
+held-meeting-mature,Tesseract,0.5428571428571428,0.53125,3 周 末 は 家 で 本 & 読 すま も か 。|次 いい 会 うく 気にいっ か 話 奴 (くだ な さい,8750dbee197e65df351f510e8bbf217eaa7106f0ea4773bcdbf9a82580eb70cd
+held-meeting-cells,Tesseract,0.17142857142857143,0.1875,週末 は 家 で 本 る 読み まし な 。|次 に 会 うと て と さ 、 気に入っ た 話 き 聞い て くだ さい 。,9c10d59179a1ee07ff5b108737c7b49fccd8f2356ce4605b80b69eb85b2a8d1c
+requested-online,NDLOCR-Lite,0.015625,0.016666666666666666,ありがとうございました。いつもお世話になっております。またお会いできることを楽しみにしています。これからもようしくお願いします。,3303859d3b41f07dc32bb2954beab690bc9e553eb4fdd95652970a9b8dc5fb10
+requested-mature,NDLOCR-Lite,0.0625,0.06666666666666667,おりがとうございました。いつもお世話になっておぼす。またお会いできることを楽しみにしています。これからもようしくお願いします。,3915049feef037bb60246aa13b665d6b4f3e691a6fbbc67c56bb6a99b2f30b9e
+kana-online,NDLOCR-Lite,0.03571428571428571,0.0,あさはもうすぐです。まどをあ(けて、ゆっくりそとをみます。,2335d602aab0fc50aa57bcbad7301493ee5c7c363d6fdd1e3cd44125cbe4f970
+kana-mature,NDLOCR-Lite,0.03571428571428571,0.04,あさはもうすぐです。まどをあけて、ゆつくりそとをみます。,76ff919fc16ede753d8846e4984a9bcdd3e1f46f97b3838a62c745a0cf3561a0
+kana-cells,NDLOCR-Lite,0.0,0.0,あさはもうすぐです。まどをあけて、ゆっくりそとをみます。,08fc57e8787dd9b839b9c6274719365669db9d56a6213a4d3caf8be86ab379ee
+held-rain-online,NDLOCR-Lite,0.0,0.0,雨が上がったので、駅まで歩きました。本を返してから、夕方に家へ帰ります。,15b18f8cd34ac5e25dcae8e915d5776aee5bc2b09b9b0cadf1fcf6cd554f0c0a
+held-rain-mature,NDLOCR-Lite,0.05555555555555555,0.0625,雨が上がったので、駅まで歩きました。本を返してから、夕方に家へ帰はす。,88bab5d0c2affb694a270681019e5381dc84bcaf294a7f90f235e7abd96be485
+held-rain-cells,NDLOCR-Lite,0.0,0.0,雨が上がったので、駅まで歩きました。本を返してから、夕方に家へ帰ります。,9463b6b7b054cd5e62fc7b9a5dfc6b637b3485ef45262ba6e6f0c847f64817fa
+held-window-online,NDLOCR-Lite,0.025,0.0,春の風が入るように部屋の窓を少し開けました。近くまで来たら、お知らせください。,6c3dd4dc203de6b546858adc3a7e64acca0ab0b5872051ed56b08da4be6a1e4d
+held-window-mature,NDLOCR-Lite,0.1,0.08333333333333333,春の風が入るように部屋の窓をかし開けました。近くまで来たら、おタロらせください。,2df567e4749c371ac3269b2f9c1cbd1d02259efb980834014d59ec59a021a409
+held-window-cells,NDLOCR-Lite,0.0,0.0,春の風が入るように、部屋の窓を少し開けました。近くまで来たら、お知らせください。,41698d3012b41c350962b2443134b57985cd6fd83ff28c18f1bad37766061fe3
+held-meeting-online,NDLOCR-Lite,0.02857142857142857,0.0,週末は家で本を読みました。次に会うとき気に入った話を聞いてください。,1a693309dec8788dc21fdd3891636396a2ca98ba376d31fb4da853c92735df23
+held-meeting-mature,NDLOCR-Lite,0.02857142857142857,0.0,週末は家で本を読みました。次に会うとき気に入った話を聞いてください。,8750dbee197e65df351f510e8bbf217eaa7106f0ea4773bcdbf9a82580eb70cd
+held-meeting-cells,NDLOCR-Lite,0.0,0.0,週末は家で本を読みました。次に会うとき、気に入った話を聞いてください。,9c10d59179a1ee07ff5b108737c7b49fccd8f2356ce4605b80b69eb85b2a8d1c

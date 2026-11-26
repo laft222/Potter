@@ -1,0 +1,5 @@
+﻿character,variation,copies,centered_shapes,mean_deviation_from_first,worst_mean_deviation,alternate_captures,same_paths_at_different_seed
+の,0.0,20,1,1.3004245885082925e-06,2.3068973074614127e-06,0,True
+の,0.28,20,3,1.2266964475306497,2.060707530896558,3,False
+近,0.0,20,1,2.4504329661262738e-06,4.1600968986279425e-06,0,True
+近,0.28,20,2,0.7498140349066692,1.2496890976939483,2,False

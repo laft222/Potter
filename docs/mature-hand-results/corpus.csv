@@ -1,0 +1,7 @@
+﻿source,split,recordings
+StrokeLOD,test,73
+StrokeLOD,train,335
+StrokeLOD,validation,54
+Tegaki,test,50
+Tegaki,train,150
+Tegaki,validation,50

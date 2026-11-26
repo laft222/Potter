@@ -1,0 +1,17 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+layout-target-optical,Tesseract,0.53125,0.5,が とべ ざま し な 。||\ い お 世話 いな っ (お まる||すま かむ お 会 ヽ で さき 色 て 8 楽 し 所 し 人 まぁ|、 れ が 克 よ 2 し く お 願 いし ます,f5f6d82acc1fcd121faeb19118e7d04430d003215779726e29b9402223c3e388
+layout-target-optical,NDLOCR-Lite,0.015625,0.016666666666666666,ありがとうございました。いつもお世話になっております。またお会いできることを楽しみにしています。これからもようしくお願いします。,f5f6d82acc1fcd121faeb19118e7d04430d003215779726e29b9402223c3e388
+layout-target-cells,Tesseract,0.328125,0.35,あり が と うさ ござ ざ さい ヽ まし な 。||いつ も お 世 詰 じ な っ て お り ま す 。||まな お 会 いで さる に て を 8 楽し けむ し ます 。|S く れ か りう も よ ク し く お 願 いし ます 。,18420b68dccb1fb3d9efe67a96aff77bec5873cce40c245a7acb244b2acb77b3
+layout-target-cells,NDLOCR-Lite,0.015625,0.016666666666666666,ありがとうございました。いつもお世話になっております。またお会いできることを楽しみにしています。これからもようしくお願いします。,18420b68dccb1fb3d9efe67a96aff77bec5873cce40c245a7acb244b2acb77b3
+layout-note-optical,Tesseract,0.4838709677419355,0.4827586206896552,加 の 25 い 郵便 出し さま る|玄関 の みか ざ は 机 の 上 置 さ た 。,e313e03c0429992ad0043f51fa8ca0643159da11b74d5ddfa3cb2a610104f1b9
+layout-note-optical,NDLOCR-Lite,0.0,0.0,朝のうちに郵便を出してきます。玄関のかぎは机の上に置きました。,e313e03c0429992ad0043f51fa8ca0643159da11b74d5ddfa3cb2a610104f1b9
+layout-note-cells,Tesseract,0.3548387096774194,0.3793103448275862,芽 の うち 5 い 郵 便 を 出し て イ さ ます 。|玄関 の か ざさ は 机 の 上 い 皿 さま し な 。,bae8d5a7b00f31f8c72937dd52f81a180694afa8ad65ed25c3020408663022ab
+layout-note-cells,NDLOCR-Lite,0.0,0.0,朝のうちに郵便を出してきます。玄関のかぎは机の上に置きました。,bae8d5a7b00f31f8c72937dd52f81a180694afa8ad65ed25c3020408663022ab
+layout-thanks-optical,Tesseract,0.3225806451612903,0.3103448275862069,お 億 ルル な 本 お 返し し ます 。|お か げ で 楽 い * 時 間 & 過 させ まし か 。,e71755f58cbece8c1b1c51eac83b512abd6fa07b051122135d51d79996564f33
+layout-thanks-optical,NDLOCR-Lite,0.03225806451612903,0.034482758620689655,お借りした本をお返します。おかげで楽しい時間を過ごせました。,e71755f58cbece8c1b1c51eac83b512abd6fa07b051122135d51d79996564f33
+layout-thanks-cells,Tesseract,0.3225806451612903,0.3103448275862069,"お 供し 人 な 本 ぶる お 返し し ます 。|お かげ で 楽 い ""時 間 # 過 ご せま し た な 。",346197523f05b68c18110290bcd459e696c4b9146ec75cffb26b14feb4fe6edc
+layout-thanks-cells,NDLOCR-Lite,0.0,0.0,お借りした本をお返しします。おかげで楽しい時間を過ごせました。,346197523f05b68c18110290bcd459e696c4b9146ec75cffb26b14feb4fe6edc
+layout-kana-optical,Tesseract,0.7391304347826086,0.75,cv ツミ に|さめ か \ つら 5 どう ぞ 。,e021aa80ca113bd3ab7a83c705504902ba3f02d0b775ffd4a1c5c6419025bcf1
+layout-kana-optical,NDLOCR-Lite,0.043478260869565216,0.05,おちゃがはいりました。さめないうちし、どうぞ。,e021aa80ca113bd3ab7a83c705504902ba3f02d0b775ffd4a1c5c6419025bcf1
+layout-kana-cells,Tesseract,0.34782608695652173,0.4,お 5 ゃ が は ヽ いり まし た な 。|さめ か いう ちい 、 ど て どうぐ ぞ 。,35d44c255d7ba9d02d940b1f94abf84d4ccef605f1cf550ac8285db60d2a81a6
+layout-kana-cells,NDLOCR-Lite,0.0,0.0,おちゃがはいりました。さめないうちに、どうぞ。,35d44c255d7ba9d02d940b1f94abf84d4ccef605f1cf550ac8285db60d2a81a6
