@@ -1,0 +1,41 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+daily-reference,Tesseract,0.109375,0.11666666666666667,あり が と だ さい た 。||いつ も お 世話 に な っ て お ! ま す 。||また お 会 いで きる こと を 楽し み に し て いま す 。|これ か ら も よろ し < お 願い し ます 。,e59b2095750a4eb4bc32b8686e140bc44284d215736fed847611e81ce793b49b
+daily-previous,Tesseract,0.296875,0.3,あぁ ありがとう ざさ ざい ヽ まし な 。||いつ も お 世話 いな っ て お り ま す 。||まな お 会 \ い で さる こと て を 楽し けむ し いま うす 。|くれ か りう も よ ク し く お 願 いし ます 。,951b28aaa70b8f200a89da16d951c8cc8c2e37e8a49204f759a01e00876adc5d
+daily-learned,Tesseract,0.078125,0.08333333333333333,あり か と う ご ざ いま し た 。||いつ も お 世話 に な っ て お り 2 ま す 。||また お 会 いで ぎる こと を 楽し み に し て いま す 。|ご これ か ら も よろ し < お 願い し ます 。,ed9b92d2cb4320828ace9e46567507ed91ab766a1f734e7dd56e578ff3491bd8
+letter-reference,Tesseract,0.15555555555555556,0.14285714285714285,医 ん へ|先日 よ お 手紙 を あり が と ご ざい た 。|また お 会 いで きる こと を 楽し み に し て いま す 。,ccc315e6713aa67615f12d1966ef6654b299298951264a50d989ba65092e8498
+letter-previous,Tesseract,0.4222222222222222,0.4523809523809524,関 さ ん へ|先日 は 、 お 手 紅 あり が て うさ こさ ざさ ヽ まし な 。|すま な お 会 いで さる に で て を 楽し すい し ます 。,4583e1562ade31f6eded54555ef877ea4162c42592d8475bb6a11da9fc3cba37
+letter-learned,Tesseract,0.044444444444444446,0.047619047619047616,関 さ ん へ|先日 は 、 お 手紙 を あり か と う ご ざ いま し た 。|また お 会 いで きる ご こと を 楽し み に し て いま す 。,b83159addb085a15b17de3d93185755b9ee12aa814a172e967fd10a9e09e64bb
+note-reference,Tesseract,0.0,0.0,本 は 夕方 に 返し ます 。|家 に 帰っ た ら 連 絡 し ます 。,202c92b60b4f76d80e8d5c2adc9c294717805dfe9737d90b0334527b8d00ea09
+note-previous,Tesseract,0.2727272727272727,0.3,本 は ググ 方 い 返 し ます 。|家 い 帰っ ム ら 吉 絡 し ます 。,7e5e6c796256799ab3f2bce4526a699764abec4710f99132f0f1f716323ca9a3
+note-learned,Tesseract,0.0,0.0,本 は 夕方 に 返し ます 。|家 に 帰っ た ら 連 絡 し ます 。,17728a3ab6907d819736b85241b14d9743bc5ceb8de4003bd97813f84f57c5d8
+kana-reference,Tesseract,0.10256410256410256,0.11764705882352941,は は へ 。 さ さき に いっ て 、 さ れい な は な を み ま す 。|ひる に は か れ は ます 。 ま っ て いて ね 。,42dd978791783a35dd08307b66903249432686e54f5f34e4f0f07fe251adf7f1
+kana-previous,Tesseract,0.3333333333333333,0.38235294117647056,は は へ 。 で ささ いい っ て イ て 、 さ れい が は な る すけ ます 。|ひる に は か 人 久 り ます 。 ま っ て いて お 。,fdd4d1a5fe6d0af53eb37516a8378501dcbd71f555964c2ae4480876b6b32d0a
+kana-separate,Tesseract,0.05128205128205128,0.058823529411764705,は は へ 。 さ さき に いっ て 、 さ れい な は な を み ま す 。|ひる に は か えり ます 。 ま っ て いて ね 。,a461a0cabc502be156a426c46e3c80dd2f526976a2ab1349732626c5b14e7300
+kana-learned,Tesseract,0.07692307692307693,0.08823529411764706,は は へ 。 さ さき に いっ て 、 さ れい な は な を み ま す 。|ひる に は か えり ます 。 ま っ て いて ね 3。,df829a5f0495d57c0f0d264d346fe8c196609e4a9a950068d2e45abbb09d3ded
+held-river-reference,Tesseract,0.21875,0.20689655172413793,川 和 多 わ た り 晴 れ た 空 を 見 た 。|河口 に 近い 道 を ゆっ 帰り ます 。,6a0b0a8c7f109e88e19982f3b3a7b896857614f64dd7d78eb119732b89315a6b
+held-river-previous,Tesseract,0.25,0.27586206896551724,中 わた な たり 、 晴れ た 空き 見 まし な 。|河口 い 近 い 道 さゆ っ くり 帰り ます 。,c3c24dcfb155fd91ed4bbc8a09566562067c16518589c953824a57bea9317f8f
+held-river-rule,Tesseract,0.15625,0.13793103448275862,川 区 わた み 晴 れ た 空 を 見 まし た 。|河口 に 近い 道 を ゆっ < の 帰り ます 。,cad893c104be225e7e886ebd43a4a5d650094e172bcf78b6bbe8e6470b9ad01c
+held-river-learned,Tesseract,0.15625,0.13793103448275862,川 わ た 晴れ た 空 を 見 まし た 。|河口 に 近い 道 を ゆっ < の 帰り ます 。,b7c3267df343ee5a951f2523c7be8fb3ee17c46674a08752af14924dd86082b0
+held-send-reference,Tesseract,0.1935483870967742,0.17857142857142858,家 た に 帰っ た ら 手紙 を 書き は ます 。|何 を 伝え た いか 知 に < 記し ます 。,a21bd78b9f8f20c2b280daf2836e706f9193f96917ae1c9690e2e7c5255a98c1
+held-send-previous,Tesseract,0.2903225806451613,0.32142857142857145,家 い 帰っ うら 手 紙 & 書 さま す 。|何人 伝 人 久信 い かぶ 、 先 に 短く 記し ます 。,fbd308db92654267a2d29f72ff28e153c387e8988c2b2557ca8ce949ffea82d4
+held-send-rule,Tesseract,0.16129032258064516,0.07142857142857142,家 に 帰っ た ら 手 和紙 を 書き ます|何 を 伝え た いか . 完 に 短く 記し ます,8737e4ab9839d7534a16bd038f3b6b4a50f7dbe9ebff1ccb47b286ea720cb141
+held-send-learned,Tesseract,0.12903225806451613,0.07142857142857142,家 に 帰っ た ら 手 和紙 を 書き ます|何 を 伝え た いか 完 に 短く 記し ます 。,2e5a36278285e89bff5e707e1099a2fbb6cd6ac976cf29327b9117005af90fe2
+held-work-reference,Tesseract,0.125,0.13636363636363635,休み の 日 に 時 計 を 見 て 、|朝 の 2 あ 5 に 新聞 を 読み ます 。,a2d46bd342e42f0dee7d9321ef5fcc8a8f2f71d2ef1a2638271a91f1e674322d
+held-work-previous,Tesseract,0.2916666666666667,0.3181818181818182,体 け の 日 い 時 計 & 見 て 、|朝 の うち に い 新 聞 8 読 すま す 。,0ae251c4eb60f716017b78119b025debf2a410a5da8843cb686fffc41cabe6bf
+held-work-rule,Tesseract,0.125,0.045454545454545456,休み の 曰 に 時 計 を 見 て|朝 の うち に 新聞 を 読み ます,ea8c5b22c43ffd560260565a9949cec252d8c7e9546c40e9eb4cd4d60828d85a
+held-work-learned,Tesseract,0.16666666666666666,0.13636363636363635,休み の 曰 に 時 和 計 を 見 て 、|形 の うち に 新聞 を 読み ます,b9bbf852b0356c8e34c4526cb74cd5af90939e3731e8a51eec73bcd644858539
+context-separate,Tesseract,0.2413793103448276,0.24,は は へ >。|ご れ は へ や の か ぎ き です|さ の う 、 さ さき に か さり まし た 。,beab0447dc321155449b68bafa6135a7f248ad019114870ee39c5f9d76fb4082
+context-context,Tesseract,0.06896551724137931,0.08,は は へ 。|ご れ は へ や の か ぎ です 。|きのう 、 さ さき に か えり まし た 。,e8dede80c1b85d69f127f197f4e80a452ba6838beac06e08756adff0c65ce9ab
+context-connected,Tesseract,0.13793103448275862,0.16,は は へ 。|ご これ は へ や の か き で す 。|きのう 、 さ さき に か さり まし た 。,c40e3d024a5bf42af31ee9b2755fd144108964a71cf778005ed39d0deaff5f05
+daily-previous,NDLOCR-Lite,0.015625,0.016666666666666666,ありがとうございました。いつもお世話になっております。またお会いできることを楽しみにしています。これからもようしくお願いします。,951b28aaa70b8f200a89da16d951c8cc8c2e37e8a49204f759a01e00876adc5d
+daily-learned,NDLOCR-Lite,0.0,0.0,ありがとうございました。いつもお世話になっております。またお会いできることを楽しみにしています。これからもよろしくお願いします。,ed9b92d2cb4320828ace9e46567507ed91ab766a1f734e7dd56e578ff3491bd8
+kana-previous,NDLOCR-Lite,0.0,0.0,ははへ。さきにいって、きれいなはなをみます。ひるにはかえります。まっていてね。,fdd4d1a5fe6d0af53eb37516a8378501dcbd71f555964c2ae4480876b6b32d0a
+kana-learned,NDLOCR-Lite,0.02564102564102564,0.029411764705882353,ははへ。さぎにいって、きれいなはなをみます。ひるにはかえります。まっていてね。,df829a5f0495d57c0f0d264d346fe8c196609e4a9a950068d2e45abbb09d3ded
+held-river-previous,NDLOCR-Lite,0.0,0.0,川をわたり、晴れた空を見ました。河口に近い道をゆっくり帰ります。,c3c24dcfb155fd91ed4bbc8a09566562067c16518589c953824a57bea9317f8f
+held-river-learned,NDLOCR-Lite,0.03125,0.0,川をわたり晴れた空を見ました。河口に近い道をゆっくり帰ります。,b7c3267df343ee5a951f2523c7be8fb3ee17c46674a08752af14924dd86082b0
+held-send-previous,NDLOCR-Lite,0.0,0.0,家に帰ったら手紙を書きます。何を伝えたいか、先に短く記します。,fbd308db92654267a2d29f72ff28e153c387e8988c2b2557ca8ce949ffea82d4
+held-send-learned,NDLOCR-Lite,0.03225806451612903,0.0,家に帰ったら手紙を書きます。何を伝えたいか先に短く記します。,2e5a36278285e89bff5e707e1099a2fbb6cd6ac976cf29327b9117005af90fe2
+held-work-previous,NDLOCR-Lite,0.0,0.0,休みの日に時計を見て、朝のうちに新聞を読みます。,0ae251c4eb60f716017b78119b025debf2a410a5da8843cb686fffc41cabe6bf
+held-work-learned,NDLOCR-Lite,0.041666666666666664,0.0,休みの日に時計を見て朝のうちに新聞を読みます。,b9bbf852b0356c8e34c4526cb74cd5af90939e3731e8a51eec73bcd644858539
+context-context,NDLOCR-Lite,0.0,0.0,ははへ。これはへやのかぎです。きのう、さきにかえりました。,e8dede80c1b85d69f127f197f4e80a452ba6838beac06e08756adff0c65ce9ab
+context-connected,NDLOCR-Lite,0.0,0.0,ははへ。これはへやのかぎです。きのう、さきにかえりました。,c40e3d024a5bf42af31ee9b2755fd144108964a71cf778005ed39d0deaff5f05

@@ -1,0 +1,7 @@
+﻿case,method,glyphs,strokes,max_cubic_seam,minimum_adjacent_centerline_distance,minimum_kana_mark_clearance,visible_stroke_count,fallback,coverage
+confirm-walk,previous,31,118,0.0,14.922440304398389,7.462480955807087,118,0,"{'Tomoe': 1, 'StrokeLOD': 16, 'Kanji alive reconstruction': 8, 'Recorded components': 1, 'Recorded small kana': 1, 'KanjiVG fallback': 3, 'StrokeLOD + marks': 1}"
+confirm-walk,rules,31,117,0.0,7.021851214279695,6.38019988753389,117,0,"{'rule components': 2, 'authored': 21, 'authored small kana': 1, 'authored punctuation': 3, 'partial with KanjiVG': 3, 'authored kana with mark': 1}"
+confirm-walk,learned,31,117,0.0,7.021851214279695,6.38019988753389,117,0,"{'learned components': 2, 'authored': 21, 'authored small kana': 1, 'authored punctuation': 3, 'partial with KanjiVG': 3, 'authored kana with mark': 1}"
+confirm-post,previous,33,147,0.0,12.970482836857158,7.112295809808072,147,0,"{'Kanji alive reconstruction': 10, 'StrokeLOD + marks': 1, 'Tomoe': 2, 'StrokeLOD': 18, 'KanjiVG fallback': 2}"
+confirm-post,rules,33,143,0.0,7.030852923668561,6.654575855389375,143,0,"{'authored': 23, 'authored kana with mark': 1, 'partial with KanjiVG': 5, 'rule components': 2, 'authored punctuation': 2}"
+confirm-post,learned,33,143,0.0,7.030852923668561,6.654575855389375,143,0,"{'authored': 23, 'authored kana with mark': 1, 'partial with KanjiVG': 5, 'learned components': 2, 'authored punctuation': 2}"

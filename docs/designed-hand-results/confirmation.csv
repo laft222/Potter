@@ -1,0 +1,13 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+confirm-walk-previous,Tesseract,0.2903225806451613,0.2857142857142857,春の 林 & 通 っ イ 川 に い 出 まし な 。|向く べ う 岩 の 家 まで 歩い (7、 帰り ます 。,2339e570eb125821c05474e9897d3bd980e6969061e41566ec3e0177dc9ef0b9
+confirm-walk-previous,NDLOCR-Lite,0.0,0.0,春の林を通って川に出ました。向こう岸の家まで歩いて、帰ります。,2339e570eb125821c05474e9897d3bd980e6969061e41566ec3e0177dc9ef0b9
+confirm-walk-rules,Tesseract,0.1935483870967742,0.17857142857142858,春の 本 を 通っ りり | に 出 ま し た 。|向こう 岸 の 家 ま で 歩い て 帰り 9 ます 。,5369ad75984dd39500941beabf70e284f47ae2d5a0b00209c2b91cc25cf3b71a
+confirm-walk-rules,NDLOCR-Lite,0.0,0.0,春の林を通って川に出ました。向こう岸の家まで歩いて、帰ります。,5369ad75984dd39500941beabf70e284f47ae2d5a0b00209c2b91cc25cf3b71a
+confirm-walk-learned,Tesseract,0.16129032258064516,0.14285714285714285,春の 林 を 通り! に 出 ま し た 。|向こう 岸 の 家 ま で 歩い て 帰り 9 ます 。,35667555d250abce29139e040553c10388318c0268141ac080edbfd02075be7c
+confirm-walk-learned,NDLOCR-Lite,0.0,0.0,春の林を通って川に出ました。向こう岸の家まで歩いて、帰ります。,35667555d250abce29139e040553c10388318c0268141ac080edbfd02075be7c
+confirm-post-previous,Tesseract,0.30303030303030304,0.3225806451612903,日 が 暮れ る 前 い 河 原 # 歩 さま し な た 。|明日 の く と は 盾 絶 い 書 い イィ 送り ます 。,e0519a8d2f59a15bf58b1bc996c01f2b19f87e72055184f212aa03cd9d3bb065
+confirm-post-previous,NDLOCR-Lite,0.0,0.0,日が暮れる前に河原を歩きました。明日のことは手紙に書いて送ります。,e0519a8d2f59a15bf58b1bc996c01f2b19f87e72055184f212aa03cd9d3bb065
+confirm-post-rules,Tesseract,0.12121212121212122,0.12903225806451613,日 が 暮れ る 前 に 可 原 を 歩き まし た 。|明日 の こと は 手 絶 に 書い て 送 ま すず,a11463bb703e15ad521a33fe53df991b459db2856ac0306c5815198eb6e8d499
+confirm-post-rules,NDLOCR-Lite,0.0,0.0,日が暮れる前に河原を歩きました。明日のことは手紙に書いて送ります。,a11463bb703e15ad521a33fe53df991b459db2856ac0306c5815198eb6e8d499
+confirm-post-learned,Tesseract,0.09090909090909091,0.06451612903225806,日 が 暮れ る 前 に > 如 原 を 歩き まし た 。|明日 の こと は 手紙 に 書い て 送り ます,5d2f35ff27bcd9f3b945606e64e75e3f7a4eb9e578f2a17ae0359fa8af6b4cef
+confirm-post-learned,NDLOCR-Lite,0.0,0.0,日が暮れる前に河原を歩きました。明日のことは手紙に書いて送ります。,5d2f35ff27bcd9f3b945606e64e75e3f7a4eb9e578f2a17ae0359fa8af6b4cef

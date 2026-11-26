@@ -1,0 +1,39 @@
+﻿case,method,glyphs,strokes,max_cubic_seam,minimum_adjacent_centerline_distance,minimum_kana_mark_clearance,visible_stroke_count,fallback,variant_running,coverage
+daily,reference,64,191,0.0,5.691404469900199,6.504190568898785,191,0,0,{'KanjiVG reference': 64}
+daily,previous,64,191,0.0,16.382575361482733,7.109271274962903,191,0,0,"{'StrokeLOD': 50, 'StrokeLOD + marks': 4, 'KanjiVG fallback': 4, 'Kanji alive reconstruction': 5, 'Recorded small kana': 1}"
+daily,rule,64,184,0.0,7.024207046228458,6.380202212246007,184,0,14,"{'authored': 55, 'authored kana with mark': 4, 'authored punctuation': 4, 'authored small kana': 1}"
+daily,separate,64,190,0.0,7.030852923668569,6.380202212246007,190,0,0,"{'authored': 55, 'authored kana with mark': 4, 'authored punctuation': 4, 'authored small kana': 1}"
+daily,learned,64,184,0.0,7.024207046228458,6.380202212246007,184,0,14,"{'authored': 55, 'authored kana with mark': 4, 'authored punctuation': 4, 'authored small kana': 1}"
+letter,reference,45,149,0.0,5.691404469900199,6.504190568898803,149,0,0,{'KanjiVG reference': 45}
+letter,previous,45,149,0.0,16.382575361482733,7.109267322089435,149,0,0,"{'Kanji alive reconstruction': 6, 'StrokeLOD': 31, 'Recorded components': 1, 'KanjiVG fallback': 3, 'StrokeLOD + marks': 4}"
+letter,rule,45,145,0.0,7.0169328804874045,6.380202212246007,145,0,15,"{'authored': 38, 'authored punctuation': 3, 'authored kana with mark': 4}"
+letter,separate,45,149,0.0,7.016932880487398,6.380202212246007,149,0,0,"{'authored': 38, 'authored punctuation': 3, 'authored kana with mark': 4}"
+letter,learned,45,145,0.0,7.0169328804874045,6.380202212246007,145,0,15,"{'authored': 38, 'authored punctuation': 3, 'authored kana with mark': 4}"
+note,reference,22,91,0.0,7.089300135761351,,91,0,0,{'KanjiVG reference': 22}
+note,previous,22,91,0.0,20.398442539239877,,91,0,0,"{'Kanji alive reconstruction': 7, 'StrokeLOD': 11, 'KanjiVG fallback': 2, 'Recorded small kana': 1, 'Recorded components': 1}"
+note,rule,22,89,0.0,7.11783223495494,,89,0,11,"{'authored': 18, 'authored punctuation': 2, 'authored small kana': 1, 'rule components': 1}"
+note,separate,22,91,0.0,7.1004672573283765,,91,0,0,"{'authored': 18, 'authored punctuation': 2, 'authored small kana': 1, 'learned components': 1}"
+note,learned,22,89,0.0,7.1004672573283765,,89,0,11,"{'authored': 18, 'authored punctuation': 2, 'authored small kana': 1, 'learned components': 1}"
+kana,reference,39,85,0.0,7.000289736689458,,85,0,0,{'KanjiVG reference': 39}
+kana,previous,39,85,0.0,11.229561642882587,,85,0,0,"{'StrokeLOD': 32, 'KanjiVG fallback': 5, 'Recorded small kana': 2}"
+kana,rule,39,81,0.0,7.060198297498449,,81,0,11,"{'authored': 32, 'authored punctuation': 5, 'authored small kana': 2}"
+kana,separate,39,85,0.0,7.031652638573355,,85,0,0,"{'authored': 32, 'authored punctuation': 5, 'authored small kana': 2}"
+kana,learned,39,81,0.0,7.060198297498449,,81,0,11,"{'authored': 32, 'authored punctuation': 5, 'authored small kana': 2}"
+held-river,reference,32,122,0.0,7.004270643428891,,122,0,0,{'KanjiVG reference': 32}
+held-river,previous,32,122,0.0,17.932511623941576,,122,0,0,"{'Kanji alive reconstruction': 8, 'StrokeLOD': 19, 'KanjiVG fallback': 3, 'Tegaki': 1, 'Recorded small kana': 1}"
+held-river,rule,32,116,0.0,7.075517975860308,,116,0,14,"{'authored': 24, 'authored punctuation': 3, 'rule components': 4, 'authored small kana': 1}"
+held-river,separate,32,122,0.0,7.031652638573469,,122,0,0,"{'authored': 24, 'authored punctuation': 3, 'learned components': 4, 'authored small kana': 1}"
+held-river,learned,32,116,0.0,7.075517975860416,,116,0,14,"{'authored': 24, 'authored punctuation': 3, 'learned components': 4, 'authored small kana': 1}"
+held-send,reference,31,134,0.0,7.115079075456574,,134,0,0,{'KanjiVG reference': 31}
+held-send,previous,31,134,0.0,19.449770043560974,,134,0,0,"{'Kanji alive reconstruction': 8, 'StrokeLOD': 17, 'Recorded small kana': 1, 'Tomoe': 1, 'KanjiVG fallback': 3, 'Recorded components': 1}"
+held-send,rule,31,131,0.0,7.0,,131,0,13,"{'authored': 22, 'authored small kana': 1, 'partial with KanjiVG': 3, 'authored punctuation': 3, 'rule components': 2}"
+held-send,separate,31,134,0.0,7.0,,134,0,0,"{'authored': 22, 'authored small kana': 1, 'partial with KanjiVG': 3, 'authored punctuation': 3, 'learned components': 2}"
+held-send,learned,31,131,0.0,7.0,,131,0,13,"{'authored': 22, 'authored small kana': 1, 'partial with KanjiVG': 3, 'authored punctuation': 3, 'learned components': 2}"
+held-work,reference,24,119,0.0,7.030456482599219,,119,0,0,{'KanjiVG reference': 24}
+held-work,previous,24,119,0.0,14.750939801685629,,119,0,0,"{'Kanji alive reconstruction': 9, 'StrokeLOD': 13, 'KanjiVG fallback': 2}"
+held-work,rule,24,115,0.0,7.052621174840472,,115,0,10,"{'authored': 17, 'rule components': 5, 'authored punctuation': 2}"
+held-work,separate,24,119,0.0,7.052789945989918,,119,0,0,"{'authored': 17, 'learned components': 5, 'authored punctuation': 2}"
+held-work,learned,24,115,0.0,7.052789945989918,,115,0,10,"{'authored': 17, 'learned components': 5, 'authored punctuation': 2}"
+context,separate,29,69,0.0,6.883477608548266,6.380205321444883,69,0,0,"{'authored': 23, 'authored punctuation': 4, 'authored kana with mark': 2}"
+context,context,29,64,0.0,6.883477608548266,6.380205321444883,64,0,9,"{'authored': 23, 'authored punctuation': 4, 'authored kana with mark': 2}"
+context,connected,29,66,0.0,0.0,6.380205321444883,66,0,9,"{'authored': 23, 'authored punctuation': 4, 'authored kana with mark': 2}"
