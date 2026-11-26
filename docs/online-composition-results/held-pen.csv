@@ -1,0 +1,509 @@
+﻿capture,source,character,style,mode,expected_count,generated_count,matches,ordered_angle_mean,direction_reversals
+eval/japanese-learner1/s1/19968.xml,Tegaki,一,learner,ranked capture,1,1,1,0.9438319085070512,0
+eval/japanese-learner1/s1/19968.xml,Tegaki,一,learner,Stroke Transformer,1,1,1,3.21216870849902,0
+eval/japanese-learner1/s1/19968.xml,Tegaki,一,learner,prior GRU,1,1,1,2.1233891094935196,0
+eval/japanese-learner1/s1/19977.xml,Tegaki,三,learner,ranked capture,3,3,1,1.4504434044754069,0
+eval/japanese-learner1/s1/19977.xml,Tegaki,三,learner,Stroke Transformer,3,3,1,3.8761542563430087,0
+eval/japanese-learner1/s1/19977.xml,Tegaki,三,learner,prior GRU,3,3,1,7.680868802690983,0
+eval/japanese-learner1/s1/20108.xml,Tegaki,二,learner,ranked capture,2,2,1,1.600208247255254,0
+eval/japanese-learner1/s1/20108.xml,Tegaki,二,learner,Stroke Transformer,2,2,1,3.7907337936688057,0
+eval/japanese-learner1/s1/20108.xml,Tegaki,二,learner,prior GRU,2,2,1,10.909955892515223,0
+eval/japanese-learner1/s1/20195.xml,Tegaki,代,learner,ranked capture,5,5,1,5.139258706450643,0
+eval/japanese-learner1/s1/20195.xml,Tegaki,代,learner,Stroke Transformer,5,5,1,5.745265681546383,0
+eval/japanese-learner1/s1/20195.xml,Tegaki,代,learner,prior GRU,5,5,1,17.035752128094593,0
+eval/japanese-learner1/s1/20195.xml,Tegaki,代,learner,held character components,5,5,1,7.863042172474421,0
+eval/japanese-learner1/s1/20351.xml,Tegaki,使,learner,ranked capture,8,8,1,2.882978981352241,0
+eval/japanese-learner1/s1/20351.xml,Tegaki,使,learner,Stroke Transformer,8,8,1,3.5136394590500313,0
+eval/japanese-learner1/s1/20351.xml,Tegaki,使,learner,prior GRU,8,8,1,14.577925076941142,0
+eval/japanese-learner1/s1/20351.xml,Tegaki,使,learner,held character components,8,8,1,6.073032205861862,0
+eval/japanese-learner1/s1/20415.xml,Tegaki,便,learner,ranked capture,9,9,1,2.9065279510110074,0
+eval/japanese-learner1/s1/20415.xml,Tegaki,便,learner,Stroke Transformer,9,9,1,7.090346895154629,0
+eval/japanese-learner1/s1/20415.xml,Tegaki,便,learner,prior GRU,9,9,1,28.76567810715179,0
+eval/japanese-learner1/s1/20415.xml,Tegaki,便,learner,held character components,9,9,1,6.303593559124998,0
+eval/japanese-learner1/s1/20840.xml,Tegaki,全,learner,ranked capture,6,6,1,3.5569729337409215,0
+eval/japanese-learner1/s1/20840.xml,Tegaki,全,learner,Stroke Transformer,6,6,1,7.130866222279796,0
+eval/japanese-learner1/s1/20840.xml,Tegaki,全,learner,prior GRU,6,6,1,7.41809757349337,0
+eval/japanese-learner1/s1/21021.xml,Tegaki,初,learner,ranked capture,7,7,1,5.196512466849593,0
+eval/japanese-learner1/s1/21021.xml,Tegaki,初,learner,Stroke Transformer,7,7,1,10.621300640182715,0
+eval/japanese-learner1/s1/21021.xml,Tegaki,初,learner,prior GRU,7,7,1,21.909652880484977,0
+eval/japanese-learner1/s1/21103.xml,Tegaki,副,learner,ranked capture,11,11,1,4.357390732268798,0
+eval/japanese-learner1/s1/21103.xml,Tegaki,副,learner,Stroke Transformer,11,11,1,4.70277337494416,0
+eval/japanese-learner1/s1/21103.xml,Tegaki,副,learner,prior GRU,11,10,0,,
+eval/japanese-learner1/s1/21103.xml,Tegaki,副,learner,held character components,11,11,1,3.5460023507464955,0
+eval/japanese-learner1/s1/21270.xml,Tegaki,化,learner,ranked capture,4,4,1,2.3595862619791066,0
+eval/japanese-learner1/s1/21270.xml,Tegaki,化,learner,Stroke Transformer,4,4,1,5.7750840940845265,0
+eval/japanese-learner1/s1/21270.xml,Tegaki,化,learner,prior GRU,4,4,1,9.925548813113558,0
+eval/japanese-learner1/s1/21270.xml,Tegaki,化,learner,held character components,4,4,1,5.547656429934229,0
+eval/japanese-learner1/s1/21271.xml,Tegaki,北,learner,ranked capture,5,5,1,3.2550917108227635,0
+eval/japanese-learner1/s1/21271.xml,Tegaki,北,learner,Stroke Transformer,5,5,1,4.377757797328569,0
+eval/japanese-learner1/s1/21271.xml,Tegaki,北,learner,prior GRU,5,5,1,7.1557454230807425,0
+eval/japanese-learner1/s1/21271.xml,Tegaki,北,learner,held character components,5,5,1,4.154728904720819,0
+eval/japanese-learner1/s1/21453.xml,Tegaki,反,learner,ranked capture,4,4,1,0.890222125796128,0
+eval/japanese-learner1/s1/21453.xml,Tegaki,反,learner,Stroke Transformer,4,4,1,2.8639568016757853,0
+eval/japanese-learner1/s1/21453.xml,Tegaki,反,learner,prior GRU,4,4,1,3.365894289801316,0
+eval/japanese-learner1/s1/22338.xml,Tegaki,坂,learner,ranked capture,7,7,1,5.040338446712283,0
+eval/japanese-learner1/s1/22338.xml,Tegaki,坂,learner,Stroke Transformer,7,7,1,4.1715567209121955,0
+eval/japanese-learner1/s1/22338.xml,Tegaki,坂,learner,prior GRU,7,7,1,8.383529189668819,0
+eval/japanese-learner1/s1/22338.xml,Tegaki,坂,learner,held character components,7,7,1,5.279399469216118,0
+eval/japanese-learner1/s1/22346.xml,Tegaki,坊,learner,ranked capture,7,7,1,3.8942784378804585,0
+eval/japanese-learner1/s1/22346.xml,Tegaki,坊,learner,Stroke Transformer,7,7,1,7.589270400675603,0
+eval/japanese-learner1/s1/22346.xml,Tegaki,坊,learner,prior GRU,7,6,0,,
+eval/japanese-learner1/s1/22346.xml,Tegaki,坊,learner,held character components,7,7,1,6.885631454711528,0
+eval/japanese-learner1/s1/22830.xml,Tegaki,央,learner,ranked capture,5,5,1,2.7883392669960605,0
+eval/japanese-learner1/s1/22830.xml,Tegaki,央,learner,Stroke Transformer,5,5,1,10.311853765377693,0
+eval/japanese-learner1/s1/22830.xml,Tegaki,央,learner,prior GRU,5,5,1,8.739607395686921,0
+eval/japanese-learner1/s1/22899.xml,Tegaki,女,learner,ranked capture,3,3,1,1.6676261436084892,0
+eval/japanese-learner1/s1/22899.xml,Tegaki,女,learner,Stroke Transformer,3,3,1,4.315126644855057,0
+eval/japanese-learner1/s1/22899.xml,Tegaki,女,learner,prior GRU,3,3,1,13.303554925904782,0
+eval/japanese-learner1/s1/22916.xml,Tegaki,妄,learner,ranked capture,6,6,1,6.416206891871458,0
+eval/japanese-learner1/s1/22916.xml,Tegaki,妄,learner,Stroke Transformer,6,6,1,6.805202994147727,0
+eval/japanese-learner1/s1/22916.xml,Tegaki,妄,learner,prior GRU,6,6,1,15.008341766708263,0
+eval/japanese-learner1/s1/22916.xml,Tegaki,妄,learner,held character components,6,6,1,6.4882271427621845,0
+eval/japanese-learner1/s1/22952.xml,Tegaki,妨,learner,ranked capture,7,7,1,4.405737632142361,0
+eval/japanese-learner1/s1/22952.xml,Tegaki,妨,learner,Stroke Transformer,7,7,1,6.70635573170141,0
+eval/japanese-learner1/s1/22952.xml,Tegaki,妨,learner,prior GRU,7,5,0,,
+eval/japanese-learner1/s1/22952.xml,Tegaki,妨,learner,held character components,7,7,1,5.95856256250713,0
+eval/japanese-learner1/s1/22987.xml,Tegaki,始,learner,ranked capture,8,8,1,3.920065059595202,0
+eval/japanese-learner1/s1/22987.xml,Tegaki,始,learner,Stroke Transformer,8,8,1,6.934162917096763,0
+eval/japanese-learner1/s1/22987.xml,Tegaki,始,learner,prior GRU,8,6,0,,
+eval/japanese-learner1/s1/22987.xml,Tegaki,始,learner,held character components,8,8,1,4.425465331469143,0
+eval/japanese-learner1/s1/23433.xml,Tegaki,安,learner,ranked capture,6,6,1,4.379868733127908,0
+eval/japanese-learner1/s1/23433.xml,Tegaki,安,learner,Stroke Transformer,6,6,1,4.335655469925514,0
+eval/japanese-learner1/s1/23433.xml,Tegaki,安,learner,prior GRU,6,6,1,16.33355315140348,0
+eval/japanese-learner1/s1/23433.xml,Tegaki,安,learner,held character components,6,6,1,7.808271006768291,0
+eval/japanese-learner1/s1/24536.xml,Tegaki,忘,learner,ranked capture,7,7,1,2.874562526648375,0
+eval/japanese-learner1/s1/24536.xml,Tegaki,忘,learner,Stroke Transformer,7,7,1,10.583988701280504,0
+eval/japanese-learner1/s1/24536.xml,Tegaki,忘,learner,prior GRU,7,7,1,24.341116642746538,0
+eval/japanese-learner1/s1/24536.xml,Tegaki,忘,learner,held character components,7,7,1,9.471013962019112,0
+eval/japanese-learner1/s1/24819.xml,Tegaki,想,learner,ranked capture,13,13,1,7.849999826464442,0
+eval/japanese-learner1/s1/24819.xml,Tegaki,想,learner,Stroke Transformer,13,13,1,9.203916813136455,0
+eval/japanese-learner1/s1/24819.xml,Tegaki,想,learner,prior GRU,13,11,0,,
+eval/japanese-learner1/s1/24819.xml,Tegaki,想,learner,held character components,13,13,1,7.1158571782671824,0
+eval/japanese-learner1/s1/24863.xml,Tegaki,感,learner,ranked capture,13,13,1,5.315833193531773,0
+eval/japanese-learner1/s1/24863.xml,Tegaki,感,learner,Stroke Transformer,13,13,1,7.267200143438645,0
+eval/japanese-learner1/s1/24863.xml,Tegaki,感,learner,prior GRU,13,13,1,36.02785257083285,0
+eval/japanese-learner1/s1/24863.xml,Tegaki,感,learner,held character components,13,13,1,25.79524604408542,2
+eval/japanese-learner1/s1/25731.xml,Tegaki,撃,learner,ranked capture,15,15,1,4.787241585007817,0
+eval/japanese-learner1/s1/25731.xml,Tegaki,撃,learner,Stroke Transformer,15,15,1,8.35032197236601,0
+eval/japanese-learner1/s1/25731.xml,Tegaki,撃,learner,prior GRU,15,14,0,,
+eval/japanese-learner1/s1/26053.xml,Tegaki,旅,learner,ranked capture,10,10,1,4.162450871469193,0
+eval/japanese-learner1/s1/26053.xml,Tegaki,旅,learner,Stroke Transformer,10,10,1,9.19590149761426,0
+eval/japanese-learner1/s1/26053.xml,Tegaki,旅,learner,prior GRU,10,10,1,25.339434814720324,0
+eval/japanese-learner1/s1/26053.xml,Tegaki,旅,learner,held character components,10,10,1,6.765270633623691,0
+eval/japanese-learner1/s1/26063.xml,Tegaki,族,learner,ranked capture,11,11,1,4.667072560002938,0
+eval/japanese-learner1/s1/26063.xml,Tegaki,族,learner,Stroke Transformer,11,11,1,5.775046522554212,0
+eval/japanese-learner1/s1/26063.xml,Tegaki,族,learner,prior GRU,11,10,0,,
+eval/japanese-learner1/s1/26063.xml,Tegaki,族,learner,held character components,11,11,1,3.5577979051032713,0
+eval/japanese-learner1/s1/26495.xml,Tegaki,板,learner,ranked capture,8,8,1,3.243348920794317,0
+eval/japanese-learner1/s1/26495.xml,Tegaki,板,learner,Stroke Transformer,8,8,1,6.797043811124951,0
+eval/japanese-learner1/s1/26495.xml,Tegaki,板,learner,prior GRU,8,8,1,29.75361436455784,0
+eval/japanese-learner1/s1/26495.xml,Tegaki,板,learner,held character components,8,8,1,8.849091900211102,0
+eval/japanese-learner1/s1/26989.xml,Tegaki,業,learner,ranked capture,13,13,1,5.08576248869551,0
+eval/japanese-learner1/s1/26989.xml,Tegaki,業,learner,Stroke Transformer,13,13,1,5.339188615161484,0
+eval/japanese-learner1/s1/26989.xml,Tegaki,業,learner,prior GRU,13,13,1,33.67201885645392,0
+eval/japanese-learner1/s1/26989.xml,Tegaki,業,learner,held character components,13,13,1,11.31402517910276,0
+eval/japanese-learner1/s1/27503.xml,Tegaki,歯,learner,ranked capture,12,12,1,3.8409218593733367,0
+eval/japanese-learner1/s1/27503.xml,Tegaki,歯,learner,Stroke Transformer,12,12,1,10.852685609476792,0
+eval/japanese-learner1/s1/27503.xml,Tegaki,歯,learner,prior GRU,12,12,1,15.344596028353623,0
+eval/japanese-learner1/s1/27700.xml,Tegaki,水,learner,ranked capture,4,4,1,4.215461915254761,0
+eval/japanese-learner1/s1/27700.xml,Tegaki,水,learner,Stroke Transformer,4,4,1,8.116273709191024,0
+eval/japanese-learner1/s1/27700.xml,Tegaki,水,learner,prior GRU,4,5,0,,
+eval/japanese-learner1/s1/27703.xml,Tegaki,氷,learner,ranked capture,5,5,1,3.6104815932258125,0
+eval/japanese-learner1/s1/27703.xml,Tegaki,氷,learner,Stroke Transformer,5,5,1,4.174245605652167,0
+eval/japanese-learner1/s1/27703.xml,Tegaki,氷,learner,prior GRU,5,6,0,,
+eval/japanese-learner1/s1/27770.xml,Tegaki,決,learner,ranked capture,7,7,1,3.424580820993183,0
+eval/japanese-learner1/s1/27770.xml,Tegaki,決,learner,Stroke Transformer,7,7,1,7.108502491019098,0
+eval/japanese-learner1/s1/27770.xml,Tegaki,決,learner,prior GRU,7,7,1,14.579283222661177,0
+eval/japanese-learner1/s1/27770.xml,Tegaki,決,learner,held character components,7,7,1,3.013587075912065,0
+eval/japanese-learner1/s1/27875.xml,Tegaki,泣,learner,ranked capture,8,8,1,5.7535083956999795,0
+eval/japanese-learner1/s1/27875.xml,Tegaki,泣,learner,Stroke Transformer,8,8,1,10.756578243679517,0
+eval/japanese-learner1/s1/27875.xml,Tegaki,泣,learner,prior GRU,8,8,1,23.319731427110792,0
+eval/japanese-learner1/s1/27875.xml,Tegaki,泣,learner,held character components,8,8,1,5.047929734522582,0
+eval/japanese-learner1/s1/28201.xml,Tegaki,温,learner,ranked capture,12,12,1,4.048813655162901,0
+eval/japanese-learner1/s1/28201.xml,Tegaki,温,learner,Stroke Transformer,12,12,1,5.819765708106466,0
+eval/japanese-learner1/s1/28201.xml,Tegaki,温,learner,prior GRU,12,10,0,,
+eval/japanese-learner1/s1/28201.xml,Tegaki,温,learner,held character components,12,12,1,4.3923750775275,0
+eval/japanese-learner1/s1/28450.xml,Tegaki,漢,learner,ranked capture,13,13,1,6.677720709583904,0
+eval/japanese-learner1/s1/28450.xml,Tegaki,漢,learner,Stroke Transformer,13,13,1,13.688275038351094,0
+eval/japanese-learner1/s1/28450.xml,Tegaki,漢,learner,prior GRU,13,13,1,24.40410726170408,0
+eval/japanese-learner1/s1/28450.xml,Tegaki,漢,learner,held character components,13,13,1,7.143199343872886,0
+eval/japanese-learner1/s1/29256.xml,Tegaki,版,learner,ranked capture,8,8,1,4.926394543123262,0
+eval/japanese-learner1/s1/29256.xml,Tegaki,版,learner,Stroke Transformer,8,8,1,6.314498244967616,0
+eval/japanese-learner1/s1/29256.xml,Tegaki,版,learner,prior GRU,8,8,1,25.787016877374366,1
+eval/japanese-learner1/s1/29256.xml,Tegaki,版,learner,held character components,8,8,1,3.2770543650497563,0
+eval/japanese-learner1/s1/30330.xml,Tegaki,発,learner,ranked capture,9,9,1,6.424684924245781,0
+eval/japanese-learner1/s1/30330.xml,Tegaki,発,learner,Stroke Transformer,9,9,1,12.304666797635797,0
+eval/japanese-learner1/s1/30330.xml,Tegaki,発,learner,prior GRU,9,14,0,,
+eval/japanese-learner1/s1/31070.xml,Tegaki,神,learner,ranked capture,9,9,1,2.8012808877389213,0
+eval/japanese-learner1/s1/31070.xml,Tegaki,神,learner,Stroke Transformer,9,9,1,4.399060991932159,0
+eval/japanese-learner1/s1/31070.xml,Tegaki,神,learner,prior GRU,9,8,0,,
+eval/japanese-learner1/s1/31070.xml,Tegaki,神,learner,held character components,9,9,1,4.467166168922049,0
+eval/japanese-learner1/s1/31119.xml,Tegaki,福,learner,ranked capture,13,13,1,5.56531997176604,0
+eval/japanese-learner1/s1/31119.xml,Tegaki,福,learner,Stroke Transformer,13,13,1,8.834470959475006,0
+eval/japanese-learner1/s1/31119.xml,Tegaki,福,learner,prior GRU,13,10,0,,
+eval/japanese-learner1/s1/31119.xml,Tegaki,福,learner,held character components,13,13,1,3.9973335848166034,0
+eval/japanese-learner1/s1/32244.xml,Tegaki,練,learner,ranked capture,14,14,1,4.299490062515296,0
+eval/japanese-learner1/s1/32244.xml,Tegaki,練,learner,Stroke Transformer,14,14,1,6.971520666700391,0
+eval/japanese-learner1/s1/32244.xml,Tegaki,練,learner,prior GRU,14,13,0,,
+eval/japanese-learner1/s1/32244.xml,Tegaki,練,learner,held character components,14,14,1,7.830725895065193,0
+eval/japanese-learner1/s1/32722.xml,Tegaki,習,learner,ranked capture,11,11,1,5.77406232827006,0
+eval/japanese-learner1/s1/32722.xml,Tegaki,習,learner,Stroke Transformer,11,11,1,11.448961744350903,0
+eval/japanese-learner1/s1/32722.xml,Tegaki,習,learner,prior GRU,11,11,1,25.861337079269834,0
+eval/japanese-learner1/s1/32946.xml,Tegaki,育,learner,ranked capture,8,8,1,3.2930555011558105,0
+eval/japanese-learner1/s1/32946.xml,Tegaki,育,learner,Stroke Transformer,8,8,1,6.094559046275756,0
+eval/japanese-learner1/s1/32946.xml,Tegaki,育,learner,prior GRU,8,8,1,11.745048438507883,0
+eval/japanese-learner1/s1/35370.xml,Tegaki,訪,learner,ranked capture,11,11,1,2.5086313168418775,0
+eval/japanese-learner1/s1/35370.xml,Tegaki,訪,learner,Stroke Transformer,11,11,1,8.89538137672536,0
+eval/japanese-learner1/s1/35370.xml,Tegaki,訪,learner,prior GRU,11,10,0,,
+eval/japanese-learner1/s1/35370.xml,Tegaki,訪,learner,held character components,11,11,1,8.59868490965379,0
+eval/japanese-learner1/s1/35937.xml,Tegaki,象,learner,ranked capture,12,12,1,7.898073007306137,0
+eval/japanese-learner1/s1/35937.xml,Tegaki,象,learner,Stroke Transformer,12,12,1,7.851130260956212,0
+eval/japanese-learner1/s1/35937.xml,Tegaki,象,learner,prior GRU,12,12,1,24.138733081716754,0
+eval/japanese-learner1/s1/36817.xml,Tegaki,近,learner,ranked capture,7,7,1,3.157374782440603,0
+eval/japanese-learner1/s1/36817.xml,Tegaki,近,learner,Stroke Transformer,7,7,1,19.67523151991515,0
+eval/japanese-learner1/s1/36817.xml,Tegaki,近,learner,prior GRU,7,16,0,,
+eval/japanese-learner1/s1/37329.xml,Tegaki,金,learner,ranked capture,8,8,1,23.867293227008194,0
+eval/japanese-learner1/s1/37329.xml,Tegaki,金,learner,Stroke Transformer,8,8,1,21.21787945437227,0
+eval/japanese-learner1/s1/37329.xml,Tegaki,金,learner,prior GRU,8,8,1,23.737995554024156,0
+eval/japanese-learner1/s1/37676.xml,Tegaki,錬,learner,ranked capture,16,16,1,5.257154653201699,0
+eval/japanese-learner1/s1/37676.xml,Tegaki,錬,learner,Stroke Transformer,16,16,1,6.762134271259759,0
+eval/japanese-learner1/s1/37676.xml,Tegaki,錬,learner,prior GRU,16,15,0,,
+eval/japanese-learner1/s1/37676.xml,Tegaki,錬,learner,held character components,16,16,1,6.061451818421237,0
+eval/japanese-learner1/s1/38450.xml,Tegaki,防,learner,ranked capture,6,6,1,4.802298327230322,0
+eval/japanese-learner1/s1/38450.xml,Tegaki,防,learner,Stroke Transformer,6,6,1,5.115469889622096,0
+eval/japanese-learner1/s1/38450.xml,Tegaki,防,learner,prior GRU,6,6,1,17.81152905108683,0
+eval/japanese-learner1/s1/38450.xml,Tegaki,防,learner,held character components,6,7,0,,
+eval/japanese-learner1/s1/38598.xml,Tegaki,集,learner,ranked capture,12,12,1,4.573150212352852,0
+eval/japanese-learner1/s1/38598.xml,Tegaki,集,learner,Stroke Transformer,12,12,1,6.857649140944976,0
+eval/japanese-learner1/s1/38598.xml,Tegaki,集,learner,prior GRU,12,12,1,7.569138997689407,0
+eval/japanese-learner1/s1/38598.xml,Tegaki,集,learner,held character components,12,12,1,7.313743698637917,0
+eval/japanese-learner1/s1/39365.xml,Tegaki,駅,learner,ranked capture,14,14,1,3.112465994155161,0
+eval/japanese-learner1/s1/39365.xml,Tegaki,駅,learner,Stroke Transformer,14,14,1,21.060436095483904,0
+eval/japanese-learner1/s1/39365.xml,Tegaki,駅,learner,prior GRU,14,14,1,28.929758679480763,0
+eval/japanese-native1/s1/19968.xml,Tegaki,一,native,ranked capture,1,1,1,3.2422234864998303,0
+eval/japanese-native1/s1/19968.xml,Tegaki,一,native,Stroke Transformer,1,1,1,4.0911239040960385,0
+eval/japanese-native1/s1/19968.xml,Tegaki,一,native,prior GRU,1,1,1,10.169422928473308,0
+eval/japanese-native1/s1/19977.xml,Tegaki,三,native,ranked capture,3,3,1,2.2857782394303476,0
+eval/japanese-native1/s1/19977.xml,Tegaki,三,native,Stroke Transformer,3,3,1,6.535803041930993,0
+eval/japanese-native1/s1/19977.xml,Tegaki,三,native,prior GRU,3,3,1,3.926293911965486,0
+eval/japanese-native1/s1/20108.xml,Tegaki,二,native,ranked capture,2,2,1,0.39619686324269954,0
+eval/japanese-native1/s1/20108.xml,Tegaki,二,native,Stroke Transformer,2,2,1,2.893351135721175,0
+eval/japanese-native1/s1/20108.xml,Tegaki,二,native,prior GRU,2,2,1,4.774572427390029,0
+eval/japanese-native1/s1/20195.xml,Tegaki,代,native,ranked capture,5,5,1,11.777469091321773,0
+eval/japanese-native1/s1/20195.xml,Tegaki,代,native,Stroke Transformer,5,5,1,17.594858457691906,0
+eval/japanese-native1/s1/20195.xml,Tegaki,代,native,prior GRU,5,5,1,13.736807010458634,0
+eval/japanese-native1/s1/20195.xml,Tegaki,代,native,held character components,5,5,1,8.323481802081295,0
+eval/japanese-native1/s1/20351.xml,Tegaki,使,native,ranked capture,8,8,1,4.270890858928446,0
+eval/japanese-native1/s1/20351.xml,Tegaki,使,native,Stroke Transformer,8,8,1,3.926809837067964,0
+eval/japanese-native1/s1/20351.xml,Tegaki,使,native,prior GRU,8,8,1,16.677102151043826,0
+eval/japanese-native1/s1/20351.xml,Tegaki,使,native,held character components,8,8,1,2.803452886071227,0
+eval/japanese-native1/s1/20415.xml,Tegaki,便,native,ranked capture,9,9,1,5.161158236865684,0
+eval/japanese-native1/s1/20415.xml,Tegaki,便,native,Stroke Transformer,9,9,1,5.473096028054592,0
+eval/japanese-native1/s1/20415.xml,Tegaki,便,native,prior GRU,9,9,1,32.84688892167401,0
+eval/japanese-native1/s1/20415.xml,Tegaki,便,native,held character components,9,9,1,1.5978001887263569,0
+eval/japanese-native1/s1/20840.xml,Tegaki,全,native,ranked capture,6,6,1,7.146836100088343,0
+eval/japanese-native1/s1/20840.xml,Tegaki,全,native,Stroke Transformer,6,6,1,7.444613013808389,0
+eval/japanese-native1/s1/20840.xml,Tegaki,全,native,prior GRU,6,6,1,5.288010806933742,0
+eval/japanese-native1/s1/21021.xml,Tegaki,初,native,ranked capture,7,7,1,5.0556187931236165,0
+eval/japanese-native1/s1/21021.xml,Tegaki,初,native,Stroke Transformer,7,7,1,13.572136725196064,0
+eval/japanese-native1/s1/21021.xml,Tegaki,初,native,prior GRU,7,8,0,,
+eval/japanese-native1/s1/21103.xml,Tegaki,副,native,ranked capture,11,11,1,6.778352383888247,0
+eval/japanese-native1/s1/21103.xml,Tegaki,副,native,Stroke Transformer,11,11,1,5.810024525599431,0
+eval/japanese-native1/s1/21103.xml,Tegaki,副,native,prior GRU,11,10,0,,
+eval/japanese-native1/s1/21103.xml,Tegaki,副,native,held character components,11,11,1,7.493872559958479,0
+eval/japanese-native1/s1/21270.xml,Tegaki,化,native,ranked capture,4,4,1,1.5798227837338592,0
+eval/japanese-native1/s1/21270.xml,Tegaki,化,native,Stroke Transformer,4,4,1,6.107703358901241,0
+eval/japanese-native1/s1/21270.xml,Tegaki,化,native,prior GRU,4,4,1,15.850059983879401,0
+eval/japanese-native1/s1/21270.xml,Tegaki,化,native,held character components,4,4,1,10.95063294975051,0
+eval/japanese-native1/s1/21271.xml,Tegaki,北,native,ranked capture,5,5,1,3.615219282610082,0
+eval/japanese-native1/s1/21271.xml,Tegaki,北,native,Stroke Transformer,5,5,1,5.3974809304466405,0
+eval/japanese-native1/s1/21271.xml,Tegaki,北,native,prior GRU,5,5,1,6.693094155121864,0
+eval/japanese-native1/s1/21271.xml,Tegaki,北,native,held character components,5,5,1,6.397790133916059,0
+eval/japanese-native1/s1/21453.xml,Tegaki,反,native,ranked capture,4,4,1,8.41270380246618,0
+eval/japanese-native1/s1/21453.xml,Tegaki,反,native,Stroke Transformer,4,4,1,6.595520253524551,0
+eval/japanese-native1/s1/21453.xml,Tegaki,反,native,prior GRU,4,4,1,14.48429412043333,0
+eval/japanese-native1/s1/22338.xml,Tegaki,坂,native,ranked capture,7,7,1,4.4509718986944815,0
+eval/japanese-native1/s1/22338.xml,Tegaki,坂,native,Stroke Transformer,7,7,1,7.089303157335212,0
+eval/japanese-native1/s1/22338.xml,Tegaki,坂,native,prior GRU,7,7,1,20.8666948157428,0
+eval/japanese-native1/s1/22338.xml,Tegaki,坂,native,held character components,7,7,1,8.300831022227413,0
+eval/japanese-native1/s1/22346.xml,Tegaki,坊,native,ranked capture,7,7,1,5.832868379181811,0
+eval/japanese-native1/s1/22346.xml,Tegaki,坊,native,Stroke Transformer,7,7,1,8.314628076021604,0
+eval/japanese-native1/s1/22346.xml,Tegaki,坊,native,prior GRU,7,7,1,13.71691809934976,0
+eval/japanese-native1/s1/22346.xml,Tegaki,坊,native,held character components,7,7,1,5.891926734750705,0
+eval/japanese-native1/s1/22830.xml,Tegaki,央,native,ranked capture,5,5,1,4.338991656912909,0
+eval/japanese-native1/s1/22830.xml,Tegaki,央,native,Stroke Transformer,5,5,1,10.979735729798145,0
+eval/japanese-native1/s1/22830.xml,Tegaki,央,native,prior GRU,5,5,1,11.631408971742916,0
+eval/japanese-native1/s1/22899.xml,Tegaki,女,native,ranked capture,3,3,1,5.605707545216933,0
+eval/japanese-native1/s1/22899.xml,Tegaki,女,native,Stroke Transformer,3,3,1,6.5664201975760035,0
+eval/japanese-native1/s1/22899.xml,Tegaki,女,native,prior GRU,3,3,1,15.183091622784117,0
+eval/japanese-native1/s1/22916.xml,Tegaki,妄,native,ranked capture,6,6,1,7.93236813251696,0
+eval/japanese-native1/s1/22916.xml,Tegaki,妄,native,Stroke Transformer,6,6,1,7.34170552710017,0
+eval/japanese-native1/s1/22916.xml,Tegaki,妄,native,prior GRU,6,6,1,12.017181368718996,0
+eval/japanese-native1/s1/22916.xml,Tegaki,妄,native,held character components,6,6,1,9.763388867292063,0
+eval/japanese-native1/s1/22952.xml,Tegaki,妨,native,ranked capture,7,7,1,3.595527937427202,0
+eval/japanese-native1/s1/22952.xml,Tegaki,妨,native,Stroke Transformer,7,7,1,8.655968702441365,0
+eval/japanese-native1/s1/22952.xml,Tegaki,妨,native,prior GRU,7,6,0,,
+eval/japanese-native1/s1/22952.xml,Tegaki,妨,native,held character components,7,7,1,7.9017987208468385,0
+eval/japanese-native1/s1/22987.xml,Tegaki,始,native,ranked capture,8,8,1,12.045966857829665,0
+eval/japanese-native1/s1/22987.xml,Tegaki,始,native,Stroke Transformer,8,8,1,12.367507632537524,0
+eval/japanese-native1/s1/22987.xml,Tegaki,始,native,prior GRU,8,8,1,18.04220661084308,0
+eval/japanese-native1/s1/22987.xml,Tegaki,始,native,held character components,8,8,1,12.334609165406816,0
+eval/japanese-native1/s1/23433.xml,Tegaki,安,native,ranked capture,6,6,1,3.4009143061820146,0
+eval/japanese-native1/s1/23433.xml,Tegaki,安,native,Stroke Transformer,6,6,1,7.674534844726156,0
+eval/japanese-native1/s1/23433.xml,Tegaki,安,native,prior GRU,6,6,1,35.149792551690574,1
+eval/japanese-native1/s1/23433.xml,Tegaki,安,native,held character components,6,6,1,7.568020796934397,0
+eval/japanese-native1/s1/24536.xml,Tegaki,忘,native,ranked capture,7,7,1,9.735551625472807,0
+eval/japanese-native1/s1/24536.xml,Tegaki,忘,native,Stroke Transformer,7,7,1,8.201494128659563,0
+eval/japanese-native1/s1/24536.xml,Tegaki,忘,native,prior GRU,7,7,1,45.442986284925084,1
+eval/japanese-native1/s1/24536.xml,Tegaki,忘,native,held character components,7,7,1,10.74995312996369,0
+eval/japanese-native1/s1/24819.xml,Tegaki,想,native,ranked capture,13,13,1,12.566780353122006,0
+eval/japanese-native1/s1/24819.xml,Tegaki,想,native,Stroke Transformer,13,13,1,7.7337959900660245,0
+eval/japanese-native1/s1/24819.xml,Tegaki,想,native,prior GRU,13,11,0,,
+eval/japanese-native1/s1/24819.xml,Tegaki,想,native,held character components,13,13,1,8.344910593282993,0
+eval/japanese-native1/s1/24863.xml,Tegaki,感,native,ranked capture,13,13,1,12.483229891725305,0
+eval/japanese-native1/s1/24863.xml,Tegaki,感,native,Stroke Transformer,13,13,1,15.63219900407131,0
+eval/japanese-native1/s1/24863.xml,Tegaki,感,native,prior GRU,13,13,1,47.28799738964182,1
+eval/japanese-native1/s1/24863.xml,Tegaki,感,native,held character components,13,13,1,27.74941492209054,2
+eval/japanese-native1/s1/25731.xml,Tegaki,撃,native,ranked capture,15,15,1,6.7251055717258375,0
+eval/japanese-native1/s1/25731.xml,Tegaki,撃,native,Stroke Transformer,15,15,1,9.128994984725756,0
+eval/japanese-native1/s1/25731.xml,Tegaki,撃,native,prior GRU,15,15,1,27.380057047978546,0
+eval/japanese-native1/s1/26053.xml,Tegaki,旅,native,ranked capture,10,10,1,5.15191172823695,0
+eval/japanese-native1/s1/26053.xml,Tegaki,旅,native,Stroke Transformer,10,10,1,11.54273383598262,0
+eval/japanese-native1/s1/26053.xml,Tegaki,旅,native,prior GRU,10,10,1,35.760425819448876,1
+eval/japanese-native1/s1/26053.xml,Tegaki,旅,native,held character components,10,10,1,9.218991015314575,0
+eval/japanese-native1/s1/26063.xml,Tegaki,族,native,ranked capture,11,11,1,4.13304998591393,0
+eval/japanese-native1/s1/26063.xml,Tegaki,族,native,Stroke Transformer,11,11,1,5.716570019792527,0
+eval/japanese-native1/s1/26063.xml,Tegaki,族,native,prior GRU,11,11,1,23.76214982477691,0
+eval/japanese-native1/s1/26063.xml,Tegaki,族,native,held character components,11,11,1,4.709179942891282,0
+eval/japanese-native1/s1/26495.xml,Tegaki,板,native,ranked capture,8,8,1,7.615744005445514,0
+eval/japanese-native1/s1/26495.xml,Tegaki,板,native,Stroke Transformer,8,8,1,12.082704165526213,0
+eval/japanese-native1/s1/26495.xml,Tegaki,板,native,prior GRU,8,8,1,35.21244294774793,0
+eval/japanese-native1/s1/26495.xml,Tegaki,板,native,held character components,8,8,1,9.985577629726997,0
+eval/japanese-native1/s1/26989.xml,Tegaki,業,native,ranked capture,13,13,1,7.277215677279059,0
+eval/japanese-native1/s1/26989.xml,Tegaki,業,native,Stroke Transformer,13,13,1,9.612174173152917,0
+eval/japanese-native1/s1/26989.xml,Tegaki,業,native,prior GRU,13,13,1,35.96988939314922,2
+eval/japanese-native1/s1/26989.xml,Tegaki,業,native,held character components,13,13,1,8.471339091895295,0
+eval/japanese-native1/s1/27503.xml,Tegaki,歯,native,ranked capture,12,12,1,5.834462108183153,0
+eval/japanese-native1/s1/27503.xml,Tegaki,歯,native,Stroke Transformer,12,12,1,8.950781797115713,0
+eval/japanese-native1/s1/27503.xml,Tegaki,歯,native,prior GRU,12,14,0,,
+eval/japanese-native1/s1/27700.xml,Tegaki,水,native,ranked capture,4,4,1,4.90053399195555,0
+eval/japanese-native1/s1/27700.xml,Tegaki,水,native,Stroke Transformer,4,4,1,5.021543544456778,0
+eval/japanese-native1/s1/27700.xml,Tegaki,水,native,prior GRU,4,5,0,,
+eval/japanese-native1/s1/27703.xml,Tegaki,氷,native,ranked capture,5,5,1,7.022300905355412,0
+eval/japanese-native1/s1/27703.xml,Tegaki,氷,native,Stroke Transformer,5,5,1,8.045456148327785,0
+eval/japanese-native1/s1/27703.xml,Tegaki,氷,native,prior GRU,5,6,0,,
+eval/japanese-native1/s1/27770.xml,Tegaki,決,native,ranked capture,7,7,1,8.52020941282076,0
+eval/japanese-native1/s1/27770.xml,Tegaki,決,native,Stroke Transformer,7,7,1,8.088468727689948,0
+eval/japanese-native1/s1/27770.xml,Tegaki,決,native,prior GRU,7,8,0,,
+eval/japanese-native1/s1/27770.xml,Tegaki,決,native,held character components,7,7,1,7.836882945670432,0
+eval/japanese-native1/s1/27875.xml,Tegaki,泣,native,ranked capture,8,8,1,6.532260828053308,0
+eval/japanese-native1/s1/27875.xml,Tegaki,泣,native,Stroke Transformer,8,8,1,3.7966127133148087,0
+eval/japanese-native1/s1/27875.xml,Tegaki,泣,native,prior GRU,8,8,1,18.967148347601835,0
+eval/japanese-native1/s1/27875.xml,Tegaki,泣,native,held character components,8,8,1,4.8610019943635745,0
+eval/japanese-native1/s1/28201.xml,Tegaki,温,native,ranked capture,12,12,1,5.911854688513038,0
+eval/japanese-native1/s1/28201.xml,Tegaki,温,native,Stroke Transformer,12,12,1,6.601521724009028,0
+eval/japanese-native1/s1/28201.xml,Tegaki,温,native,prior GRU,12,11,0,,
+eval/japanese-native1/s1/28201.xml,Tegaki,温,native,held character components,12,12,1,5.922611273639052,0
+eval/japanese-native1/s1/28450.xml,Tegaki,漢,native,ranked capture,13,13,1,4.959885267870476,0
+eval/japanese-native1/s1/28450.xml,Tegaki,漢,native,Stroke Transformer,13,13,1,5.266655270260388,0
+eval/japanese-native1/s1/28450.xml,Tegaki,漢,native,prior GRU,13,13,1,25.41772809922817,0
+eval/japanese-native1/s1/28450.xml,Tegaki,漢,native,held character components,13,13,1,5.000590710846627,0
+eval/japanese-native1/s1/29256.xml,Tegaki,版,native,ranked capture,8,8,1,4.14272474424121,0
+eval/japanese-native1/s1/29256.xml,Tegaki,版,native,Stroke Transformer,8,8,1,6.289838405098923,0
+eval/japanese-native1/s1/29256.xml,Tegaki,版,native,prior GRU,8,8,1,26.660535513177216,0
+eval/japanese-native1/s1/29256.xml,Tegaki,版,native,held character components,8,8,1,3.4623230705645116,0
+eval/japanese-native1/s1/30330.xml,Tegaki,発,native,ranked capture,9,9,1,5.990514526197642,0
+eval/japanese-native1/s1/30330.xml,Tegaki,発,native,Stroke Transformer,9,9,1,7.398322736394543,0
+eval/japanese-native1/s1/30330.xml,Tegaki,発,native,prior GRU,9,14,0,,
+eval/japanese-native1/s1/31070.xml,Tegaki,神,native,ranked capture,9,9,1,8.951619328859401,0
+eval/japanese-native1/s1/31070.xml,Tegaki,神,native,Stroke Transformer,9,9,1,5.942190512179009,0
+eval/japanese-native1/s1/31070.xml,Tegaki,神,native,prior GRU,9,11,0,,
+eval/japanese-native1/s1/31070.xml,Tegaki,神,native,held character components,9,9,1,6.158308343064499,0
+eval/japanese-native1/s1/31119.xml,Tegaki,福,native,ranked capture,13,13,1,6.365910661991989,0
+eval/japanese-native1/s1/31119.xml,Tegaki,福,native,Stroke Transformer,13,13,1,8.82884852705524,0
+eval/japanese-native1/s1/31119.xml,Tegaki,福,native,prior GRU,13,13,1,35.026383129916994,0
+eval/japanese-native1/s1/31119.xml,Tegaki,福,native,held character components,13,13,1,7.361255443210707,0
+eval/japanese-native1/s1/32244.xml,Tegaki,練,native,ranked capture,14,14,1,8.00970456709844,0
+eval/japanese-native1/s1/32244.xml,Tegaki,練,native,Stroke Transformer,14,14,1,9.531458992805492,0
+eval/japanese-native1/s1/32244.xml,Tegaki,練,native,prior GRU,14,13,0,,
+eval/japanese-native1/s1/32244.xml,Tegaki,練,native,held character components,14,14,1,11.048512610169126,0
+eval/japanese-native1/s1/32722.xml,Tegaki,習,native,ranked capture,11,11,1,8.813874736700134,0
+eval/japanese-native1/s1/32722.xml,Tegaki,習,native,Stroke Transformer,11,11,1,12.492095955659915,0
+eval/japanese-native1/s1/32722.xml,Tegaki,習,native,prior GRU,11,11,1,22.72609329949538,0
+eval/japanese-native1/s1/32946.xml,Tegaki,育,native,ranked capture,8,8,1,6.2008971788355876,0
+eval/japanese-native1/s1/32946.xml,Tegaki,育,native,Stroke Transformer,8,8,1,10.392169329824359,0
+eval/japanese-native1/s1/32946.xml,Tegaki,育,native,prior GRU,8,8,1,17.25627744493371,0
+eval/japanese-native1/s1/35370.xml,Tegaki,訪,native,ranked capture,11,11,1,9.483732064211123,0
+eval/japanese-native1/s1/35370.xml,Tegaki,訪,native,Stroke Transformer,11,11,1,16.422408292897533,0
+eval/japanese-native1/s1/35370.xml,Tegaki,訪,native,prior GRU,11,11,1,23.65394873878354,0
+eval/japanese-native1/s1/35370.xml,Tegaki,訪,native,held character components,11,11,1,9.915336233398016,0
+eval/japanese-native1/s1/35937.xml,Tegaki,象,native,ranked capture,12,12,1,6.778003780263156,0
+eval/japanese-native1/s1/35937.xml,Tegaki,象,native,Stroke Transformer,12,12,1,10.574129736832102,0
+eval/japanese-native1/s1/35937.xml,Tegaki,象,native,prior GRU,12,13,0,,
+eval/japanese-native1/s1/36817.xml,Tegaki,近,native,ranked capture,7,7,1,6.240739607921978,0
+eval/japanese-native1/s1/36817.xml,Tegaki,近,native,Stroke Transformer,7,7,1,15.434995462556438,0
+eval/japanese-native1/s1/36817.xml,Tegaki,近,native,prior GRU,7,7,1,38.4252221390635,0
+eval/japanese-native1/s1/37329.xml,Tegaki,金,native,ranked capture,8,8,1,4.873687090988055,0
+eval/japanese-native1/s1/37329.xml,Tegaki,金,native,Stroke Transformer,8,8,1,4.082211269742368,0
+eval/japanese-native1/s1/37329.xml,Tegaki,金,native,prior GRU,8,8,1,11.426211061462991,0
+eval/japanese-native1/s1/37676.xml,Tegaki,錬,native,ranked capture,16,16,1,7.803971878812985,0
+eval/japanese-native1/s1/37676.xml,Tegaki,錬,native,Stroke Transformer,16,16,1,5.953326330165517,0
+eval/japanese-native1/s1/37676.xml,Tegaki,錬,native,prior GRU,16,18,0,,
+eval/japanese-native1/s1/37676.xml,Tegaki,錬,native,held character components,16,16,1,5.047294306968098,0
+eval/japanese-native1/s1/38450.xml,Tegaki,防,native,ranked capture,6,6,1,4.077512832985908,0
+eval/japanese-native1/s1/38450.xml,Tegaki,防,native,Stroke Transformer,6,6,1,5.79224235991089,0
+eval/japanese-native1/s1/38450.xml,Tegaki,防,native,prior GRU,6,6,1,20.79882433338261,0
+eval/japanese-native1/s1/38450.xml,Tegaki,防,native,held character components,6,7,0,,
+eval/japanese-native1/s1/38598.xml,Tegaki,集,native,ranked capture,12,12,1,5.8904969939869325,0
+eval/japanese-native1/s1/38598.xml,Tegaki,集,native,Stroke Transformer,12,12,1,6.312238884372287,0
+eval/japanese-native1/s1/38598.xml,Tegaki,集,native,prior GRU,12,12,1,12.378341247832031,0
+eval/japanese-native1/s1/38598.xml,Tegaki,集,native,held character components,12,12,1,8.33965022940552,0
+eval/japanese-native1/s1/39365.xml,Tegaki,駅,native,ranked capture,14,14,1,5.128312129493473,0
+eval/japanese-native1/s1/39365.xml,Tegaki,駅,native,Stroke Transformer,14,14,1,12.791379160186251,0
+eval/japanese-native1/s1/39365.xml,Tegaki,駅,native,prior GRU,14,13,0,,
+https://handwritten-lod.jp/capture/435,StrokeLOD,あ,anonymous,ranked capture,3,3,1,6.720039532674733,0
+https://handwritten-lod.jp/capture/435,StrokeLOD,あ,anonymous,Stroke Transformer,3,3,1,3.9102348628409316,0
+https://handwritten-lod.jp/capture/462,StrokeLOD,い,anonymous,ranked capture,2,2,1,12.644800314422483,0
+https://handwritten-lod.jp/capture/462,StrokeLOD,い,anonymous,Stroke Transformer,2,2,1,11.108509126482499,0
+https://handwritten-lod.jp/capture/422,StrokeLOD,う,anonymous,ranked capture,2,2,1,7.063368811569841,0
+https://handwritten-lod.jp/capture/422,StrokeLOD,う,anonymous,Stroke Transformer,2,2,1,14.304464286202812,0
+https://handwritten-lod.jp/capture/450,StrokeLOD,お,anonymous,ranked capture,3,3,1,2.9743656325822037,0
+https://handwritten-lod.jp/capture/450,StrokeLOD,お,anonymous,Stroke Transformer,3,3,1,8.621694603991232,0
+https://handwritten-lod.jp/capture/448,StrokeLOD,か,anonymous,ranked capture,3,3,1,17.314278254190228,0
+https://handwritten-lod.jp/capture/448,StrokeLOD,か,anonymous,Stroke Transformer,3,3,1,15.694636777631723,0
+https://handwritten-lod.jp/capture/402,StrokeLOD,く,anonymous,ranked capture,1,1,1,2.161547316242783,0
+https://handwritten-lod.jp/capture/402,StrokeLOD,く,anonymous,Stroke Transformer,1,1,1,2.0716647176791465,0
+https://handwritten-lod.jp/capture/442,StrokeLOD,け,anonymous,ranked capture,3,3,1,3.4177039075905182,0
+https://handwritten-lod.jp/capture/442,StrokeLOD,け,anonymous,Stroke Transformer,3,3,1,4.677774982694478,0
+https://handwritten-lod.jp/capture/444,StrokeLOD,す,anonymous,ranked capture,3,2,0,,
+https://handwritten-lod.jp/capture/444,StrokeLOD,す,anonymous,Stroke Transformer,3,2,0,,
+https://handwritten-lod.jp/capture/432,StrokeLOD,せ,anonymous,ranked capture,3,3,1,6.723892435094072,0
+https://handwritten-lod.jp/capture/432,StrokeLOD,せ,anonymous,Stroke Transformer,3,3,1,5.08670056413468,0
+https://handwritten-lod.jp/capture/445,StrokeLOD,ち,anonymous,ranked capture,2,2,1,15.077506725316635,0
+https://handwritten-lod.jp/capture/445,StrokeLOD,ち,anonymous,Stroke Transformer,2,2,1,10.935619901386774,0
+https://handwritten-lod.jp/capture/433,StrokeLOD,て,anonymous,ranked capture,1,1,1,10.270479457296863,0
+https://handwritten-lod.jp/capture/433,StrokeLOD,て,anonymous,Stroke Transformer,1,1,1,10.760993305912452,0
+https://handwritten-lod.jp/capture/456,StrokeLOD,と,anonymous,ranked capture,2,2,1,5.172793975488323,0
+https://handwritten-lod.jp/capture/456,StrokeLOD,と,anonymous,Stroke Transformer,2,2,1,5.286255705935726,0
+https://handwritten-lod.jp/capture/430,StrokeLOD,な,anonymous,ranked capture,4,4,1,2.3856059065777666,0
+https://handwritten-lod.jp/capture/430,StrokeLOD,な,anonymous,Stroke Transformer,4,4,1,8.100587499482577,0
+https://handwritten-lod.jp/capture/406,StrokeLOD,ぬ,anonymous,ranked capture,2,2,1,2.6551865057050117,0
+https://handwritten-lod.jp/capture/406,StrokeLOD,ぬ,anonymous,Stroke Transformer,2,2,1,1.2573161993352102,0
+https://handwritten-lod.jp/capture/461,StrokeLOD,の,anonymous,ranked capture,1,1,1,5.5103060998392674,0
+https://handwritten-lod.jp/capture/461,StrokeLOD,の,anonymous,Stroke Transformer,1,1,1,5.750959468533247,0
+https://handwritten-lod.jp/capture/443,StrokeLOD,ひ,anonymous,ranked capture,1,1,1,8.582660793031739,0
+https://handwritten-lod.jp/capture/443,StrokeLOD,ひ,anonymous,Stroke Transformer,1,1,1,5.694611119661765,0
+https://handwritten-lod.jp/capture/460,StrokeLOD,へ,anonymous,ranked capture,1,1,1,4.371088542416237,0
+https://handwritten-lod.jp/capture/460,StrokeLOD,へ,anonymous,Stroke Transformer,1,1,1,4.274484095477744,0
+https://handwritten-lod.jp/capture/453,StrokeLOD,み,anonymous,ranked capture,2,2,1,1.874806430293895,0
+https://handwritten-lod.jp/capture/453,StrokeLOD,み,anonymous,Stroke Transformer,2,2,1,6.805293133617224,0
+https://handwritten-lod.jp/capture/459,StrokeLOD,む,anonymous,ranked capture,3,3,1,18.414038372554845,0
+https://handwritten-lod.jp/capture/459,StrokeLOD,む,anonymous,Stroke Transformer,3,3,1,21.53553253983573,0
+https://handwritten-lod.jp/capture/375,StrokeLOD,め,anonymous,ranked capture,2,2,1,5.794657598272385,0
+https://handwritten-lod.jp/capture/375,StrokeLOD,め,anonymous,Stroke Transformer,2,2,1,1.76744584899419,0
+https://handwritten-lod.jp/capture/427,StrokeLOD,や,anonymous,ranked capture,3,3,1,7.963315459086932,0
+https://handwritten-lod.jp/capture/427,StrokeLOD,や,anonymous,Stroke Transformer,3,3,1,11.658229685154224,0
+https://handwritten-lod.jp/capture/451,StrokeLOD,ゆ,anonymous,ranked capture,2,2,1,9.217791324307647,0
+https://handwritten-lod.jp/capture/451,StrokeLOD,ゆ,anonymous,Stroke Transformer,2,2,1,16.171655190502538,0
+https://handwritten-lod.jp/capture/446,StrokeLOD,よ,anonymous,ranked capture,2,2,1,61.26925529504123,0
+https://handwritten-lod.jp/capture/446,StrokeLOD,よ,anonymous,Stroke Transformer,2,2,1,56.21799351676813,0
+https://handwritten-lod.jp/capture/424,StrokeLOD,ら,anonymous,ranked capture,2,2,1,12.934694787916685,0
+https://handwritten-lod.jp/capture/424,StrokeLOD,ら,anonymous,Stroke Transformer,2,2,1,10.275391951921982,0
+https://handwritten-lod.jp/capture/438,StrokeLOD,り,anonymous,ranked capture,2,2,1,10.462697922370976,0
+https://handwritten-lod.jp/capture/438,StrokeLOD,り,anonymous,Stroke Transformer,2,2,1,9.79861649517769,0
+https://handwritten-lod.jp/capture/458,StrokeLOD,わ,anonymous,ranked capture,2,2,1,19.768674951158477,0
+https://handwritten-lod.jp/capture/458,StrokeLOD,わ,anonymous,Stroke Transformer,2,2,1,13.872376210237412,0
+https://handwritten-lod.jp/capture/455,StrokeLOD,ん,anonymous,ranked capture,1,1,1,17.442649842750928,0
+https://handwritten-lod.jp/capture/455,StrokeLOD,ん,anonymous,Stroke Transformer,1,1,1,7.4995068487939704,0
+https://handwritten-lod.jp/capture/223,StrokeLOD,あ,anonymous,ranked capture,3,3,1,3.363971557614864,0
+https://handwritten-lod.jp/capture/223,StrokeLOD,あ,anonymous,Stroke Transformer,3,3,1,4.441713868942856,0
+https://handwritten-lod.jp/capture/311,StrokeLOD,い,anonymous,ranked capture,2,2,1,15.49145169305035,0
+https://handwritten-lod.jp/capture/311,StrokeLOD,い,anonymous,Stroke Transformer,2,2,1,8.823722423871057,0
+https://handwritten-lod.jp/capture/183,StrokeLOD,う,anonymous,ranked capture,2,2,1,8.480789874683156,0
+https://handwritten-lod.jp/capture/183,StrokeLOD,う,anonymous,Stroke Transformer,2,2,1,11.734250968473557,0
+https://handwritten-lod.jp/capture/313,StrokeLOD,え,anonymous,ranked capture,2,2,1,3.598303742540142,0
+https://handwritten-lod.jp/capture/313,StrokeLOD,え,anonymous,Stroke Transformer,2,2,1,4.808021787566661,0
+https://handwritten-lod.jp/capture/89,StrokeLOD,お,anonymous,ranked capture,3,3,1,1.2986470481068901,0
+https://handwritten-lod.jp/capture/89,StrokeLOD,お,anonymous,Stroke Transformer,3,3,1,6.531352038176993,0
+https://handwritten-lod.jp/capture/285,StrokeLOD,か,anonymous,ranked capture,3,3,1,9.671875149606125,0
+https://handwritten-lod.jp/capture/285,StrokeLOD,か,anonymous,Stroke Transformer,3,3,1,8.419754071311099,0
+https://handwritten-lod.jp/capture/227,StrokeLOD,き,anonymous,ranked capture,4,4,1,4.842200877770969,0
+https://handwritten-lod.jp/capture/227,StrokeLOD,き,anonymous,Stroke Transformer,4,4,1,7.682978307893152,0
+https://handwritten-lod.jp/capture/288,StrokeLOD,く,anonymous,ranked capture,1,1,1,0.9090131194778268,0
+https://handwritten-lod.jp/capture/288,StrokeLOD,く,anonymous,Stroke Transformer,1,1,1,0.8191643037425826,0
+https://handwritten-lod.jp/capture/318,StrokeLOD,け,anonymous,ranked capture,3,3,1,3.802727049596189,0
+https://handwritten-lod.jp/capture/318,StrokeLOD,け,anonymous,Stroke Transformer,3,3,1,6.147947901055811,0
+https://handwritten-lod.jp/capture/319,StrokeLOD,こ,anonymous,ranked capture,2,2,1,3.970309266659582,0
+https://handwritten-lod.jp/capture/319,StrokeLOD,こ,anonymous,Stroke Transformer,2,2,1,6.750651304871818,0
+https://handwritten-lod.jp/capture/299,StrokeLOD,さ,anonymous,ranked capture,3,3,1,12.371007885573839,0
+https://handwritten-lod.jp/capture/299,StrokeLOD,さ,anonymous,Stroke Transformer,3,3,1,8.02503805677052,0
+https://handwritten-lod.jp/capture/252,StrokeLOD,し,anonymous,ranked capture,1,1,1,9.456127599126054,0
+https://handwritten-lod.jp/capture/252,StrokeLOD,し,anonymous,Stroke Transformer,1,1,1,8.483680226857114,0
+https://handwritten-lod.jp/capture/84,StrokeLOD,す,anonymous,ranked capture,2,2,1,1.1081320351976807,0
+https://handwritten-lod.jp/capture/84,StrokeLOD,す,anonymous,Stroke Transformer,2,2,1,2.837513248245314,0
+https://handwritten-lod.jp/capture/323,StrokeLOD,せ,anonymous,ranked capture,3,3,1,2.557346530228857,0
+https://handwritten-lod.jp/capture/323,StrokeLOD,せ,anonymous,Stroke Transformer,3,3,1,4.044753113641132,0
+https://handwritten-lod.jp/capture/215,StrokeLOD,そ,anonymous,ranked capture,1,1,1,8.138824121709362,0
+https://handwritten-lod.jp/capture/215,StrokeLOD,そ,anonymous,Stroke Transformer,1,1,1,13.736811254401099,0
+https://handwritten-lod.jp/capture/19,StrokeLOD,た,anonymous,ranked capture,4,4,1,6.522334039170685,0
+https://handwritten-lod.jp/capture/19,StrokeLOD,た,anonymous,Stroke Transformer,4,4,1,9.210443490604813,0
+https://handwritten-lod.jp/capture/326,StrokeLOD,ち,anonymous,ranked capture,2,2,1,2.6647084165766137,0
+https://handwritten-lod.jp/capture/326,StrokeLOD,ち,anonymous,Stroke Transformer,2,2,1,2.9688759323056084,0
+https://handwritten-lod.jp/capture/267,StrokeLOD,つ,anonymous,ranked capture,1,1,1,34.36918246799285,0
+https://handwritten-lod.jp/capture/267,StrokeLOD,つ,anonymous,Stroke Transformer,1,1,1,13.50072416476925,0
+https://handwritten-lod.jp/capture/289,StrokeLOD,て,anonymous,ranked capture,1,1,1,11.971546975781294,0
+https://handwritten-lod.jp/capture/289,StrokeLOD,て,anonymous,Stroke Transformer,1,1,1,12.462061772278716,0
+https://handwritten-lod.jp/capture/157,StrokeLOD,と,anonymous,ranked capture,2,2,1,10.279880905839812,0
+https://handwritten-lod.jp/capture/157,StrokeLOD,と,anonymous,Stroke Transformer,2,2,1,10.39334157345849,0
+https://handwritten-lod.jp/capture/230,StrokeLOD,な,anonymous,ranked capture,4,4,1,7.72105854309334,0
+https://handwritten-lod.jp/capture/230,StrokeLOD,な,anonymous,Stroke Transformer,4,4,1,4.536221673991648,0
+https://handwritten-lod.jp/capture/353,StrokeLOD,に,anonymous,ranked capture,3,3,1,7.15911981778648,0
+https://handwritten-lod.jp/capture/353,StrokeLOD,に,anonymous,Stroke Transformer,3,3,1,10.32732066425642,0
+https://handwritten-lod.jp/capture/356,StrokeLOD,ぬ,anonymous,ranked capture,2,2,1,3.274668205387959,0
+https://handwritten-lod.jp/capture/356,StrokeLOD,ぬ,anonymous,Stroke Transformer,2,2,1,7.187277094195871,0
+https://handwritten-lod.jp/capture/87,StrokeLOD,ね,anonymous,ranked capture,2,2,1,4.7967261050314685,0
+https://handwritten-lod.jp/capture/87,StrokeLOD,ね,anonymous,Stroke Transformer,2,2,1,2.9069474239110993,0
+https://handwritten-lod.jp/capture/200,StrokeLOD,の,anonymous,ranked capture,1,1,1,4.270605836315184,0
+https://handwritten-lod.jp/capture/200,StrokeLOD,の,anonymous,Stroke Transformer,1,1,1,4.5112627248447765,0
+https://handwritten-lod.jp/capture/178,StrokeLOD,は,anonymous,ranked capture,3,3,1,6.822590984242889,0
+https://handwritten-lod.jp/capture/178,StrokeLOD,は,anonymous,Stroke Transformer,3,3,1,6.590055008677049,0
+https://handwritten-lod.jp/capture/269,StrokeLOD,ひ,anonymous,ranked capture,1,1,1,6.266228057215953,0
+https://handwritten-lod.jp/capture/269,StrokeLOD,ひ,anonymous,Stroke Transformer,1,1,1,3.3781589940538006,0
+https://handwritten-lod.jp/capture/22,StrokeLOD,ふ,anonymous,ranked capture,4,4,1,13.227451588774974,0
+https://handwritten-lod.jp/capture/22,StrokeLOD,ふ,anonymous,Stroke Transformer,4,4,1,6.185912282738247,0
+https://handwritten-lod.jp/capture/131,StrokeLOD,へ,anonymous,ranked capture,1,1,1,4.836846362633477,0
+https://handwritten-lod.jp/capture/131,StrokeLOD,へ,anonymous,Stroke Transformer,1,1,1,4.740240260475694,0
+https://handwritten-lod.jp/capture/243,StrokeLOD,ほ,anonymous,ranked capture,4,4,1,3.803188123886403,0
+https://handwritten-lod.jp/capture/243,StrokeLOD,ほ,anonymous,Stroke Transformer,4,4,1,5.793780982803879,0
+https://handwritten-lod.jp/capture/335,StrokeLOD,ま,anonymous,ranked capture,3,3,1,2.4597555326294356,0
+https://handwritten-lod.jp/capture/335,StrokeLOD,ま,anonymous,Stroke Transformer,3,3,1,8.151853079400164,0
+https://handwritten-lod.jp/capture/216,StrokeLOD,み,anonymous,ranked capture,2,2,1,13.396531988451962,0
+https://handwritten-lod.jp/capture/216,StrokeLOD,み,anonymous,Stroke Transformer,2,2,1,7.3749750254457025,0
+https://handwritten-lod.jp/capture/291,StrokeLOD,む,anonymous,ranked capture,3,3,1,3.302292605847274,0
+https://handwritten-lod.jp/capture/291,StrokeLOD,む,anonymous,Stroke Transformer,3,3,1,6.430049868233225,0
+https://handwritten-lod.jp/capture/338,StrokeLOD,め,anonymous,ranked capture,2,2,1,3.9444359465117573,0
+https://handwritten-lod.jp/capture/338,StrokeLOD,め,anonymous,Stroke Transformer,2,2,1,2.380842564251383,0
+https://handwritten-lod.jp/capture/220,StrokeLOD,も,anonymous,ranked capture,3,3,1,11.566861429800932,0
+https://handwritten-lod.jp/capture/220,StrokeLOD,も,anonymous,Stroke Transformer,3,3,1,5.982599494232409,0
+https://handwritten-lod.jp/capture/290,StrokeLOD,や,anonymous,ranked capture,3,3,1,12.62680094472261,0
+https://handwritten-lod.jp/capture/290,StrokeLOD,や,anonymous,Stroke Transformer,3,3,1,4.897505391746962,0
+https://handwritten-lod.jp/capture/279,StrokeLOD,ゆ,anonymous,ranked capture,2,2,1,8.12054501815869,0
+https://handwritten-lod.jp/capture/279,StrokeLOD,ゆ,anonymous,Stroke Transformer,2,2,1,1.1667676399083482,0
+https://handwritten-lod.jp/capture/293,StrokeLOD,よ,anonymous,ranked capture,2,2,1,13.881857560304626,0
+https://handwritten-lod.jp/capture/293,StrokeLOD,よ,anonymous,Stroke Transformer,2,2,1,14.490824400605288,0
+https://handwritten-lod.jp/capture/106,StrokeLOD,ら,anonymous,ranked capture,2,2,1,2.9805099100585384,0
+https://handwritten-lod.jp/capture/106,StrokeLOD,ら,anonymous,Stroke Transformer,2,2,1,5.162864822581205,0
+https://handwritten-lod.jp/capture/190,StrokeLOD,り,anonymous,ranked capture,2,2,1,8.938976118920376,0
+https://handwritten-lod.jp/capture/190,StrokeLOD,り,anonymous,Stroke Transformer,2,2,1,9.603101063244598,0
+https://handwritten-lod.jp/capture/27,StrokeLOD,る,anonymous,ranked capture,1,1,1,17.02841553431922,0
+https://handwritten-lod.jp/capture/27,StrokeLOD,る,anonymous,Stroke Transformer,1,1,1,18.89325149114512,0
+https://handwritten-lod.jp/capture/294,StrokeLOD,れ,anonymous,ranked capture,2,2,1,3.5834116094654758,0
+https://handwritten-lod.jp/capture/294,StrokeLOD,れ,anonymous,Stroke Transformer,2,2,1,1.805132254670335,0
+https://handwritten-lod.jp/capture/209,StrokeLOD,ろ,anonymous,ranked capture,1,1,1,7.445912258173075,0
+https://handwritten-lod.jp/capture/209,StrokeLOD,ろ,anonymous,Stroke Transformer,1,1,1,5.92645625278372,0
+https://handwritten-lod.jp/capture/304,StrokeLOD,わ,anonymous,ranked capture,2,2,1,6.947969951685654,0
+https://handwritten-lod.jp/capture/304,StrokeLOD,わ,anonymous,Stroke Transformer,2,2,1,7.007801998710456,0
+https://handwritten-lod.jp/capture/351,StrokeLOD,を,anonymous,ranked capture,3,3,1,4.483739193623555,0
+https://handwritten-lod.jp/capture/351,StrokeLOD,を,anonymous,Stroke Transformer,3,3,1,5.309245384548016,0
+https://handwritten-lod.jp/capture/350,StrokeLOD,ん,anonymous,ranked capture,1,1,1,9.590670647337737,0
+https://handwritten-lod.jp/capture/350,StrokeLOD,ん,anonymous,Stroke Transformer,1,1,1,0.3525295307980666,0

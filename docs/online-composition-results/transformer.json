@@ -1,0 +1,9 @@
+{
+  "epoch": 71,
+  "validation_loss": 0.03871435299515724,
+  "training_recordings": 635,
+  "validation_recordings": 154,
+  "characters": 96,
+  "style_groups": 3,
+  "training_seconds": 51.050404467998305
+}

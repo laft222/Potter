@@ -1,0 +1,9 @@
+﻿case,style,mode,direct_capture,kana_with_marks,video_reconstruction,components,measured_component_strokes,transformer,tomoe,structural_fallback,old_shape_fallback,latin_partner,capture_variants,glyphs,strokes,max_cubic_seam,minimum_adjacent_centerline_distance,minimum_kana_mark_clearance,visible_stroke_count,fallback,turn_fraction_over_90deg,nearly_stationary_strokes
+mixed,native,online-expanded,11,0,7,0,0,0,1,9,0,trn_UPV_W56,9,28,99,0.0,11.337532973572996,10.064169482279695,99,0,0.0023767082590612004,0
+mixed,native,online-cells,11,0,7,0,0,0,1,9,0,trn_UPV_W56,9,28,99,0.0,11.952516179594143,5.162553471320827,99,0,0.0023767082590612004,0
+kana,native,online-expanded,26,4,0,0,0,0,0,5,0,trn_UPV_W56,24,35,73,0.0,13.771478640735948,6.317230289503651,73,0,0.0060435132957292505,0
+kana,native,online-cells,26,4,0,0,0,0,0,5,0,trn_UPV_W56,24,35,73,0.0,15.404583874240865,4.850344842835828,73,0,0.0060435132957292505,0
+held-letter,native,online-expanded,20,2,7,0,0,0,2,4,0,trn_UPV_W56,17,35,115,0.0,6.43141338702223,5.989760769872234,115,0,0.002301790281329923,0
+held-letter,native,online-cells,20,2,7,0,0,0,2,4,0,trn_UPV_W56,17,35,115,0.0,11.780406005991512,5.688296650987329,115,0,0.002301790281329923,0
+held-column,native,online-expanded,14,2,12,0,0,0,1,5,0,trn_UPV_W56,11,34,139,0.0,12.950897691155777,6.970037609086518,139,0,0.0014811680067710537,0
+held-column,native,online-cells,14,2,12,0,0,0,1,5,0,trn_UPV_W56,11,34,139,0.0,13.218023388127001,6.970037609086518,139,0,0.0014811680067710537,0

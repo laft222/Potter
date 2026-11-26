@@ -1,0 +1,13 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+cell-mixed-tight,Tesseract,0.35714285714285715,0.3333333333333333,明日 の メモ : A 案 は る ペー ジ 、|人 の 資料 き 8 持っ で てら 宝 へ 。,f67ef46eb733d1b66894e578f405d1c2f1cac887854d487be4d1712bbae92383
+cell-mixed-room,Tesseract,0.21428571428571427,0.25,明日 の メモ s: A 案 は る ペー ジ 。|人 【 の 資料 を 持っ て 、 選 宝 へ 。,e23916f53b8bb3fce3ea1598ae82b49a4f9b6a50b460a92cd5bde549ef84904e
+cell-kana-tight,Tesseract,0.2,0.1935483870967742,あめ が や ん て で 、 く < も が な が れ て いく 。|ゆっ くり あう る いで て (と や すみ し ょ う 。,945762537ce66946f1a36c1f5ae5782a514ec95e70cddcae1bef356d35e2d452
+cell-kana-room,Tesseract,0.2,0.22580645161290322,あめ が や て で 、 く < も が な が れ ィ て いく 。|ゆっ くり あう 2 いて で ひと や すみ し ょ う 。,edcfa4cc559d1a9084341cd814905d5425ceeb1a0eaacb6c18cebbf198ef4ce9
+cell-held-letter-tight,Tesseract,0.22857142857142856,0.21875,美咲 ぐん へ|え の う の 写真 を あり が Z ク 。|23 日 人 館 の 入口 で 会 いま し ん の 。,d7cb336f804ac9701216036516a143f60af8cd0a45b8030808b8d0e43c781a7e
+cell-held-letter-room,Tesseract,0.2,0.1875,美 ※ さ ん へ|その う の 写 真 を あり が と て?。|23 日 、 人 館 の 入口 で 会 < いま しょ 2。,02e3bf1b5470a4badadf2b286648c20886ac4e3dc7aac69cc0809b4a46fc0628
+cell-held-column-tight,Tesseract,0.35294117647058826,0.41379310344827586,頂ベの手約|海の色が朝ど夕方で変わろう。|「また来ようLどとど、太の上書いだ。,1300b6ddf3f9daab22a0e99ee6804ca70e2b4c989b82445569f20b3d9bcf5b2a
+cell-held-column-room,Tesseract,0.29411764705882354,0.3103448275862069,枯の手約|海の色が朝と夕方で変わ/。|っつまた率ようLど、 究の上な書いた。,111d911e22da052db4cc8656a167746a8e91132a1dfeaae7b3377b50f50ce602
+cell-mixed-tight,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。A1の資料を持って、B室へ。,f67ef46eb733d1b66894e578f405d1c2f1cac887854d487be4d1712bbae92383
+cell-mixed-room,NDLOCR-Lite,0.03571428571428571,0.0,明日のメモ:A案は3ページ.AIの資料を持って、B室へ。,e23916f53b8bb3fce3ea1598ae82b49a4f9b6a50b460a92cd5bde549ef84904e
+cell-held-letter-tight,NDLOCR-Lite,0.0,0.0,美咲さんへきのうの写真をありがとう。23日、A館の入口で会いましょう。,d7cb336f804ac9701216036516a143f60af8cd0a45b8030808b8d0e43c781a7e
+cell-held-letter-room,NDLOCR-Lite,0.0,0.0,美咲さんへきのうの写真をありがとう。23日、A館の入口で会いましょう。,02e3bf1b5470a4badadf2b286648c20886ac4e3dc7aac69cc0809b4a46fc0628

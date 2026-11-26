@@ -1,0 +1,11 @@
+{
+  "tokens": 2648,
+  "hiragana": "",
+  "katakana": "",
+  "fully_supported_examples": 0,
+  "checkpoint_sha256": "eb3001b7d5140a303f9f42783a77e786735b5629644dbbba7821067bf8d64fc7",
+  "vocabulary_sha256": "8e618fed59ea03fca214d45b988897be4e5bb2177896d26e9f164c39bbb9d4d3",
+  "processed_held_glyphs": 9,
+  "cpu_initialization_seconds": 1.0549451080005383,
+  "test_kind": "autoencoder reconstruction from supplied XY and pen events"
+}

@@ -97,6 +97,8 @@ def choose(candidates, rng, cross_axis):
 
 
 class Engine:
+    methods = METHODS
+
     def __init__(self, records, reference, direct=None, fallback=None):
         self.reference = reference
         self.direct = direct
@@ -272,7 +274,7 @@ class Engine:
     ):
         if (
             style not in WRITERS
-            or method not in METHODS
+            or method not in self.methods
             or direction not in ("horizontal", "vertical")
         ):
             raise ValueError("Unknown writer, method or writing direction")

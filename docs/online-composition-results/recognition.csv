@@ -1,0 +1,54 @@
+﻿case,recognizer,cer,cer_without_punctuation,hypothesis,image_sha256
+observed-line-current,Tesseract,0.0,0.0,駅 の 近く へ 。 水 を 飲ん で か ら 、 旅 に 出 よう 。,fc05d5e64bbfee4996b130a3e85a8437e17c66cf3bdad2e42062af6b08060e1c
+observed-line-guarded,Tesseract,0.2,0.17647058823529413,駅 の 和 近く へ 。 水 を 飲ん で か ら 、 放 に 出 よ タ,8ffda97907e9c2bbd80049dad7c2af766491359b92ef79206668602a9ac28efa
+observed-line-expanded,Tesseract,0.45,0.5294117647058824,の 近 へ 。 水 * 飲 て で か 5、 氷 中 ょ 2 う 。,648ff6a629df0f643836f41f7e5f91a633a3b41a7998f22ee13581152327fcf4
+observed-line-optical,Tesseract,0.4,0.4117647058823529,駅 の 近く < へ 。 水 を 飲ん で か が 5、 攻 い 山 よ ^,e709050670573700a509ce4bac90c46690ef5a0a719ab8ba244935ec51439ceb
+observed-line-transformer,Tesseract,0.6,0.7058823529411765,訳 り 和光 へ 。 永 * 飲 人 で か うぅ 、 放 人 出 ょ う 。,d5968071cb8b0eeb3722c9706879147bb947dfbed46f68e0f562b59ec9a140bd
+letter-current,Tesseract,0.045454545454545456,0.05,安田 さん へ||先日 は 、 旅 の 話 を 聞か せ て で て くだ さり|あり が と う ご ざ いま し た 。|駅 の 近く で 、 ま た お 会 いし まし ょ う 。|まだ 北 は 寒い そう で す 。 お 元 世 で 。,71e81c8e8703280556f197ada1c86287e48c3c5e9457ba5b1d0b086c684e059d
+letter-guarded,Tesseract,0.2878787878787879,0.25,安田 さん へ||先日 は 葵 の 話 を 聞か せ て < くだ ざり|あり が と ざい まし た 。|駅 の 巡 く また お 会 いし 4 し ょ スク|まぶた 北 は 寒い そ 2 で まお 元気,458ac4061bd98af5b7c4115ac7e7e7f4daa169aeac78a5fe0ad98190041950d1
+letter-expanded,Tesseract,0.4696969696969697,0.4666666666666667,究 田 < ん へ||沖 還 深き 問 w 思 ジヘ)||ネリ が と う ざ ご ざい まし ム||駅 の 近く で 、 ま た お 会 いし まし||まな 北 は 寒い る いい|いそ う で す 。 お 元気 で 。,f98776318caa004ca440f8113f9bcb06d002954470ad976e921002c14de398c5
+letter-optical,Tesseract,0.4393939393939394,0.4,安田 さん へ||先日 は 覆 の 庄 & 半 か せ て くだ ぐるり|れ が と へ ざ 。 乱 た|駅 の 近く で まな か お 会 いし ょ 久|まなぶ 区 は 寒い る 2 で や お 元気 で 。,391e69d767d4e09339d0205d9ed516d609abb10079cb2321b41c685296104e0b
+kana-current,Tesseract,0.05714285714285714,0.03225806451612903,あめ が や ん で 、< も が な が れ て いく 。|ゆっ くり ある いて ひと や すみ し よう 。,f1d311a6acb552b7b9ced0202730e667364a33da2ad05fd85a3801150e852665
+kana-guarded,Tesseract,0.2,0.16129032258064516,あめ が や て ん で くも が な が れ て い <。|ゆっ < の ある いて 、 ひ と や すみ し よる,26e5959b77f62026d2928c8f078d5627bb7b4a41e42e173ab5c76e9fcb2d7341
+kana-expanded,Tesseract,0.17142857142857143,0.16129032258064516,あめ が や ん て で 、< も が な が れ て いく 。|ゆっ くり ある いで て と や すみ し ょ う 。,40190c6e70b54ac43323511284d308039d5d6fe2480010c04c20d33a970f142d
+kana-optical,Tesseract,0.34285714285714286,0.2903225806451613,あめ が や て ん で くも が な が れ て (いく <。|ゆっ < の あ 人 「(、 ひ と や すみ の し よみ,41b8ffc4745b892579cb6ff94569947f7df7471163a7f2ca02cc1a84d1b6398f
+kana-transformer,Tesseract,0.42857142857142855,0.45161290322580644,ネル が や ん で 、 く < も が な が れ 7? い く 。|ゅ っ くり ネタ る い ィ 7 て マナ グ サ し よう 。,2a816aa34d745102615edb8c663aab96bc02a9e57e6d6c33d450135ffde5c384
+complex-current,Tesseract,0.1,0.08,漢字 の 練習 。 電 気 、 議 事 録 、 機 柱 。|感想 ゃ 訪問 の 記録 を 書き 残す,8063f3b8fb7ea3b4adc67a29dc97100ab7f73bf666f8ebb83c70d81090d13196
+complex-guarded,Tesseract,0.26666666666666666,0.2,渓 字 の 線 洛 電気 、 議 事 録 機械 。|紀 想 や 訪問 の 記録 を 書き 残 史,a78334a65f1577e3e10070d9cf24499fc6eade65ce74e6a4711807ea5e22e886
+complex-expanded,Tesseract,0.36666666666666664,0.36,"小字 の 練習 , 電 気 、 識 事 鍵 、 擬 械 。|惑 想 る 訪問 の 記録 * 攻 残す",fc44e51c10c6e240e8e489715b4f11894b0797cb1ec3488c1aeecde015fd84f7
+complex-optical,Tesseract,0.4,0.44,肖 字 の 練 菅 。 坊 気 、 識 事 鍵 機械 。|惑 想 や 訪問 の 記 鍵 を 者 $ 残 ずぶ,7982ee1fa1d75969b8c3d3998eea24011e212aacc61add302f37e906792835ca
+complex-transformer,Tesseract,0.4666666666666667,0.48,潤 字 ) 練 名 電気 、 識 事 録 、 抑 械 。|感想 ゃ 訪 関 記録 * 攻 # 残,02f25c4d11ba0dc7830f437a628df8f0e50b2a9190451800ddc76d6fd4330d24
+vertical-current,Tesseract,0.025,0.02857142857142857,旅の便り||駅の近くで水を飲んだ。||「また春にLと小さく書く。|北の空はよく晴れていた。,0e121d1b26846698f729c84450cc92022f5b7cbdd1ebf9e7a81b03195ecb1d91
+vertical-guarded,Tesseract,0.175,0.17142857142857143,株の便ツ||駅の近くでそ水を飲んだ。||「また春にとと小さく書く。|たの空はよく哨れていた,0b08b8436bd833dfe902df3342e2f84109ca8da1a58857cbc12280de8313943d
+vertical-expanded,Tesseract,0.375,0.42857142857142855,放の便ツ||駅の近くで水谷んだ。||っまた春kたLど小さく書く。|ガ の刀エは よく靖れて いとな。,0849a60568c8ef0adcf3ede2552052cfe7227c6f6c874f2c1b1a1d4bc50bda63
+vertical-optical,Tesseract,0.35,0.34285714285714286,株の使ツ||駅の近くで水を欲んだ。||「また春にど小ごさく書(、。|のによく晴れてだ。,4b9be23329dc5a13ac8f3251c9dc875f8eed1b9a78edb2da334e4f154fd78cb5
+mixed-current,Tesseract,0.07142857142857142,0.041666666666666664,"明日 の メモ : A 案 は 3 ペー ジ ,|Al の 資料 を 持っ て 、B 室 へ 。",1f68da48585855e506f03be8a3af4d79842be1ecb689cc093c4635e068d72810
+mixed-guarded,Tesseract,0.14285714285714285,0.16666666666666666,明日 の メモ 和信 案 は 3 ペー ジ 。|AI の 資料 を 持て CB 室 へ 。,baa793f092b6ff35e623e1299f97dd7da7d0724710cbe0e14e8d3e5b802a5dd1
+mixed-expanded,Tesseract,0.39285714285714285,0.375,明日 の メモ : A 家 は る ペー ジ 、|A+ の 加 岩 話 持 っ でる 宝 へ 。,265c5ffefdd4e3772522fd4b2edc7ad6c0a1d331df3f6fcd14e8abd1b7fa1910
+mixed-optical,Tesseract,0.32142857142857145,0.2916666666666667,明日 の メモ A 案 は る ペー ジ 。|AZ 資料 & 持 つて に 字 へ 。,c94ca8462ac22f0cd2b57460deaae72e6dbe9e8a295809af9b12bea1b5874cc7
+held-note-current,Tesseract,0.0,0.0,午後 の 西口 で 、 青 い ノ ー ト を 開い た 。|風 が 強く 、 紙 を 押さ えな が ら 予 定 を 書い た 。,be285a0333561c9436818765d92c1ae29dd56b4452019b784b1119c58a68d835
+held-note-guarded,Tesseract,0.13513513513513514,0.12121212121212122,午後 の 西 ロ 人 青い ノー ト を 開い た 。|風 が 強く < 紙 を 押さ も な が ら 予 定 を 書い た 。,df9d7352333be6fb18f27a0b53934f7e53f0f9176c87368db33b66e1c31e8c3f
+held-note-expanded,Tesseract,0.2702702702702703,0.2727272727272727,午 徐 の 西口 で 、 青 ソート る 開い た 。|風 が 強く 、 紙 8& 邦 さえ な び が 5 予定 を 書い な 。,e81acfec8e97c79f83c7c846ead35d43a0e79ccc0fb936eda0a0c69b3c79f653
+held-note-optical,Tesseract,0.43243243243243246,0.42424242424242425,午後 の 西 口 於 衣 ソー ト & 間 た 。|風 が 強く 紙 好 税 え な が 5 予定 者 な た 。,58d8db0311d051b173efabbc3fd9c5496c0c10bc2669d7a400000d8c8d309e1d
+held-letter-current,Tesseract,0.05714285714285714,0.03125,美咲 さん へ|きのう の 写真 を あり が と う 。|23 晶 、 A 館 の 入口 で 会 いま し ょ 』 う 。,3e98af0239bfeb4ee94ca0b0dab2def9455755e2d71387eead0d659511cafe95
+held-letter-guarded,Tesseract,0.22857142857142856,0.21875,美咲 さん へ|きのう 2 の 写真 を あり が と タタ|23 日 、A 館 の 入 し 床 会 いしょ,683819d8a166c617d74772b7751c909bdcc6a463ddc3213774ce5dad926bb5da
+held-letter-expanded,Tesseract,0.2571428571428571,0.25,美咲 < ん へ|さ の う の 写 真 る ありがと 2。|23 時 人 館 の 入口 で 会 いま し 』2。,b71190f741acb312162a6bffb43eff80d5c8b1fc120edc9a4f2dde2e588e5426
+held-letter-optical,Tesseract,0.42857142857142855,0.40625,美咲 ぐん へ|る 2 の 写真 る あり が と 久|2 ろ 上 日 、 館 の 入 亡 議会 いあ しょ タ,d1eba5f105efcb08f76ddcaa990096987471b75f887be4dd55c52b9d9f94f7ff
+held-column-current,Tesseract,0.058823529411764705,0.06896551724137931,夏の手紙|毎の色が朝と夕方で変わる。|「また来ようLと、砂の上に書いた。,c4e366ac99e1f7fb9af1d7a60ed813c120cdeaaf9f6d7013e826270f40ad948e
+held-column-guarded,Tesseract,0.17647058823529413,0.13793103448275862,夏の手級|海の色が朝と夕方で変ス*|「また来よ2と、砂の上に書いた。,a451791c9c0815275a8dd80eb4d69b5d42ccfc874ff25145dcc44be90682d625
+held-column-expanded,Tesseract,0.35294117647058826,0.41379310344827586,枯ベの了手然|海の色が朝と用方で変わを。|「また来ようLどとど、砂の上々書いえび。,983866a48cab6f7f5cf4e3109fc4218496686ead3123860c7623f57f062e5092
+held-column-optical,Tesseract,0.38235294117647056,0.3793103448275862,の和手然|海の色が朝ど夕方で変わな|「また来よ2うど、砂の上な考ぶだ。,25f124ece233477a38e1986eba39f662bf1edce75d5471979300479fd71d2a30
+observed-line-current,NDLOCR-Lite,0.0,0.0,駅の近くへ。水を飲んでから、旅に出よう。,fc05d5e64bbfee4996b130a3e85a8437e17c66cf3bdad2e42062af6b08060e1c
+observed-line-expanded,NDLOCR-Lite,0.0,0.0,駅の近くへ。水を飲んでから、旅に出よう。,648ff6a629df0f643836f41f7e5f91a633a3b41a7998f22ee13581152327fcf4
+kana-current,NDLOCR-Lite,0.0,0.0,あめがやんで、くもがながれていく。ゆっくりあるいて、ひとやすみしよう。,f1d311a6acb552b7b9ced0202730e667364a33da2ad05fd85a3801150e852665
+kana-expanded,NDLOCR-Lite,0.0,0.0,あめがやんで、くもがながれていく。ゆっくりあるいて、ひとやすみしよう。,40190c6e70b54ac43323511284d308039d5d6fe2480010c04c20d33a970f142d
+complex-current,NDLOCR-Lite,0.03333333333333333,0.0,"漢字の練習。電気、議事録、機械,感想や訪問の記録を書き残す。",8063f3b8fb7ea3b4adc67a29dc97100ab7f73bf666f8ebb83c70d81090d13196
+complex-expanded,NDLOCR-Lite,0.03333333333333333,0.0,漢字の練習。電気、議事録機械。感想や訪問の記録を書き残す。,fc44e51c10c6e240e8e489715b4f11894b0797cb1ec3488c1aeecde015fd84f7
+mixed-current,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。Alの資料を持って、B室へ。,1f68da48585855e506f03be8a3af4d79842be1ecb689cc093c4635e068d72810
+mixed-expanded,NDLOCR-Lite,0.03571428571428571,0.041666666666666664,明日のメモ:A案は3ページ。A1の資料を持って、B室へ。,265c5ffefdd4e3772522fd4b2edc7ad6c0a1d331df3f6fcd14e8abd1b7fa1910
+held-note-current,NDLOCR-Lite,0.0,0.0,午後の西口で、青いノートを開いた。風が強く、紙を押さえながら予定を書いた。,be285a0333561c9436818765d92c1ae29dd56b4452019b784b1119c58a68d835
+held-note-expanded,NDLOCR-Lite,0.02702702702702703,0.030303030303030304,午後の西口で、青いソートを開いた。風が強く、紙を押さえながら予定を書いた。,e81acfec8e97c79f83c7c846ead35d43a0e79ccc0fb936eda0a0c69b3c79f653
+held-letter-current,NDLOCR-Lite,0.0,0.0,美咲さんへきのうの写真をありがとう。23日、A館の入口で会いましょう。,3e98af0239bfeb4ee94ca0b0dab2def9455755e2d71387eead0d659511cafe95
+held-letter-expanded,NDLOCR-Lite,0.0,0.0,美咲さんへきのうの写真をありがとう。23日、A館の入口で会いましょう。,b71190f741acb312162a6bffb43eff80d5c8b1fc120edc9a4f2dde2e588e5426
+held-column-current,NDLOCR-Lite,0.0,0.0,夏の手紙海の色が朝と夕方で変わる。「また来よう」と、砂の上に書いた。,c4e366ac99e1f7fb9af1d7a60ed813c120cdeaaf9f6d7013e826270f40ad948e
+held-column-expanded,NDLOCR-Lite,0.029411764705882353,0.034482758620689655,夏の手紙海の色が朝と夕方で変わる。「また来ようしと、砂の上に書いた。,983866a48cab6f7f5cf4e3109fc4218496686ead3123860c7623f57f062e5092

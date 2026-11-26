@@ -21,6 +21,7 @@ dependencies = [
 plotter = "plotter.cli:main"
 
 [project.optional-dependencies]
+online = ["CairoSVG>=2.7,<3", "opencv-python-headless>=4.9,<5"]
 phase32 = ["transformers==4.52.4", "torch>=2.6,<3"]
 phase28 = ["torch>=2.3,<3"]
 

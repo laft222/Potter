@@ -6,6 +6,8 @@
 
 実測の筆記座標を使う別の生成方式を追加しました。`python -m plotter.observed_hand --text '駅の近くへ。' --method hybrid --output runs/observed-hand/example` で、筆順と進行方向付きの中心軌跡を出力できます。 [実原稿・手紙・縦書きの比較と利用条件](docs/observed-handwriting.md)
 
+後続実験では公開の実測ひらがな・英数字と筆記動画を追加し、字形と配置を別々に組みました。漢字・仮名・英数字を含む手紙と文章を、実原稿・現行方式・新方式で見比べられます。 [追加データによる文章生成と評価](docs/online-composition.md)
+
 従来のコマンドでは、手書き由来の書体とKanjiVGから変位を学び、ひらがな・カタカナを区分三次Bézier曲線として出力します。
 
 ## 実行
