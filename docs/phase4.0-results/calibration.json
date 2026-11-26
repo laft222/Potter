@@ -1,0 +1,17 @@
+{
+  "schema": "potter-ink-calibration/1",
+  "pressure_coefficients": [
+    0.290675439,
+    0.095256901,
+    -0.150536094,
+    0.064278361,
+    0.096745286,
+    0.140417465,
+    -0.029766319
+  ],
+  "ink_relative_slope": 0.03565775,
+  "source_pressure": "https://huggingface.co/datasets/finnbusse/handwriting-test/tree/119963c715393507f7106cb0eac470cd3b29d1f1",
+  "source_pressure_license": "MIT (dataset card)",
+  "source_scans": "JaWildText, Apache-2.0; page IDs with writer-disjoint holdout",
+  "limits": "S-Pen pressure is relative; photographed ink has no matched force or timing"
+}

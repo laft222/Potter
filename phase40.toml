@@ -1,0 +1,18 @@
+[motion]
+mm_per_unit = 0.1
+station_mm = 0.15
+chord_tolerance_mm = 0.025
+draw_speed_mm_s = 57.0
+air_speed_mm_s = 145.0
+tangent_accel_mm_s2 = 1250.0
+normal_accel_mm_s2 = 920.0
+pressure_response_s = 0.021
+
+[render]
+tool = "oil"
+model = "E"
+scale = 1.03
+paper_absorption = 0.82
+
+[experiment]
+output = "runs/phase4.0"

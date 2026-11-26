@@ -16,6 +16,8 @@
 
 Phase 3.12では、書体ごとの筆画構成、漢字部品の役割、GiNZAの文節に基づく字配りを比較しました。 [3書体の一覧と実験報告](docs/phase3.12.md) · [フェーズ一覧](docs/INDEX.md) · [開発履歴](docs/CHANGELOG.md)
 
+Phase 4.0では、中心軌跡から相対筆圧・時間・速度を生成し、同じ動作を油性ボールペンとゲルで描画できます。 `python -m plotter.phase40 --text '林の道を歩きます。' --pen oil` で時系列JSONと比較用の画像を出力します。 [Phase 4.0の画像・評価・再現手順](docs/phase4.0.md)
+
 ## 実行
 
 Python 3.11 以上。以下はプロジェクトのルートで実行します。

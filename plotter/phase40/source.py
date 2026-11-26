@@ -1,0 +1,15 @@
+"""Pinned S-Pen capture files and L2 fit/evaluation of their relative pressure."""
+
+REVISION = "119963c715393507f7106cb0eac470cd3b29d1f1"
+DATASET = "https://huggingface.co/datasets/finnbusse/handwriting-test"
+FILES = {
+    "2026-01-19_66446153-d641-4fa1-8a50-37c395e4e0de.jsonl": "ff13703452e95d54f06a6615c8ec9a1cca442d2b50d639b973842a4d55f0d306",
+    "2026-01-19_7cab2557-88f3-4188-9034-2d1f3c8166ac.jsonl": "754dbc79689ba344cd5ff6b2f57e32267d0c525c670ddb7079b96e1a51d1651b",
+    "2026-01-19_7df46fc3-be2c-4983-a442-e17059c166c0.jsonl": "a0080f36635e1d9d09656a57a6ce52176100f9f85c5c7ea9b22fa362a98949df",
+    "2026-01-19_85cac175-a86d-4e16-a9e8-ce1a93170b44.jsonl": "bd0e17a75c61e9e31fa1a3af44d85e68da6723120ed16c46dcaa1fbb1bc92921",
+    "2026-01-19_c042cb3b-2013-46a6-a490-4afa140dbb95.jsonl": "204cbb510598c01437612dda0d49e7501f7a0808e39af16752974fbfe24e8899",
+    "2026-01-19_c07a68af-f290-4941-9e6f-4dd4c7be4a94.jsonl": "8df8a1a9d34bae5bc6e944658314456465e7bfe4e4b9e1eb11e91fd450caa7be",
+    "2026-01-19_da250119-f5a9-4cee-8bad-46ca5bcb8880.jsonl": "57bc98a30fd6399db2c822f8108d6ab5165e2bcc7a57caba95f9985d9ee5d685",
+    "2026-01-19_ebd8e8bb-c291-4549-8974-d50ead951858.jsonl": "b913e75d0255ba3092bf878412a9dac17329615b700c2d9899d2d3a9ec7fd525",
+}
+TEST_SESSIONS = frozenset({"7df46fc3", "da250119"})
