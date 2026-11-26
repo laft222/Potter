@@ -10,7 +10,7 @@
 
 実測の反復から基本字形を選び、共通する筆記習慣と制約付きの軌跡最適化を加えた書体を選択できます。`python -m plotter.mature_hand --text 'ありがとうございました。' --layout cells --output runs/mature-hand/example` で揺らぎなしの画像と順序付きベクトルを出力します。 [20回の反復、手紙、実原稿、認識評価](docs/mature-hand.md)
 
-ひらがなと頻出漢字の基本字形を直接設計し、部品を学習して未設計字へ展開する方式も利用できます。`python -m plotter.designed_hand --text 'いつもお世話になっております。' --output runs/designed-hand/example` で、揺らぎなしの筆順付きSVG・JSONを生成します。 [全文字一覧、連綿、未設計字と文章の比較](docs/designed-hand.md)
+ひらがなと頻出漢字の基本字形を直接設計し、部品を学習して未設計字へ展開する方式も利用できます。`python -m plotter.designed_hand --text 'いつもお世話になっております。' --output runs/designed-hand/example` で、揺らぎなしの筆順付きSVG・JSONを生成します。 [フェーズ報告・全文字一覧・未設計字と文章の比較](docs/designed-hand.md)
 
 従来のコマンドでは、手書き由来の書体とKanjiVGから変位を学び、ひらがな・カタカナを区分三次Bézier曲線として出力します。
 
