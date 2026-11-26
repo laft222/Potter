@@ -1,0 +1,7 @@
+﻿method,char,stroke,score,protected
+drop-detail,話,3,0.5,False
+drop-detail,森,1,0.5,False
+drop-detail,早,3,0.23113,False
+drop-major,話,10,0.94501,True
+drop-major,森,6,0.94976,True
+drop-major,早,2,0.95,True

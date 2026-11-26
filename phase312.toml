@@ -1,0 +1,17 @@
+[shaping]
+style = "fluent"
+# Shorten only isolated interior detail with an authored stroke.
+max_detail_trim = 0.16
+minimum_detail_length = 11.0
+outer_guard = 5.0
+contact_guard = 4.4
+
+[layout]
+parser = "ginza"
+phrase_gap = 3.5
+within_gap = 13.0
+minimum_clearance = 6.8
+line_pitch = 122.0
+
+[experiment]
+output = "runs/phase3.12"
