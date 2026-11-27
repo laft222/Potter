@@ -15,6 +15,8 @@ let info, project, result, selected = null, currentPage = 0;
 let job = null, epoch = 0, alarm, mode = "ink", playing = false;
 let zoom = 1, fitWidth = 0, currentCursor = null;
 let dirty = false;
+let reloadEditor = false, draftModified = false;
+const applied = { undo: [], redo: [] };
 
 function element(name, text, cls) {
   const node = document.createElement(name);
@@ -47,6 +49,7 @@ function cancel(silent=false) {
   const pending = job;
   job = null;
   $("cancel").disabled = true;
+  $("editor-main").inert = false;
   if (pending) request("/api/jobs/"+pending, undefined, "DELETE").catch(() => {});
   if (!silent) message("中止しました。", false, 0);
 }
@@ -79,6 +82,7 @@ function updateText(value) {
   }
   project.occurrences = edits;
   project.text = value;
+  resetAppliedHistory();
   dirty = true;
   selected = null;
   editor.select(null);
@@ -103,6 +107,8 @@ async function run(operation="preview") {
   if (!project || !validSettings()) return;
   cancel(true);
   const stamp = epoch;
+  const preview = operation === "preview";
+  if (preview && reloadEditor) $("editor-main").inert = true;
   $("cancel").disabled = false;
   message(operation === "preview" ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
   try {
@@ -150,6 +156,8 @@ async function run(operation="preview") {
     if (stamp === epoch) {
       $("cancel").disabled = true;
       job = null;
+      $("editor-main").inert = false;
+      if (!preview && reloadEditor) schedule();
     }
   }
 }
@@ -216,36 +224,91 @@ function syncLibrary() {
   for (const [char] of entries) {
     const row = element("div"), button = element("button","削除");
     button.setAttribute("aria-label",`ライブラリから「${char}」を削除`);
-    button.onclick = () => { delete project.library[char]; syncLibrary(); schedule(); };
+    button.disabled = draftModified;
+    button.onclick = () => changeApplied(({library}) => { delete library[char]; });
     row.append(element("b",char),button);
     host.append(row);
   }
   $("export-library").disabled = !entries.length;
 }
 
+function syncAppliedHistory() {
+  $("undo-applied").disabled = draftModified || !applied.undo.length;
+  $("redo-applied").disabled = draftModified || !applied.redo.length;
+  $("import-library").disabled = draftModified;
+  $("library-list").querySelectorAll("button").forEach((button) => {
+    button.disabled = draftModified;
+  });
+}
+
+function resetAppliedHistory() {
+  applied.undo.length = applied.redo.length = 0;
+  syncAppliedHistory();
+}
+
+function glyphState() {
+  return {occurrences:project.occurrences, library:project.library};
+}
+
+function showApplied(state) {
+  Object.assign(project, state);
+  reloadEditor = true;
+  syncLibrary();
+  syncAppliedHistory();
+  run();
+}
+
+function sameEntries(a, b) {
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every((key) =>
+    a[key] === b[key] || JSON.stringify(a[key]) === JSON.stringify(b[key]));
+}
+
+function changeApplied(update) {
+  const before = glyphState();
+  const next = {occurrences:{...before.occurrences},library:{...before.library}};
+  update(next);
+  if (sameEntries(before.occurrences, next.occurrences) &&
+      sameEntries(before.library, next.library)) return;
+  applied.undo.push(before);
+  if (applied.undo.length > 60) applied.undo.shift();
+  applied.redo.length = 0;
+  showApplied(next);
+}
+
+function moveApplied(source, destination) {
+  if (draftModified || !source.length) return;
+  destination.push(glyphState());
+  showApplied(source.pop());
+}
+
+$("undo-applied").onclick = () => moveApplied(applied.undo, applied.redo);
+$("redo-applied").onclick = () => moveApplied(applied.redo, applied.undo);
+
 const editor = glyphEditor({
+  draftChanged(changed) {
+    draftModified = changed;
+    syncAppliedHistory();
+  },
   apply(glyph, edit, scope) {
-    if (scope === "all") {
-      project.library[glyph.character] = edit;
-      for (const [key,row] of Object.entries(project.occurrences)) {
-        if (row.character === glyph.character) delete project.occurrences[key];
+    changeApplied(({library, occurrences}) => {
+      if (scope === "all") {
+        library[glyph.character] = edit;
+        for (const [key,row] of Object.entries(occurrences)) {
+          if (row.character === glyph.character) delete occurrences[key];
+        }
+      } else {
+        occurrences[glyph.index] = {...edit,character:glyph.character};
       }
-    } else {
-      project.occurrences[glyph.index] = {...edit,character:glyph.character};
-    }
-    syncLibrary();
-    schedule();
+    });
   },
   save(glyph, edit) {
-    project.library[glyph.character] = edit;
-    syncLibrary();
-    $("edit-error").textContent = "この文字の修正をライブラリに登録しました。";
-    schedule();
+    changeApplied(({library}) => { library[glyph.character] = edit; });
   },
 });
 
 function selectGlyph(index, edit=true) {
-  if (dirty) return;
+  if (dirty || $("editor-main").inert) return;
   const glyph = result?.document.glyphs.find((g) => g.index === index);
   if (!glyph) return;
   const changed = selected !== index;
@@ -396,9 +459,10 @@ function render(next) {
   warnings();
   if (selected !== null) {
     const glyph = next.document.glyphs.find((g)=>g.index === selected);
-    if (glyph) editor.select(glyph);
+    if (glyph) editor.select(glyph, reloadEditor);
     else { selected = null; editor.select(null); }
   }
+  reloadEditor = false;
   player.set(next);
   resize();
 }
@@ -411,11 +475,13 @@ async function loadFile(input,isLibrary) {
     const raw = JSON.parse(await file.text());
     if (isLibrary) {
       if (raw?.schema !== "potter-studio-library/1" || !raw.glyphs || Array.isArray(raw.glyphs)) throw Error("字形ライブラリを選択してください。");
-      const candidate = {...project,library:{...project.library,...raw.glyphs}};
+      const owner = project, priorLibrary = project.library;
+      const candidate = {...owner,library:{...priorLibrary,...raw.glyphs}};
       const output = await (await request("/api/load",candidate)).json();
-      project.library = output.project.library;
-      syncLibrary();
-      schedule();
+      if (project !== owner) return;
+      if (project.library !== priorLibrary) throw Error("字形ライブラリが変更されました。ファイルを選び直してください。");
+      if (draftModified) throw Error("下書きを適用または取り消してから読み込んでください。");
+      changeApplied((state) => { state.library = output.project.library; });
     } else {
       const output = await (await request("/api/load",raw)).json();
       useProject(output.project);
@@ -433,6 +499,8 @@ function useProject(data) {
   cancel(true);
   project = clone(data);
   dirty = true;
+  reloadEditor = false;
+  resetAppliedHistory();
   currentPage = 0;
   selected = null;
   editor.select(null);

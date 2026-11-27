@@ -1,7 +1,8 @@
 PASS initial workspace and Phase 3.12 + Phase 4.0 preview
 PASS pen/pressure/style settings invalidate only their downstream stages
 PASS timed motion, pause, exact seek, graphs, flight, ordered centerlines
-PASS quality selection, Bézier drag, component transform, edit history, order, join, alternates and glyph library
+PASS quality repair, draft and applied undo/redo, Bézier and stroke editing, all occurrences, alternate and library recovery
 PASS project roundtrip, PNG/SVG/PDF/3×JSON downloads and auxiliary OCR (checked)
 PASS cancelled a long job, generated 6 pages and exported all PDF pages
 PASS invalid input and responsive mobile layout
+PASS project-wide history on a different page and undo/redo of a library import

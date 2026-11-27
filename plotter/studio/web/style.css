@@ -123,6 +123,7 @@ input[type=color] { width: 24px; height: 20px; border: 1px solid var(--line); pa
 #edit-board circle.grip:focus { stroke: #083c2c; stroke-width: 2; outline: none; }
 #edit-board path[data-stroke] { cursor: pointer; }
 #edit-error:not(:empty) { color: #93492f; }
+.applied-edits { border-top: 1px solid var(--line); padding-top: 8px; }
 #library-list { display: grid; gap: 5px; margin: 5px 0; }
 #library-list div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .bottom { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; }

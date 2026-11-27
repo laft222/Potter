@@ -172,9 +172,12 @@
             </div>
             <button id="transform-part" class="wide">部品の変更を適用</button>
           </details>
-          <div class="edit-buttons commit-edit"><button id="undo-edit">取り消す</button><button id="redo-edit">やり直す</button><button id="apply-edit" class="primary">字形を適用</button></div>
+          <div class="edit-buttons commit-edit"><button id="undo-edit">下書きを取り消す</button><button id="redo-edit">下書きをやり直す</button><button id="apply-edit" class="primary">字形を適用</button></div>
           <button id="save-glyph" class="wide">字形をライブラリに登録</button>
           <p id="edit-error" class="note" role="status"></p>
+        </div>
+        <div class="edit-buttons applied-edits" role="group" aria-label="適用済みの字形の履歴">
+          <button id="undo-applied" disabled>適用を取り消す</button><button id="redo-applied" disabled>適用をやり直す</button>
         </div>
         <details class="advanced" id="library"><summary>字形ライブラリ</summary><div id="library-list"></div><button id="export-library" class="wide">ライブラリを保存</button><button id="import-library" class="wide">ライブラリを開く</button></details>
       </section>

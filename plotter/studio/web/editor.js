@@ -15,13 +15,13 @@ function line(a, b) {
   return [a, [0,1].map((i) => a[i]+(b[i]-a[i])/3), [0,1].map((i) => a[i]+(b[i]-a[i])*2/3), b];
 }
 
-export function glyphEditor({ apply, save }) {
+export function glyphEditor({ apply, save, draftChanged }) {
   const board = $("edit-board");
   const strokeMenu = $("edit-stroke");
   const componentMenu = $("edit-component");
   const colors = ["#34715b", "#b17049", "#456a92", "#87568b", "#78834c"];
   let glyph = null, draft = [], which = -1, part = "all", undo = [], redo = [], drag = null;
-  let lastAlt = null;
+  let baseDraft = "";
 
   function strokeLabels() {
     const groupNames = new Map(draft.map((row) => [row.part, row.component || "筆画"]));
@@ -38,6 +38,7 @@ export function glyphEditor({ apply, save }) {
     $("redo-edit").disabled = !redo.length;
     $("add-stroke").disabled = draft.length >= 64;
     $("save-glyph").disabled = !draft.length;
+    draftChanged(JSON.stringify(draft) !== baseDraft);
   }
 
   function draw(focus) {
@@ -203,7 +204,7 @@ export function glyphEditor({ apply, save }) {
   };
 
   function payload() {
-    return {alt: lastAlt || glyph.alt, strokes:clone(draft)};
+    return {alt: glyph.alt, strokes:clone(draft)};
   }
 
   $("apply-alt").onclick = () => {
@@ -217,15 +218,19 @@ export function glyphEditor({ apply, save }) {
     select(selected, force=false) {
       $("editor-main").hidden = !selected;
       $("editor-empty").hidden = Boolean(selected);
-      if (!selected) { glyph = null; return; }
+      if (!selected) {
+        glyph = null;
+        draftChanged(false);
+        return;
+      }
       if (!force && glyph?.index === selected.index && glyph.character === selected.character && selected.source === "edited") {
         glyph = selected;
         $("edit-source").textContent = "編集済み";
         return;
       }
       glyph = selected;
-      lastAlt = glyph.alt;
       draft = glyph.local.map(({cubics,component,part}) => ({cubics:clone(cubics),component,part}));
+      baseDraft = JSON.stringify(draft);
       which = draft.length ? 0 : -1;
       part = "all";
       undo = [];

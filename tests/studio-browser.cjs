@@ -93,12 +93,19 @@ async function main() {
     assert(await byId(page,"page-svg").locator("polyline").count() > 0);
     console.log("PASS timed motion, pause, exact seek, graphs, flight, ordered centerlines");
 
-    const issues = await type(page,"森の近くに住んでいます。\n明日は晴れ🙂 夜は林で待ち合わせます。\nまたお手紙を書きます。");
+    const issues = await type(page,"森の近くに住んでいます。\n明日は晴れ🙂 夜は森で待ち合わせます。\nまたお手紙を書きます。");
     assert(issues.warnings.some((v)=>v.code==="unsupported"));
     await shot(page,"quality");
     const unsupported = byId(page,"warnings").locator('[data-issue="unsupported"]');
     await unsupported.click();
     assert.equal(await byId(page,"edit-char").innerText(),"🙂");
+    await byId(page,"add-stroke").click();
+    const repaired = await result(page,()=>byId(page,"apply-edit").click());
+    assert(!repaired.warnings.some((v)=>v.code==="unsupported"));
+    assert.equal(repaired.document.glyphs.find((g)=>g.character==="🙂").source,"edited");
+    const unsupportedAgain = await result(page,()=>byId(page,"undo-applied").click());
+    assert.equal(unsupportedAgain.track.motion_sha256,issues.track.motion_sha256);
+    assert(unsupportedAgain.warnings.some((v)=>v.code==="unsupported"));
     await page.getByRole("button",{name:/森（1文字目）/}).click();
     const board = byId(page,"edit-board");
     const draft = () => board.locator('[data-stroke="0"]').getAttribute("d");
@@ -136,12 +143,32 @@ async function main() {
     const applied = await result(page,()=>byId(page,"apply-edit").click());
     assert.equal(applied.document.glyphs[0].source,"edited");
     assert.notEqual(applied.track.centerline_sha256,issues.track.centerline_sha256);
-    await result(page,()=>byId(page,"save-glyph").click());
+    assert(await byId(page,"redo-applied").isDisabled());
+    const restored = await result(page,()=>byId(page,"undo-applied").click());
+    assert.equal(restored.track.motion_sha256,issues.track.motion_sha256);
+    assert.equal(await draft(),before);
+    const reapplied = await result(page,()=>byId(page,"redo-applied").click());
+    assert.equal(reapplied.track.motion_sha256,applied.track.motion_sha256);
+    assert.notEqual(await draft(),before);
+    const registered = await result(page,()=>byId(page,"save-glyph").click());
     await byId(page,"edit-alt").selectOption("reference");
+    await byId(page,"edit-scope").selectOption("all");
     const alternate = await result(page,()=>byId(page,"apply-alt").click());
-    assert(alternate.warnings.some((v)=>v.code==="alternative" && v.index===0));
+    assert.deepEqual(alternate.document.glyphs.filter((g)=>g.character==="森").map((g)=>g.alt),["reference","reference"]);
+    assert.equal(alternate.warnings.filter((v)=>v.code==="alternative" && v.character==="森").length,2);
+    const beforeAlternate = await result(page,()=>byId(page,"undo-applied").click());
+    assert.equal(beforeAlternate.track.motion_sha256,registered.track.motion_sha256);
+    await shot(page,"history");
+    const reappliedAlternate = await result(page,()=>byId(page,"redo-applied").click());
+    assert.equal(reappliedAlternate.track.motion_sha256,alternate.track.motion_sha256);
+    await byId(page,"library").locator("summary").click();
+    const removed = await result(page,()=>page.getByRole("button",{name:"ライブラリから「森」を削除"}).click());
+    assert(!removed.warnings.some((v)=>v.code==="alternative" && v.character==="森"));
+    const restoredLibrary = await result(page,()=>byId(page,"undo-applied").click());
+    assert.equal(restoredLibrary.track.motion_sha256,alternate.track.motion_sha256);
+    await byId(page,"library").locator("summary").click();
     await byId(page,"show-ink").click();
-    console.log("PASS quality selection, Bézier drag, component transform, edit history, order, join, alternates and glyph library");
+    console.log("PASS quality repair, draft and applied undo/redo, Bézier and stroke editing, all occurrences, alternate and library recovery");
 
     let ocr = "unavailable";
     if (await byId(page,"ocr").isEnabled()) {
@@ -184,6 +211,7 @@ async function main() {
     const reopened = await result(page,()=>byId(page,"project-file").setInputFiles(paths.project));
     assert.equal(reopened.track.motion_sha256,motion.motion_sha256);
     assert.equal(await byId(page,"text").inputValue(),stored.text);
+    assert(await byId(page,"undo-applied").isDisabled());
     console.log(`PASS project roundtrip, PNG/SVG/PDF/3×JSON downloads and auxiliary OCR (${ocr})`);
 
     await result(page,()=>setting(page,"paper").selectOption("postcard"));

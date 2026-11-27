@@ -6,6 +6,7 @@
     "shots": [
       "editor",
       "exports",
+      "history",
       "mobile",
       "motion",
       "quality",
@@ -21,7 +22,8 @@
       "motion",
       "film"
     ],
-    "errors": []
+    "errors": [],
+    "additional_check": "Applied history across pages; undo/redo after importing a glyph library"
   },
   "python": {
     "studio": {
