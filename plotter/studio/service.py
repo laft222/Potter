@@ -1,0 +1,403 @@
+"""A page pipeline shared by the Studio web server and scripted callers."""
+
+import base64
+import json
+import tomllib
+from collections import OrderedDict
+from hashlib import sha256
+from pathlib import Path
+from threading import Lock
+from typing import ClassVar
+
+import numpy as np
+
+from ..data import Reference
+from ..phase40.ink import film
+from ..phase40.motion import Settings, motion
+from . import export, ocr
+from .layout import FLOW_KEYS, Phase312, paginate, translated
+from .project import PAPERS, SCHEMA, STYLES, TEMPLATES, project
+from .quality import motion_quality, quality
+
+TIME_KEYS = ("pressure", "draw_speed", "air_speed", "sweep", "stop", "hook")
+INK_KEYS = ("pen", "color", "width_mm")
+PAPER_KEYS = ("ruling",)
+
+
+def json_bytes(data):
+    return json.dumps(
+        data, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")
+    ).encode()
+
+
+def fingerprint(data):
+    return sha256(json_bytes(data)).hexdigest()
+
+
+def subset(settings, keys):
+    return {k: settings[k] for k in keys}
+
+
+class Cache:
+    def __init__(self, limit):
+        self.limit = limit
+        self.data = OrderedDict()
+        self.lock = Lock()
+
+    def get(self, key, create):
+        with self.lock:
+            if key in self.data:
+                self.data.move_to_end(key)
+                return self.data[key], True
+        value = create()
+        with self.lock:
+            self.data[key] = value
+            self.data.move_to_end(key)
+            while len(self.data) > self.limit:
+                self.data.popitem(last=False)
+        return value, False
+
+
+def track_stats(track):
+    events = track["events"]
+    length = {"contact": 0.0, "pen_up": 0.0}
+    for row in events:
+        length[row["state"]] += float(
+            np.linalg.norm(np.diff(row["samples"]["xy_mm"], axis=0), axis=1).sum()
+        )
+    return {
+        "seconds": events[-1]["samples"]["t_s"][-1] if events else 0,
+        "draw_mm": round(length["contact"], 2),
+        "air_mm": round(length["pen_up"], 2),
+        "contacts": sum(row["state"] == "contact" for row in events),
+    }
+
+
+def blank_track(document):
+    track = {
+        "schema": "potter-writing-motion/1",
+        "text": document["text"],
+        "direction": document["direction"],
+        "style": document["style"],
+        "centerline_sha256": fingerprint([]),
+        "page_mm_per_unit": 0.1,
+        "frame_units": document["frame_units"],
+        "origin": "top-left; x right, y down",
+        "provenance": {"time_and_kinematics": "empty page"},
+        "events": [],
+    }
+    return {**track, "motion_sha256": fingerprint(track)}
+
+
+class Service:
+    engines: ClassVar = {
+        "document": "studio-layout/1",
+        "motion": "phase4.0",
+        "film": "phase4.0-E",
+    }
+
+    def __init__(self, config, *, engine=None, reference=None):
+        path = Path(config).resolve()
+        with path.open("rb") as f:
+            cfg = tomllib.load(f)
+        self.config = cfg["studio"]
+        self.defaults = cfg["document"]
+        self.ocr_models = path.parent / self.config["ocr_models"]
+        if engine is None:
+            self.reference = Reference(
+                reference or path.parent / self.config["reference"]
+            )
+            engine = Phase312(self.reference)
+        else:
+            self.reference = None
+        self.engine = engine
+        self.layout_cache = Cache(4)
+        self.quality_cache = Cache(14)
+        self.motion_cache = Cache(9)
+        self.film_cache = Cache(12)
+        self.image_cache = Cache(10)
+
+    def close(self):
+        if self.reference is not None:
+            self.reference.close()
+
+    def normalize(self, raw):
+        return project(raw, self.defaults, self.config["max_text"])
+
+    def stamp(self, item):
+        return {
+            **item,
+            "engine": {**self.engines, "shaping": self.engine.version},
+            "sources": [self.engine.provenance],
+            "reproduction_sha256": fingerprint(item),
+        }
+
+    def metadata(self):
+        chosen = TEMPLATES[self.defaults["template"]]
+        default = self.stamp(self.normalize({"text": chosen["text"]}))
+        return {
+            "project": default,
+            "papers": PAPERS,
+            "templates": TEMPLATES,
+            "styles": STYLES,
+            "max_text": self.config["max_text"],
+            "ocr": ocr.available(self.ocr_models),
+            "style_examples": {
+                style: [
+                    s["cubics"]
+                    for s in next(
+                        self.engine.shape_line(
+                            "こ",
+                            self.defaults | {"style": style},
+                            lambda *_: {},
+                            0,
+                            lambda: None,
+                        )
+                    )["strokes"]
+                ]
+                for style in STYLES
+            },
+        }
+
+    def load(self, raw):
+        if not isinstance(raw, dict):
+            raise TypeError("JSONファイルにプロジェクトがありません。")
+        if raw.get("schema") == SCHEMA:
+            result = self.stamp(self.normalize(raw))
+            prior = raw.get("reproduction_sha256")
+            notice = (
+                "エンジン・参照データのバージョンが異なります。"
+                if raw.get("engine")
+                and (
+                    raw["engine"] != result["engine"]
+                    or raw.get("sources") != result["sources"]
+                )
+                else ""
+            )
+            if prior and prior != result["reproduction_sha256"]:
+                notice += " 保存時の設定ハッシュと異なるため再計算します。"
+            return {"project": result, "notice": notice}
+        # Phase 3.11–4.0 centerline documents, optionally wrapped by a CLI.
+        old = raw.get("document", raw)
+        if (
+            not isinstance(old, dict)
+            or not isinstance(old.get("glyphs"), list)
+            or not isinstance(old.get("text"), str)
+        ):
+            raise TypeError(
+                "Studioプロジェクトか、本文付きの旧字形JSONを選択してください。"
+            )
+        text = translated(old["text"])
+        positions = [(i, c) for i, c in enumerate(text) if not c.isspace()]
+        if len(positions) != len(old["glyphs"]) or len(positions) > 512:
+            raise ValueError(
+                "旧字形JSONの本文と筆画の文字数が一致しないか、512字を超えています。"
+            )
+        edits = {}
+        for (index, char), glyph in zip(positions, old["glyphs"], strict=True):
+            if (
+                not isinstance(glyph, dict)
+                or glyph.get("character") != char
+                or not isinstance(glyph.get("strokes"), list)
+            ):
+                raise ValueError("旧字形JSONの文字順を確認してください。")
+            raw_curves = [
+                s.get("cubics") if isinstance(s, dict) else None
+                for s in glyph["strokes"]
+            ]
+            if not raw_curves:
+                continue
+            paths = [np.asarray(c, dtype=float) for c in raw_curves]
+            if any(
+                p.ndim != 3
+                or p.shape[1:] != (4, 2)
+                or not p.size
+                or not np.isfinite(p).all()
+                for p in paths
+            ):
+                raise ValueError("旧字形JSONの曲線形式が不正です。")
+            cloud = np.concatenate(paths).reshape(-1, 2)
+            center = (cloud.min(0) + cloud.max(0)) * 0.5
+            strokes = [
+                {
+                    "cubics": (path - center + 50.0).round(5).tolist(),
+                    "component": original.get("component") or "",
+                    "part": j,
+                }
+                for j, (path, original) in enumerate(
+                    zip(paths, glyph["strokes"], strict=True)
+                )
+            ]
+            edits[str(index)] = {"character": char, "strokes": strokes}
+        cfg = {
+            "direction": old.get("direction", self.defaults["direction"]),
+            "template": "blank",
+            "ruling": "none",
+        }
+        if old.get("style") in STYLES:
+            cfg["style"] = old["style"]
+        item = self.normalize({"text": text, "settings": cfg, "occurrences": edits})
+        return {
+            "project": self.stamp(item),
+            "notice": "旧JSONから文字内の曲線と筆順を取り込みました。用紙座標と筆画間・文字間の接触はStudioで再構成します。",
+        }
+
+    def pages(self, item, check):
+        shape = self.engine.version
+        settings = subset(item["settings"], FLOW_KEYS)
+        data = {key: item[key] for key in ("text", "library", "occurrences")}
+        key = fingerprint([shape, settings, data])
+        return key, self.layout_cache.get(
+            key, lambda: paginate(self.engine, item, check)
+        )
+
+    def inspection(self, item, doc, key, check):
+        cfg = item["settings"]
+        return self.quality_cache.get(
+            (key, cfg["width_mm"]), lambda: quality(doc, cfg, cfg, check)
+        )
+
+    def timed(self, doc, cfg, key, check):
+        motion_keys = tuple(subset(cfg, TIME_KEYS).values())
+
+        def create():
+            if not any(g["strokes"] for g in doc["glyphs"]):
+                return blank_track(doc)
+            limits = Settings(
+                draw_speed_mm_s=cfg["draw_speed"],
+                air_speed_mm_s=cfg["air_speed"],
+                pressure_gain=cfg["pressure"],
+                sweep_gain=cfg["sweep"],
+                stop_gain=cfg["stop"],
+                hook_gain=cfg["hook"],
+            )
+            return motion(doc, limits, check=check)
+
+        return self.motion_cache.get((key, motion_keys), create)
+
+    def deposited(self, track, cfg, check):
+        key = (track["motion_sha256"], *subset(cfg, INK_KEYS).values())
+
+        def create():
+            layer = film(track, cfg["pen"], width_mm=cfg["width_mm"], check=check)
+            color = np.array([int(cfg["color"][i : i + 2], 16) for i in (1, 3, 5)])
+            layer["pigment"] = (-np.log((color + 0.5) / 255.5) / 2.65).round(6).tolist()
+            layer["ink_color"] = cfg["color"]
+            return layer
+
+        return key, self.film_cache.get(key, create)
+
+    def painted(self, item, track, layer, key, dpi, check):
+        papers = subset(item["settings"], PAPER_KEYS)
+        bg = (
+            sha256(item["background"].encode()).hexdigest()
+            if item["background"]
+            else None
+        )
+        return self.image_cache.get(
+            (key, dpi, tuple(papers.values()), bg),
+            lambda: export.print_page(item, track, layer, dpi, check),
+        )
+
+    def run(self, raw, page_index, operation, update, check):
+        item = self.normalize(raw)
+        cfg = item["settings"]
+        if operation == "project":
+            return (
+                json_bytes(self.stamp(item)),
+                "application/json",
+                "plotter-project.json",
+            )
+        update(10, "字形生成と用紙配置")
+        key, (pages, shape_hit) = self.pages(item, check)
+        page_index = min(page_index, len(pages) - 1)
+        doc = pages[page_index]
+        page_key = (key, page_index)
+        file = f"plotter-{page_index + 1:02d}"
+        if operation == "svg":
+            return (
+                export.center_svg(doc, cfg, self.engine.provenance),
+                "image/svg+xml",
+                file + "-center.svg",
+            )
+        if operation == "glyph":
+            return (
+                json_bytes(
+                    {
+                        **doc,
+                        "source": self.engine.provenance,
+                        "mm_per_unit": 0.1,
+                        "pen_sequences": [
+                            [[i, j]]
+                            for i, g in enumerate(doc["glyphs"])
+                            for j in range(len(g["strokes"]))
+                        ],
+                    }
+                ),
+                "application/json",
+                file + "-glyphs.json",
+            )
+        if operation == "pdf":
+            dpi = self.config["export_dpi"]
+
+            def images():
+                for i, page in enumerate(pages):
+                    check()
+                    update(
+                        20 + round(75 * i / len(pages)),
+                        f"印刷ページ {i + 1} / {len(pages)}",
+                    )
+                    track, _ = self.timed(page, cfg, (key, i), check)
+                    ink_key, (layer, _) = self.deposited(track, cfg, check)
+                    yield self.painted(item, track, layer, ink_key, dpi, check)[0]
+
+            return (
+                export.pdf(images(), cfg["width"], cfg["height"]),
+                "application/pdf",
+                "plotter-print.pdf",
+            )
+        update(35, "筆圧・速度と筆順を計算")
+        track, motion_hit = self.timed(doc, cfg, page_key, check)
+        check()
+        if operation == "motion":
+            return json_bytes(track), "application/json", file + "-motion.json"
+        update(60, "筆記具と用紙を描画")
+        ink_key, (layer, film_hit) = self.deposited(track, cfg, check)
+        if operation == "film":
+            return json_bytes(layer), "application/json", file + "-film.json"
+        dpi = self.config[
+            "export_dpi" if operation in {"png", "ocr"} else "preview_dpi"
+        ]
+        image, image_hit = self.painted(item, track, layer, ink_key, dpi, check)
+        if operation == "ocr":
+            update(85, "OCRの補助検査")
+            expected = "".join(g["character"] for g in doc["glyphs"])
+            return ocr.inspect(
+                image, expected, cfg["direction"] == "vertical", self.ocr_models
+            )
+        binary = export.png(image, dpi)
+        if operation == "png":
+            return binary, "image/png", file + ".png"
+        update(88, "字形・位置・運筆の品質検査")
+        warnings, quality_hit = self.inspection(item, doc, page_key, check)
+        warnings = warnings + motion_quality(doc, track)
+        return {
+            "document": doc,
+            "warnings": warnings,
+            "track": track,
+            "film": {"pigment": layer["pigment"], "events": layer["events"]},
+            "summary": track_stats(track),
+            "page": page_index,
+            "count": len(pages),
+            "paper_mm": [cfg["width"], cfg["height"]],
+            "image": "data:image/png;base64,"
+            + base64.b64encode(binary).decode("ascii"),
+            "cache": {
+                "layout": shape_hit,
+                "motion": motion_hit,
+                "film": film_hit,
+                "image": image_hit,
+                "quality": quality_hit,
+            },
+            "modified": fingerprint(item),
+        }

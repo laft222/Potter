@@ -116,7 +116,14 @@ def profile(event, pen, variant, absorption, calibration=None):
 
 
 def film(
-    motion, tool="oil", variant="E", *, width_mm=None, absorption=0.82, calibration=None
+    motion,
+    tool="oil",
+    variant="E",
+    *,
+    width_mm=None,
+    absorption=0.82,
+    calibration=None,
+    check=None,
 ):
     if tool not in PENS or variant not in MODES:
         raise ValueError("Unknown pen or rendering model")
@@ -128,6 +135,8 @@ def film(
     out = []
     total = weighted = 0.0
     for index, event in enumerate(motion["events"]):
+        if check is not None:
+            check()
         if event["state"] != "contact":
             continue
         width, density, spread, grain = profile(
@@ -149,6 +158,8 @@ def film(
         weighted / total
         if total
         else float(np.mean([np.mean(row["width_mm"]) for row in out]))
+        if out
+        else pen.diameter_mm
     )
     multiplier = width_mm / mean if width_mm is not None else 1.0
     for row in out:
@@ -180,7 +191,7 @@ def grain_field(x, y):
     return ((a - np.floor(a)) + (b - np.floor(b))) - 1
 
 
-def raster(motion, film, frame, scale=1.0, *, supersample=2):
+def raster(motion, film, frame, scale=1.0, *, supersample=2, check=None):
     """Sweep a soft anisotropic footprint, union it within a stroke and
     accumulate separate visits as optical depth.
     """
@@ -194,6 +205,8 @@ def raster(motion, film, frame, scale=1.0, *, supersample=2):
     pixels = np.zeros((h * supersample, w * supersample), np.float32)
     start = lo * motion["page_mm_per_unit"]
     for row in film["events"]:
+        if check is not None:
+            check()
         samples = motion["events"][row["event"]]["samples"]
         xy = np.asarray(samples["xy_mm"])
         radius = np.asarray(row["width_mm"]) * mul / 2

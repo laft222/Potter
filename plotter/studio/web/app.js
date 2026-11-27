@@ -1,0 +1,546 @@
+import { glyphEditor } from "./editor.js";
+import { path, svg, timeline } from "./timeline.js";
+
+const $ = (id) => document.getElementById(id);
+const field = (key) => document.querySelector(`[data-setting="${key}"]`);
+const clone = (data) => structuredClone(data);
+const COLORS = ["#235d52", "#537b9a", "#9a6b51", "#64784f"];
+const presets = {
+  steady: {style:"neat",draw_speed:45,air_speed:120,pressure:1.1,width_mm:0.34},
+  swift: {style:"quick",draw_speed:75,air_speed:175,pressure:0.83},
+  fine: {pen:"gel",color:"#1e4168",width_mm:0.27,pressure:0.94},
+};
+
+let info, project, result, selected = null, currentPage = 0;
+let job = null, epoch = 0, alarm, mode = "ink", playing = false;
+let zoom = 1, fitWidth = 0, currentCursor = null;
+let dirty = false;
+
+function element(name, text, cls) {
+  const node = document.createElement(name);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+async function request(url, payload, method) {
+  const opts = payload === undefined ? {method:method || "GET"} : {
+    method:method || "POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload),
+  };
+  const response = await fetch(url, opts);
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || `通信に失敗しました (${response.status})`);
+  }
+  return response;
+}
+
+function message(text, error=false, percent) {
+  $("status").textContent = text;
+  $("status").dataset.error = String(error);
+  if (percent !== undefined) $("progress").value = percent;
+}
+
+function cancel(silent=false) {
+  clearTimeout(alarm);
+  epoch++;
+  const pending = job;
+  job = null;
+  $("cancel").disabled = true;
+  if (pending) request("/api/jobs/"+pending, undefined, "DELETE").catch(() => {});
+  if (!silent) message("中止しました。", false, 0);
+}
+
+function download(data, name) {
+  const url = URL.createObjectURL(data);
+  const link = element("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+function normalizedText(value) {
+  return Array.from(value.replace(/\r\n?/g,"\n").normalize("NFC"));
+}
+
+function updateText(value) {
+  const a = normalizedText(project.text), b = normalizedText(value);
+  let front = 0, back = 0;
+  while (front < Math.min(a.length,b.length) && a[front] === b[front]) front++;
+  while (front+back < Math.min(a.length,b.length) && a[a.length-back-1] === b[b.length-back-1]) back++;
+  const edits = {};
+  for (const [raw, edit] of Object.entries(project.occurrences)) {
+    const i = Number(raw);
+    if (i < front) edits[i] = edit;
+    else if (i >= a.length-back) edits[i + b.length-a.length] = edit;
+  }
+  project.occurrences = edits;
+  project.text = value;
+  dirty = true;
+  selected = null;
+  editor.select(null);
+  currentPage = 0;
+  $("text-count").textContent = `${b.length} / ${info.max_text} 文字`;
+  message("本文を変更しました。生成で用紙を更新します。", false, 0);
+  cancel(true);
+  $("page-svg").querySelectorAll(".target").forEach((v) => v.setAttribute("pointer-events","none"));
+  $("warnings").querySelectorAll("button").forEach((v) => { v.disabled = true; });
+}
+
+function validSettings() {
+  const invalid = [...document.querySelectorAll("[data-setting]")].find((node) =>
+    node.type === "number" && !node.closest("[hidden]") && (!node.checkValidity() || node.value === ""));
+  if (!invalid) return true;
+  invalid.reportValidity();
+  message("数値の範囲を確認してください。", true, 0);
+  return false;
+}
+
+async function run(operation="preview") {
+  if (!project || !validSettings()) return;
+  cancel(true);
+  const stamp = epoch;
+  $("cancel").disabled = false;
+  message(operation === "preview" ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
+  try {
+    const res = await request("/api/jobs", {project,operation,page:currentPage});
+    const {id} = await res.json();
+    if (stamp !== epoch) {
+      await request("/api/jobs/"+id, undefined, "DELETE");
+      return;
+    }
+    job = id;
+    while (stamp === epoch) {
+      const status = await (await request("/api/jobs/"+id)).json();
+      if (stamp !== epoch) return;
+      if (status.state === "error") throw new Error(status.error);
+      if (status.state === "cancelled") { message(status.stage,false,0); return; }
+      message(status.stage,false,status.percent);
+      if (status.state === "done") {
+        const file = await request("/api/jobs/"+id+"/result");
+        if (operation === "preview") {
+          const next = await file.json();
+          if (stamp !== epoch) return;
+          render(next);
+          message(`${next.count}ページ · 生成完了`,false,100);
+        } else if (operation === "ocr") {
+          const reading = await file.json();
+          if (stamp !== epoch) return;
+          $("ocr-status").textContent = `${reading.recognizer} · 文字誤り率 ${(reading.cer*100).toFixed(1)}％（補助指標）`;
+          $("ocr-output").textContent = reading.text || "認識した文字はありません。";
+          $("ocr-output").hidden = false;
+          message("OCRの補助検査が完了しました。", false, 100);
+        } else {
+          const data = await file.blob();
+          if (stamp !== epoch) return;
+          const name = /filename="([^"]+)"/.exec(file.headers.get("Content-Disposition") || "")?.[1] || "plotter";
+          download(data,name);
+          message("書き出しました。",false,100);
+        }
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 170));
+    }
+  } catch (error) {
+    if (stamp === epoch) message(error.message,true,0);
+  } finally {
+    if (stamp === epoch) {
+      $("cancel").disabled = true;
+      job = null;
+    }
+  }
+}
+
+function schedule(reset=false) {
+  if (reset) currentPage = 0;
+  clearTimeout(alarm);
+  alarm = setTimeout(() => run(), 230);
+}
+
+function displayValue(input) {
+  const target = document.querySelector(`[data-value="${input.dataset.setting}"]`);
+  if (!target) return;
+  const cfg = project.settings;
+  target.textContent = ({
+    width_mm: `${Number(cfg.width_mm).toFixed(2)} mm`,
+    pressure: `${Number(cfg.pressure).toFixed(2)}×`,
+    draw_speed: `${cfg.draw_speed} mm/s`,
+  })[input.dataset.setting];
+}
+
+function reflect() {
+  const cfg = project.settings;
+  document.querySelectorAll("[data-setting]").forEach((node) => {
+    node.value = cfg[node.dataset.setting];
+    displayValue(node);
+  });
+  document.querySelectorAll("[data-style]").forEach((node) => node.setAttribute("aria-pressed",String(node.dataset.style === cfg.style)));
+  $("custom-size").hidden = cfg.paper !== "custom";
+  $("clear-background").disabled = !project.background;
+  $("text").value = project.text;
+  $("text-count").textContent = `${normalizedText(project.text).length} / ${info.max_text} 文字`;
+  syncLibrary();
+}
+
+function updateSetting(event, done) {
+  const node = event.target, key = node.dataset.setting;
+  if (!key || key === "template") return;
+  if (node.type === "number" && (!node.checkValidity() || node.value === "")) return;
+  project.settings[key] = ["number", "range"].includes(node.type) ? node.valueAsNumber : node.value;
+  displayValue(node);
+  if (key === "paper") {
+    const size = info.papers[node.value];
+    if (size) [project.settings.width,project.settings.height] = size;
+    reflect();
+  }
+  if (done) schedule(["paper","width","height","direction"].includes(key));
+}
+
+function openTab(name) {
+  for (const button of document.querySelectorAll("[data-tab]")) {
+    const on = button.dataset.tab === name;
+    button.setAttribute("aria-pressed",String(on));
+    $(button.dataset.tab).hidden = !on;
+  }
+  resize();
+}
+
+function syncLibrary() {
+  const entries = Object.entries(project.library);
+  const host = $("library-list");
+  host.replaceChildren();
+  if (!entries.length) host.append(element("p","登録済みの字形はありません。","note"));
+  for (const [char] of entries) {
+    const row = element("div"), button = element("button","削除");
+    button.setAttribute("aria-label",`ライブラリから「${char}」を削除`);
+    button.onclick = () => { delete project.library[char]; syncLibrary(); schedule(); };
+    row.append(element("b",char),button);
+    host.append(row);
+  }
+  $("export-library").disabled = !entries.length;
+}
+
+const editor = glyphEditor({
+  apply(glyph, edit, scope) {
+    if (scope === "all") {
+      project.library[glyph.character] = edit;
+      for (const [key,row] of Object.entries(project.occurrences)) {
+        if (row.character === glyph.character) delete project.occurrences[key];
+      }
+    } else {
+      project.occurrences[glyph.index] = {...edit,character:glyph.character};
+    }
+    syncLibrary();
+    schedule();
+  },
+  save(glyph, edit) {
+    project.library[glyph.character] = edit;
+    syncLibrary();
+    $("edit-error").textContent = "この文字の修正をライブラリに登録しました。";
+    schedule();
+  },
+});
+
+function selectGlyph(index, edit=true) {
+  if (dirty) return;
+  const glyph = result?.document.glyphs.find((g) => g.index === index);
+  if (!glyph) return;
+  const changed = selected !== index;
+  selected = index;
+  editor.select(glyph, changed);
+  if (edit) openTab("editor-settings");
+  overlay();
+}
+
+function cursorDraw(value) {
+  currentCursor = value;
+  const container = $("page-svg").querySelector(".cursor");
+  if (!container) return;
+  container.replaceChildren();
+  if (!value || (value.state === "pen_up" && !$("show-air").checked)) return;
+  const [x,y] = value.xy;
+  const fill = value.state === "pen_up" ? "#a5674e" : "#245e4c";
+  if (value.air?.length) container.append(svg("polyline", {points:value.air.map((p)=>p.join(",")).join(" "),stroke:fill,fill:"none","stroke-width":.23,"stroke-dasharray":"1 .7"}));
+  container.append(svg("circle",{cx:x,cy:y,r:1.10,fill:"#fff",stroke:fill,"stroke-width":.30}));
+  container.append(svg("path",{d:"M0 -.68L2.25 0L0 .68Z",fill,transform:`translate(${x} ${y}) rotate(${value.heading})`}));
+}
+
+function overlay() {
+  const page = $("page-svg");
+  page.replaceChildren();
+  if (!result) return;
+  const [w,h] = result.paper_mm;
+  page.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  const normals = svg("g",{"pointer-events":"none",fill:"none","stroke-linecap":"round"});
+  if (mode === "path" && !playing) {
+    if ($("show-air").checked) {
+      const air = result.track.events.filter((e) => e.state === "pen_up");
+      for (const e of air) normals.append(svg("polyline",{
+        points:e.samples.xy_mm.filter((_,i)=>i%4===0 || i===e.samples.xy_mm.length-1).map((p)=>p.join(",")).join(" "),
+        stroke:"#b4846b","stroke-width":.19,"stroke-dasharray":"0.85 0.7",opacity:.66,
+      }));
+    }
+    normals.append(svg("rect",{x:project.settings.left,y:project.settings.top,width:w-project.settings.right-project.settings.left,
+      height:h-project.settings.top-project.settings.bottom,stroke:"#97a792","stroke-width":.12,"stroke-dasharray":"2 1"}));
+    for (const glyph of result.document.glyphs) {
+      for (const stroke of glyph.strokes) {
+        const curves = stroke.cubics.map((c) => c.map((p)=>p.map((n)=>n/10)));
+        normals.append(svg("path",{d:path(curves),stroke:COLORS[glyph.index % COLORS.length],"stroke-width":.24}));
+      }
+    }
+  }
+  if ($("show-order").checked && !playing) {
+    for (const g of result.document.glyphs) {
+      if (selected !== null && selected !== g.index) continue;
+      for (const stroke of g.strokes) {
+        const first = stroke.cubics[0][0].map((n)=>n/10);
+        const last = stroke.cubics.at(-1)[3].map((n)=>n/10);
+        const second = stroke.cubics[0][1].map((n)=>n/10);
+        const angle = Math.atan2(second[1]-first[1],second[0]-first[0])*180/Math.PI;
+        normals.append(svg("circle",{cx:first[0],cy:first[1],r:.4,fill:"#278163"}),
+          svg("circle",{cx:last[0],cy:last[1],r:.42,stroke:"#b36347","stroke-width":.24,fill:"#fff"}),
+          svg("path",{d:"M .5 -.2L1.4 0L.5 .2Z",fill:"#278163",transform:`translate(${first.join(" ")}) rotate(${angle})`}),
+          svg("text",{x:first[0]-.42,y:first[1]-.7,fill:"#246150","font-size":1.1},stroke.order));
+      }
+    }
+  }
+  page.append(normals);
+  const hits = new Set(result.warnings.filter((row) => row.severity !== "notice").map((row) => row.index));
+  for (const g of result.document.glyphs) {
+    const [x,y,a,b] = g.box_mm;
+    const dx = Math.max(1.1,(a-x))/2, dy = Math.max(1.1,(b-y))/2;
+    const target = svg("rect",{
+      x:(x+a)/2-dx-.18,y:(y+b)/2-dy-.18,width:dx*2+.36,height:dy*2+.36,rx:.35,
+      "data-index":g.index, tabindex:0,role:"button","aria-label":`${g.character}（${g.index+1}文字目）`,
+      class:`target${hits.has(g.index) ? " problem" : ""}${selected === g.index ? " selected" : ""}`,
+    });
+    target.addEventListener("click", () => selectGlyph(g.index));
+    target.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectGlyph(g.index); }
+    });
+    page.append(target);
+  }
+  page.append(svg("g",{class:"cursor","pointer-events":"none"}));
+  cursorDraw(currentCursor);
+}
+
+function stageView(isPlaying) {
+  playing = isPlaying;
+  $("ink").hidden = !result || mode !== "ink" || playing;
+  $("animation").hidden = !playing;
+  $("show-ink").setAttribute("aria-pressed", String(mode === "ink"));
+  $("show-path").setAttribute("aria-pressed", String(mode === "path"));
+  overlay();
+}
+
+const player = timeline({cursor:cursorDraw,view:stageView});
+
+function resize() {
+  if (!result) return;
+  const [w,h] = result.paper_mm;
+  const stage = $("stage");
+  const inset = parseFloat(getComputedStyle(stage).paddingLeft)*2;
+  fitWidth = Math.min(stage.clientWidth-inset-4, (stage.clientHeight-inset-4)*w/h);
+  const paper = $("paper");
+  if (zoom === "actual") {
+    paper.style.width = `calc(${w}mm + 2px)`;
+    paper.style.height = `calc(${h}mm + 2px)`;
+  } else {
+    const f = Math.max(30, fitWidth)*zoom;
+    paper.style.width = f + "px";
+    paper.style.height = f*h/w + "px";
+  }
+}
+
+function warnings() {
+  const host = $("warnings");
+  const severity = {error:0,warning:1,notice:2};
+  const rows = [...result.warnings].sort((a,b) => severity[a.severity]-severity[b.severity] || a.index-b.index);
+  const critical = rows.filter((w)=>w.severity!=="notice").length;
+  host.replaceChildren();
+  const count = $("warning-count");
+  count.textContent = `${critical}件の警告`;
+  count.classList.toggle("problem", Boolean(critical));
+  $("quality-state").textContent = rows.length
+    ? `このページ · 補完・代替などの情報 ${rows.length-critical}件`
+    : "このページに検出された項目はありません。";
+  for (const row of rows) {
+    const box = element("li");
+    const button = element("button", null, row.severity);
+    button.dataset.issue = row.code;
+    button.append(element("b",row.character),element("span",row.message));
+    button.addEventListener("click",() => selectGlyph(row.index));
+    box.append(button);
+    host.append(box);
+  }
+}
+
+function render(next) {
+  result = next;
+  dirty = false;
+  $("ocr-output").hidden = true;
+  $("ocr").disabled = !info.ocr || !next.document.glyphs.length;
+  $("ocr-status").textContent = info.ocr ? "OCRでは筆画の形状や構造を判定できません。" : "Tesseractと日本語データが必要です。起動手順を参照してください。";
+  currentPage = next.page;
+  $("ink").src = next.image;
+  $("empty-paper").hidden = true;
+  $("pages").textContent = `${next.page+1} / ${next.count}`;
+  $("previous").disabled = next.page === 0;
+  $("next").disabled = next.page+1 === next.count;
+  const [w,h] = next.paper_mm;
+  const label = {letter:"便箋",postcard:"はがき",custom:"任意寸法"}[project.settings.paper] || project.settings.paper;
+  $("paper-info").textContent = `${label} · ${w} × ${h} mm · ${project.settings.direction === "vertical" ? "縦書き" : "横書き"}`;
+  warnings();
+  if (selected !== null) {
+    const glyph = next.document.glyphs.find((g)=>g.index === selected);
+    if (glyph) editor.select(glyph);
+    else { selected = null; editor.select(null); }
+  }
+  player.set(next);
+  resize();
+}
+
+async function loadFile(input,isLibrary) {
+  const file = input.files[0];
+  if (!file || !info) return;
+  try {
+    if (file.size > 8_000_000) throw Error("JSONファイルの上限は8 MBです。");
+    const raw = JSON.parse(await file.text());
+    if (isLibrary) {
+      if (raw?.schema !== "potter-studio-library/1" || !raw.glyphs || Array.isArray(raw.glyphs)) throw Error("字形ライブラリを選択してください。");
+      const candidate = {...project,library:{...project.library,...raw.glyphs}};
+      const output = await (await request("/api/load",candidate)).json();
+      project.library = output.project.library;
+      syncLibrary();
+      schedule();
+    } else {
+      const output = await (await request("/api/load",raw)).json();
+      useProject(output.project);
+      await run();
+      if (output.notice) message(output.notice);
+    }
+  } catch (error) {
+    message(error.message,true,0);
+  } finally {
+    input.value = "";
+  }
+}
+
+function useProject(data) {
+  cancel(true);
+  project = clone(data);
+  dirty = true;
+  currentPage = 0;
+  selected = null;
+  editor.select(null);
+  reflect();
+}
+
+function closeMenus() { document.querySelectorAll(".menu[open]").forEach((node)=>{node.open=false;}); }
+
+document.addEventListener("click",(event)=>{
+  if (!event.target.closest(".menu")) closeMenus();
+});
+for (const button of document.querySelectorAll("button[data-export]")) {
+  button.onclick = () => { closeMenus(); run(button.dataset.export); };
+}
+$("new-project").onclick = () => {
+  closeMenus();
+  if (!info) return;
+  useProject({...info.project,text:"",settings:{...info.project.settings,template:"blank"}});
+  run();
+  $("text").focus();
+};
+$("open-project").onclick = () => { closeMenus(); $("project-file").click(); };
+$("project-file").onchange = (e) => loadFile(e.target,false);
+$("library-file").onchange = (e) => loadFile(e.target,true);
+$("import-library").onclick = () => $("library-file").click();
+$("export-library").onclick = () => download(new Blob([JSON.stringify({schema:"potter-studio-library/1",glyphs:project.library},null,2)],{type:"application/json"}),"plotter-library.json");
+$("generate").onclick = () => run();
+$("ocr").onclick = () => run("ocr");
+$("cancel").onclick = () => cancel();
+$("text").oninput = (e) => { if (info) updateText(e.target.value); };
+$("text").onkeydown = (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); run(); }
+};
+$("template").onchange = (e) => {
+  const id = e.target.value;
+  const template = info.templates[id];
+  const next = template || {text:"",paper:project.settings.paper,style:project.settings.style};
+  const [width,height] = info.papers[next.paper] || [project.settings.width,project.settings.height];
+  const settings = {...project.settings,template:id,paper:next.paper,style:next.style,width,height};
+  useProject({...project,text:next.text,settings,occurrences:{}});
+
+  run();
+};
+$("preset").onchange = (e) => {
+  const key = e.target.value;
+  if (key === "reset") {
+    const keys = ["pen","color","width_mm","pressure","draw_speed","air_speed","sweep","stop","hook"];
+    for (const name of keys) project.settings[name]=info.project.settings[name];
+  } else Object.assign(project.settings,presets[key] || {});
+  reflect();
+  schedule();
+};
+$("background").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 2_000_000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) {
+    message("背景画像は2MB以下のPNG・JPEG・WebPを選んでください。",true,0);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => { project.background=reader.result; reflect(); schedule(); };
+  reader.readAsDataURL(file);
+  e.target.value="";
+};
+$("clear-background").onclick = () => { project.background=null; reflect(); schedule(); };
+document.querySelectorAll("[data-setting]").forEach((node)=>{
+  if (node.id === "template") return;
+  node.addEventListener("change",(e)=>{ if(info) updateSetting(e,true); });
+  if (node.type === "range") node.addEventListener("input",(e)=>{if(info) updateSetting(e,false);});
+});
+document.querySelectorAll("[data-style]").forEach((node)=> {
+  node.onclick=()=>{ if (!info) return; project.settings.style=node.dataset.style; reflect(); schedule(); };
+});
+document.querySelectorAll("[data-tab]").forEach((node)=> { node.onclick=()=>openTab(node.dataset.tab); });
+$("previous").onclick = () => { if(currentPage>0) { currentPage--; run(); } };
+$("next").onclick = () => { if(result && currentPage+1<result.count) { currentPage++; run(); } };
+$("zoom-fit").onclick = () => { zoom=1; resize(); };
+$("zoom-out").onclick = () => { if(result) zoom=Math.max(.4, (zoom==="actual" ? result.paper_mm[0]*96/25.4/fitWidth : zoom)/1.25); resize(); };
+$("zoom-in").onclick = () => { if(result) zoom=Math.min(4, (zoom==="actual" ? result.paper_mm[0]*96/25.4/fitWidth : zoom)*1.25); resize(); };
+$("zoom-actual").onclick = () => { zoom="actual"; resize(); };
+$("show-ink").onclick = () => { mode="ink"; player.stop(); };
+$("show-path").onclick = () => { mode="path"; player.stop(); };
+$("show-order").onchange = overlay;
+$("show-air").onchange = overlay;
+new ResizeObserver(resize).observe($("stage"));
+
+async function boot() {
+  $("generate").disabled = true;
+  try {
+    info = await (await request("/api/info")).json();
+    project = clone(info.project);
+    const template = $("template");
+    for (const [id, spec] of Object.entries(info.templates)) {
+      const option = element("option",spec.name);
+      option.value = id;
+      template.append(option);
+    }
+    const empty = element("option","白紙");
+    empty.value = "blank";
+    template.append(empty);
+    for (const node of document.querySelectorAll("[data-style]")) {
+      const mark = svg("svg",{viewBox:"5 8 90 82","aria-hidden":true});
+      for (const curves of info.style_examples[node.dataset.style]) mark.append(svg("path",{d:path(curves),fill:"none",stroke:"currentColor","stroke-width":4,"stroke-linecap":"round"}));
+      node.querySelector(".style-glyph").append(mark);
+    }
+    reflect();
+    $("generate").disabled = false;
+    await run();
+  } catch (error) { message(error.message,true,0); }
+}
+boot();

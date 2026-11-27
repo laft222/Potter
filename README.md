@@ -18,6 +18,18 @@ Phase 3.12では、書体ごとの筆画構成、漢字部品の役割、GiNZA�
 
 Phase 4.0では、中心軌跡から相対筆圧・時間・速度を生成し、同じ動作を油性ボールペンとゲルで描画できます。 `python -m plotter.phase40 --text '林の道を歩きます。' --pen oil` で時系列JSONと比較用の画像を出力します。 [Phase 4.0の画像・評価・再現手順](docs/phase4.0.md)
 
+## Plotter Studio
+
+日本語の文章を用紙に配置し、字形の修正と筆記再生を行い、実寸PDFや時間付きの筆記データに書き出せます。旧来の監査GUIはResearch Labとして引き続き利用できます。 [Studioの画面と検証](docs/phase5.0.md) · [Research Lab](docs/phase2.2.md)
+
+```sh
+python -m pip install -e .
+plotter-studio prepare
+plotter-studio serve
+```
+
+起動したマシンのブラウザで `http://127.0.0.1:3000/` を開きます。Studioの起動にはKanjiVGとPython依存パッケージだけが必要です。
+
 ## 実行
 
 Python 3.11 以上。以下はプロジェクトのルートで実行します。

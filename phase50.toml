@@ -1,0 +1,42 @@
+[studio]
+reference = "data/kanjivg.zip"
+ocr_models = "data/studio-ocr"
+default_port = 3000
+max_text = 6000
+preview_dpi = 109
+export_dpi = 180
+workers = 2
+
+[document]
+template = "letter"
+paper = "A5"
+width = 148
+height = 210
+direction = "horizontal"
+size = 9
+top = 20
+right = 17
+bottom = 20
+left = 17
+letter_gap = 1.15
+line_gap = 4.2
+phrase_gap = 0.35
+ruling = "lines"
+parser = "light"
+style = "fluent"
+neatness = 1
+slant = 0
+simplification = 0.16
+variation = 0
+kanji_scale = 1
+kana_scale = 1
+seed = 40
+pen = "oil"
+color = "#242a29"
+width_mm = 0.34
+pressure = 1
+draw_speed = 57
+air_speed = 145
+sweep = 1
+stop = 1
+hook = 1

@@ -23,6 +23,10 @@ class Settings:
     tangent_accel_mm_s2: float = 1250.0
     normal_accel_mm_s2: float = 920.0
     pressure_response_s: float = 0.021
+    pressure_gain: float = 1.0
+    sweep_gain: float = 1.0
+    stop_gain: float = 1.0
+    hook_gain: float = 1.0
 
     def __post_init__(self):
         if not all(np.isfinite(v) and v > 0 for v in vars(self).values()):
@@ -74,7 +78,12 @@ def pace(progress, distance, k, corner, gesture, settings, cadence, neighbor):
         demand += (
             base
             * (0.50 if end == "sweep" else 0.28)
+            * (settings.sweep_gain if end == "sweep" else settings.hook_gain)
             * smoothstep((progress - 0.57) / 0.20)
+        )
+    if end == "stop" and settings.stop_gain != 1:
+        demand *= 1 / (
+            1 + (settings.stop_gain - 1) * 0.50 * smoothstep((progress - 0.68) / 0.26)
         )
     if end == "dot":
         demand *= 0.75
@@ -133,7 +142,7 @@ def pressure_trace(prior, q, k, speed, t, light, settings, coefficients):
         gain = -np.expm1(-dt / settings.pressure_response_s)
         filtered[j] = filtered[j - 1] + gain * (goal[j] - filtered[j - 1])
     envelope = smoothstep(t / 0.018) * smoothstep((t[-1] - t) / 0.020)
-    return np.clip(filtered * envelope, 0, 0.95)
+    return np.clip(filtered * envelope * settings.pressure_gain, 0, 0.95)
 
 
 def angles(tangent, touching, k):
@@ -213,7 +222,14 @@ def contact_event(
 ):
     if np.ptp(curves.reshape(-1, 2), axis=0).max() <= 1e-7:
         t = np.linspace(0, 0.104 / cadence, 13)
-        p = 0.49 * smoothstep(t / 0.041) * smoothstep((t[-1] - t) / 0.037)
+        p = np.clip(
+            0.49
+            * smoothstep(t / 0.041)
+            * smoothstep((t[-1] - t) / 0.037)
+            * settings.pressure_gain,
+            0,
+            0.95,
+        )
         xy = np.repeat(curves[:1, 0], len(t), axis=0)
         zero = np.zeros_like(xy)
         direction = np.repeat([[1.0, 0.0]], len(t), axis=0)
@@ -294,7 +310,7 @@ def contact_event(
     )
 
 
-def motion(document, settings=Settings(), fit=None):
+def motion(document, settings=Settings(), fit=None, *, check=None):
     from ..natural_hand.render import bounds
 
     coeff = (
@@ -305,6 +321,8 @@ def motion(document, settings=Settings(), fit=None):
     previous = None
     cadence = {"quick": 1.24, "neat": 0.86}.get(document.get("style"), 1.0)
     for refs in contacts(document):
+        if check is not None:
+            check()
         strokes = [document["glyphs"][i]["strokes"][j] for i, j in refs]
         pieces = [
             np.asarray(s["cubics"], dtype=float) * settings.mm_per_unit for s in strokes
@@ -348,7 +366,9 @@ def motion(document, settings=Settings(), fit=None):
         "style": document.get("style"),
         "direction": document.get("direction", "horizontal"),
         "page_mm_per_unit": settings.mm_per_unit,
-        "frame_units": np.asarray(bounds(document)).tolist(),
+        "frame_units": document["frame_units"]
+        if "frame_units" in document
+        else np.asarray(bounds(document)).tolist(),
         "origin": "input page; x right, y down",
         "contact_semantics": "adjacent events share the boundary time and position",
         "provenance": {

@@ -1,0 +1,77 @@
+{
+  "browser": {
+    "checks": 7,
+    "ocr": "checked",
+    "pages": 6,
+    "shots": [
+      "editor",
+      "exports",
+      "mobile",
+      "motion",
+      "quality",
+      "vertical",
+      "workspace"
+    ],
+    "downloads": [
+      "project",
+      "png",
+      "svg",
+      "pdf",
+      "glyph",
+      "motion",
+      "film"
+    ],
+    "errors": []
+  },
+  "python": {
+    "studio": {
+      "passed": 8,
+      "ocr": "checked"
+    },
+    "phase4.0": {
+      "passed": 8,
+      "published_motion_exactly_reproduced": true
+    },
+    "full_suite": {
+      "ran": 169,
+      "skipped": 19,
+      "errors": 2,
+      "missing": "runs/phase2/models/klee.json.gz",
+      "affected": [
+        "Phase23Tests.test_nested_training_never_uses_query_character_or_kana_family",
+        "test_phase29.TransferTests.setUpClass"
+      ]
+    }
+  },
+  "install": "Wheel tested in a directory with only phase50.toml and KanjiVG; OCR not installed there",
+  "pdf_checked": {
+    "letter_example": {
+      "pages": 1,
+      "paper_mm": [
+        180,
+        250
+      ]
+    },
+    "multipage_example": {
+      "pages": 6,
+      "paper_mm": [
+        100,
+        148
+      ]
+    }
+  },
+  "timing_observations": {
+    "unit": "seconds",
+    "includes_png_encoding": true,
+    "concurrent_test_load": true,
+    "short_30_code_points": {
+      "first": 4.038,
+      "cached": 0.074
+    },
+    "long_4884_code_points_21_pages": {
+      "first": 20.183,
+      "next_not_painted_previously": 14.047
+    }
+  },
+  "browser_version": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+}

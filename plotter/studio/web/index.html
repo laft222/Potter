@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Plotter Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Plotter Studio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l2-6L16 4l4 4-9 9-6 2zm2-6l4 4m3-11 4 4M6 21h13"/></svg></span>
+      <span>Plotter <b>Studio</b><small>手書き文書をつくる</small></span>
+    </a>
+    <div class="top-actions">
+      <details class="menu" id="project-menu"><summary>プロジェクト <span aria-hidden="true">⌄</span></summary><div class="drop">
+        <button id="new-project">新規作成</button><button id="open-project">ファイルを開く</button>
+        <button data-export="project">プロジェクトを保存</button>
+      </div></details>
+      <details class="menu export-menu"><summary class="primary">書き出し <span aria-hidden="true">↗</span></summary><div class="drop">
+        <button data-export="png">PNG <small>現在のページ</small></button>
+        <button data-export="pdf">実寸PDF <small>全ページ</small></button>
+        <button data-export="svg">中心軌跡SVG</button>
+        <button data-export="glyph">字形JSON</button>
+        <button data-export="motion">Motion JSON</button>
+        <button data-export="film">Film JSON</button>
+        <button data-export="project">プロジェクトファイル</button>
+      </div></details>
+    </div>
+  </header>
+
+  <main class="workspace" aria-label="文書ワークスペース">
+    <aside class="document panel">
+      <div class="panel-head"><div><h1>文章</h1></div><span class="section-icon" aria-hidden="true">文</span></div>
+      <label class="field template">テンプレート<select id="template" data-setting="template"></select></label>
+      <div class="textarea-wrap">
+        <label for="text">本文</label><textarea id="text" spellcheck="false" aria-describedby="text-count"></textarea>
+        <small id="text-count">0 文字</small>
+      </div>
+      <div class="generate-row">
+        <button id="generate" class="primary">用紙に生成 <span aria-hidden="true">↗</span></button>
+        <button id="cancel" class="plain" disabled>中止</button>
+      </div>
+      <div class="job-status"><progress id="progress" max="100" value="0" aria-label="生成の進捗"></progress><p id="status" role="status" aria-live="polite">エンジンを準備中</p></div>
+      <div class="aside-foot"><span class="status-dot"></span><span>Phase 3.12 字形<br>Phase 4.0 運筆・描画</span></div>
+    </aside>
+
+    <section class="preview panel" aria-label="用紙プレビュー">
+      <div class="preview-head">
+        <div><h2>用紙プレビュー</h2></div>
+        <div class="switch" aria-label="プレビュー表示">
+          <button id="show-ink" type="button" aria-pressed="true">完成</button>
+          <button id="show-path" type="button" aria-pressed="false">中心軌跡</button>
+        </div>
+      </div>
+      <div class="paper-info"><span class="paper-icon" aria-hidden="true">▤</span><span id="paper-info">A5 <span>·</span> 横書き</span></div>
+      <div class="stage" id="stage">
+        <div class="paper" id="paper" aria-label="生成したページ">
+          <img id="ink" alt="生成した手書き文書" hidden>
+          <canvas id="animation" hidden aria-label="筆記再生"></canvas>
+          <svg id="page-svg" role="group" aria-label="中心軌跡と文字の選択"></svg>
+          <div id="empty-paper">文章を生成すると、ここに表示されます。</div>
+        </div>
+      </div>
+      <div class="preview-tools">
+        <div class="page-tools">
+          <button id="previous" disabled aria-label="前のページ">‹</button>
+          <span id="pages">1 / 1</span>
+          <button id="next" disabled aria-label="次のページ">›</button>
+        </div>
+        <div class="zoom-tools">
+          <button id="zoom-out" aria-label="縮小">−</button>
+          <button id="zoom-fit" title="ウィンドウに合わせる">合わせる</button>
+          <button id="zoom-in" aria-label="拡大">＋</button>
+          <button id="zoom-actual" title="CSSのmm単位。印刷はPDFで確認">実寸</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector panel">
+      <div class="panel-head"><div><h2>設定</h2></div><span class="section-icon" aria-hidden="true">≋</span></div>
+      <div class="tabs" aria-label="設定パネル">
+        <button data-tab="paper-settings" aria-pressed="false">用紙</button><button data-tab="pen-settings" aria-pressed="true">書体・筆記</button><button data-tab="editor-settings" aria-pressed="false">字形編集</button>
+      </div>
+      <section class="settings" id="paper-settings" hidden>
+        <h3>用紙と字配り</h3>
+        <div class="pair">
+          <label class="field">用紙<select data-setting="paper"><option value="A4">A4</option><option value="A5">A5</option><option value="letter">便箋</option><option value="postcard">はがき</option><option value="custom">任意寸法</option></select></label>
+          <label class="field">方向<select data-setting="direction"><option value="horizontal">横書き</option><option value="vertical">縦書き</option></select></label>
+        </div>
+        <div class="pair" id="custom-size" hidden>
+          <label class="field">幅 mm<input data-setting="width" type="number" min="60" max="420" step="0.5"></label>
+          <label class="field">高さ mm<input data-setting="height" type="number" min="60" max="420" step="0.5"></label>
+        </div>
+        <div class="pair">
+          <label class="field">文字サイズ mm<input data-setting="size" type="number" min="3" max="28" step="0.1"></label>
+          <label class="field">罫線<select data-setting="ruling"><option value="none">なし</option><option value="lines">一方向</option><option value="grid">方眼</option></select></label>
+        </div>
+        <h3>余白 <small>mm</small></h3>
+        <div class="pair four">
+          <label class="field">上<input data-setting="top" type="number" min="2" max="95" step="0.5"></label>
+          <label class="field">右<input data-setting="right" type="number" min="2" max="95" step="0.5"></label>
+          <label class="field">下<input data-setting="bottom" type="number" min="2" max="95" step="0.5"></label>
+          <label class="field">左<input data-setting="left" type="number" min="2" max="95" step="0.5"></label>
+        </div>
+        <h3>間隔 <small>mm</small></h3>
+        <div class="pair">
+          <label class="field">字間<input data-setting="letter_gap" type="number" min="0" max="9" step="0.05"></label>
+          <label class="field">行間<input data-setting="line_gap" type="number" min="0.5" max="20" step="0.1"></label>
+          <label class="field">文節間隔<input data-setting="phrase_gap" type="number" min="0" max="6" step="0.05"></label>
+          <label class="field">文節<select data-setting="parser"><option value="light">簡易</option><option value="off">なし</option><option value="ginza">GiNZA（任意依存）</option></select></label>
+        </div>
+        <div class="background-tools"><label class="file-button" for="background">背景画像を追加</label><button id="clear-background" disabled>背景を外す</button><input id="background" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+      </section>
+      <section class="settings" id="pen-settings">
+        <h3>書体</h3>
+        <div class="style-picker" role="group" aria-label="書体">
+          <button data-style="neat"><span class="style-glyph" aria-hidden="true"></span><small>端正</small></button>
+          <button data-style="fluent"><span class="style-glyph" aria-hidden="true"></span><small>熟練</small></button>
+          <button data-style="quick"><span class="style-glyph" aria-hidden="true"></span><small>走り書き</small></button>
+        </div>
+        <div class="setting-heading"><h3>筆記具</h3><label class="color-option" title="インク色">インク色<input type="color" data-setting="color" aria-label="インク色"></label></div>
+        <select data-setting="pen" aria-label="筆記具"><option value="oil">油性ボールペン</option><option value="gel">ゲルインクペン</option></select>
+        <label class="slider">線幅 <output data-value="width_mm"></output><input data-setting="width_mm" type="range" min="0.12" max="1.2" step="0.01"></label>
+        <label class="slider">相対筆圧 <output data-value="pressure"></output><input data-setting="pressure" type="range" min="0.45" max="1.65" step="0.01"></label>
+        <label class="slider">筆記速度 <output data-value="draw_speed"></output><input data-setting="draw_speed" type="range" min="12" max="110" step="1"></label>
+        <details class="advanced"><summary>細かい設定</summary>
+          <p class="note">傾きと丁寧さは字形に、払い・とめ・はねは運筆に適用します。</p>
+          <div class="pair">
+            <label class="field">筆記プリセット<select id="preset"><option value="">選択</option><option value="steady">落ち着いた運筆</option><option value="swift">速い運筆</option><option value="fine">細いゲルペン</option><option value="reset">初期設定</option></select></label>
+            <label class="field">空中速度 mm/s<input data-setting="air_speed" type="number" min="35" max="300"></label>
+            <label class="field">丁寧さ<input data-setting="neatness" type="number" min="0" max="2" step="0.05"></label>
+            <label class="field">傾き °<input data-setting="slant" type="number" min="-24" max="24" step="0.1"></label>
+            <label class="field">簡略化<input data-setting="simplification" type="number" min="0" max="0.24" step="0.01"></label>
+            <label class="field">自然変動<input data-setting="variation" type="number" min="0" max="0.24" step="0.01"></label>
+            <label class="field">漢字倍率<input data-setting="kanji_scale" type="number" min="0.7" max="1.3" step="0.01"></label>
+            <label class="field">仮名倍率<input data-setting="kana_scale" type="number" min="0.7" max="1.3" step="0.01"></label>
+            <label class="field">払い<input data-setting="sweep" type="number" min="0.45" max="1.7" step="0.01"></label>
+            <label class="field">とめ<input data-setting="stop" type="number" min="0.45" max="1.7" step="0.01"></label>
+            <label class="field">はね<input data-setting="hook" type="number" min="0.45" max="1.7" step="0.01"></label>
+            <label class="field">変動シード<input data-setting="seed" type="number" min="0" max="2147483647" step="1"></label>
+          </div>
+        </details>
+      </section>
+      <section class="settings editor-panel" id="editor-settings" hidden>
+        <p id="editor-empty" class="note">用紙または品質警告で文字を選択してください。</p>
+        <div id="editor-main" hidden>
+          <div class="edit-heading"><h3 id="edit-char"></h3><small id="edit-source"></small></div>
+          <svg id="edit-board" viewBox="-12 -12 124 124" role="group" aria-label="字形の制御点"></svg>
+          <div class="pair">
+            <label class="field">代替字形<select id="edit-alt"><option value="hand">現在の書体</option><option value="neat">端正</option><option value="fluent">熟練</option><option value="quick">走り書き</option><option value="reference">KanjiVG参考字形</option></select></label>
+            <label class="field">対象<select id="edit-scope"><option value="one">選択文字のみ</option><option value="all">同じ文字すべて</option></select></label>
+          </div>
+          <button id="apply-alt" class="wide">代替を適用</button>
+          <div class="pair">
+            <label class="field">部品<select id="edit-component"></select></label>
+            <label class="field">筆画<select id="edit-stroke"></select></label>
+          </div>
+          <div class="edit-buttons">
+            <button id="add-stroke">筆画追加</button><button id="remove-stroke">削除</button><button id="join-stroke">次と接続</button>
+            <button id="up-stroke">順番を前へ</button><button id="down-stroke">後ろへ</button><button id="reverse-stroke">方向反転</button>
+          </div>
+          <details class="advanced"><summary>部品を変形</summary>
+            <div class="pair">
+              <label class="field">移動 X<input id="part-x" type="number" value="0" min="-60" max="60"></label>
+              <label class="field">移動 Y<input id="part-y" type="number" value="0" min="-60" max="60"></label>
+              <label class="field">幅 倍率<input id="part-w" type="number" value="1" min="0.2" max="3" step="0.05"></label>
+              <label class="field">高さ 倍率<input id="part-h" type="number" value="1" min="0.2" max="3" step="0.05"></label>
+              <label class="field">傾き °<input id="part-a" type="number" value="0" min="-45" max="45"></label>
+            </div>
+            <button id="transform-part" class="wide">部品の変更を適用</button>
+          </details>
+          <div class="edit-buttons commit-edit"><button id="undo-edit">取り消す</button><button id="redo-edit">やり直す</button><button id="apply-edit" class="primary">字形を適用</button></div>
+          <button id="save-glyph" class="wide">字形をライブラリに登録</button>
+          <p id="edit-error" class="note" role="status"></p>
+        </div>
+        <details class="advanced" id="library"><summary>字形ライブラリ</summary><div id="library-list"></div><button id="export-library" class="wide">ライブラリを保存</button><button id="import-library" class="wide">ライブラリを開く</button></details>
+      </section>
+    </aside>
+
+    <section class="bottom panel" aria-label="筆記シミュレーターと品質">
+      <div class="transport">
+        <div class="transport-title"><h2>筆記シミュレーター</h2></div>
+        <div class="timeline-controls">
+          <button id="play" class="play" aria-label="再生" disabled>▶</button>
+          <div class="seek-wrap"><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="再生時刻" disabled><div class="time-readout"><label><input id="seek-time" type="number" min="0" max="1" step="0.01" value="0" aria-label="指定時刻（秒）" disabled> 秒</label><span id="time">0.0 / 0.0 秒</span></div></div>
+          <label class="play-speed"><span>再生速度</span><select id="speed" aria-label="再生速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+        </div>
+        <div class="trace-options"><label><input id="show-air" type="checkbox" checked> 離筆</label><label><input id="show-order" type="checkbox"> 筆順と始終点</label><span id="cursor-status">XY —</span></div>
+        <details id="motion-details" class="advanced"><summary>筆圧・速度・加速度のグラフ</summary><p id="motion-totals" class="note"></p><div id="graphs"></div></details>
+      </div>
+      <div class="quality">
+        <div class="quality-head"><div><h2>品質検査</h2></div><span id="warning-count" class="badge">—</span></div>
+        <p id="quality-state" class="note">生成後に、字形と配置を確認できます。</p>
+        <ul id="warnings" aria-label="品質項目"></ul>
+        <details id="ocr-panel" class="advanced"><summary>OCRで補助検査</summary><p id="ocr-status" class="note">OCRでは筆画の形状や構造を判定できません。</p><button id="ocr" disabled>現在のページを読み取る</button><pre id="ocr-output" hidden></pre></details>
+      </div>
+    </section>
+  </main>
+  <input id="project-file" type="file" accept=".json,application/json" hidden>
+  <input id="library-file" type="file" accept=".json,application/json" hidden>
+</body>
+</html>
