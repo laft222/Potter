@@ -1,0 +1,50 @@
+{
+  "jobs": 20,
+  "simulation_only": true,
+  "max_source_xy_mm": 0.03493855154078776,
+  "max_reverse_xy_mm": 0.03481225621495871,
+  "max_endpoint_mm": 9.999999996068709e-06,
+  "long_pages": 7,
+  "browser": {
+    "checks": 4,
+    "pages": 2,
+    "browserErrors": [],
+    "defaultMotion": {
+      "seconds": 370.5284221,
+      "ideal": 49.1697643,
+      "maxXY": 0.0348994441343182
+    }
+  },
+  "phase5_regression": {
+    "checks": 7,
+    "ocr": "checked",
+    "pages": 6,
+    "shots": [
+      "editor",
+      "exports",
+      "history",
+      "mobile",
+      "motion",
+      "quality",
+      "vertical",
+      "workspace"
+    ],
+    "downloads": [
+      "project",
+      "png",
+      "svg",
+      "pdf",
+      "glyph",
+      "motion",
+      "film"
+    ],
+    "errors": []
+  },
+  "tests": {
+    "phase60_passed": 9,
+    "all_executed": 178,
+    "skipped": 19,
+    "legacy_errors": 2,
+    "missing_checkpoint": "runs/phase2/models/klee.json.gz"
+  }
+}

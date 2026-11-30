@@ -1,0 +1,67 @@
+{
+  "schema": "potter-a1-profile/1",
+  "name": "A1 mini · 仮想バネ式",
+  "machine": "Bambu Lab A1 mini",
+  "firmware": "",
+  "dialect": "potter-a1-simulation/1",
+  "holder": "spring",
+  "machine_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "machine_max_mm": [
+    180.0,
+    180.0,
+    180.0
+  ],
+  "writing_min_mm": [
+    8.0,
+    8.0
+  ],
+  "writing_max_mm": [
+    172.0,
+    172.0
+  ],
+  "start_xyz_mm": [
+    12.0,
+    12.0,
+    11.0
+  ],
+  "tip_offset_mm": [
+    4.0,
+    -5.0,
+    0.0
+  ],
+  "paper_origin_mm": [
+    5,
+    172
+  ],
+  "paper_angle_deg": 0.0,
+  "surface_z_mm": 8.0,
+  "lift_mm": 1.6,
+  "min_clearance_mm": 0.85,
+  "max_penetration_mm": 0.55,
+  "max_z_change_mm": 2.35,
+  "virtual_travel_mm": 0.5,
+  "response_s": 0.045,
+  "speed_mm_s": [
+    60.0,
+    60.0,
+    3.0
+  ],
+  "accel_mm_s2": [
+    420.0,
+    420.0,
+    70.0
+  ],
+  "draw_mm_s": 25.0,
+  "air_mm_s": 46.0,
+  "corner_mm": 0.025,
+  "chord_mm": 0.035,
+  "max_segment_mm": 2.0,
+  "surface_points": [],
+  "force_table": [],
+  "ink_table": [],
+  "measurement": ""
+}

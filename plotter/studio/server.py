@@ -22,6 +22,7 @@ STATIC = {
     "/app.js": ("app.js", "text/javascript"),
     "/timeline.js": ("timeline.js", "text/javascript"),
     "/editor.js": ("editor.js", "text/javascript"),
+    "/plotter.js": ("plotter.js", "text/javascript"),
 }
 OPERATIONS = {
     "preview",
@@ -33,6 +34,7 @@ OPERATIONS = {
     "motion",
     "film",
     "ocr",
+    "plotter",
 }
 JOB_PATH = re.compile(r"/api/jobs/([a-f0-9]{32})(/result)?")
 LOG = logging.getLogger(__name__)

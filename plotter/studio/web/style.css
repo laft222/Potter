@@ -182,3 +182,52 @@ input[type=color] { width: 24px; height: 20px; border: 1px solid var(--line); pa
 .time-readout input { width: 58px; height: 24px; font-size: 10px; }
 #ocr { font-size: 11px; }
 #ocr-output { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f8f4; border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; font-size: 11px; }
+
+/* Phase 6.0 machine workspace */
+#plotter-panel { width: min(1160px, calc(100vw - 30px)); max-height: calc(100dvh - 34px); padding: 0; border: 1px solid #d9e4db; border-radius: 15px; box-shadow: 0 24px 90px #10261d42; color: #21362e; background: #fcfdfa; overflow: auto; }
+#plotter-panel::backdrop { background: #14251f65; }
+.plotter-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 21px; border-bottom: 1px solid #dae5db; background: #f5f8f3; position: sticky; top: 0; z-index: 1; }
+.plotter-head h2 { margin: 0; font-size: clamp(16px, 2.5vw, 23px); }
+.plotter-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.plotter-actions button { padding: 6px 8px; font-size: 11px; }
+.plotter-chip { border: 1px solid #e0c7af; color: #713e20; background: #f9eee1; border-radius: 20px; padding: 4px 9px; font-size: 10px; white-space: nowrap; }
+.plotter-workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
+.plotter-bed, .plotter-settings { min-width: 0; padding: 15px 19px; }
+.plotter-settings { border-left: 1px solid #dae5db; }
+.plotter-bed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.plotter-bed-head h3, .plotter-settings h3 { margin: 0 0 8px; font-size: 14px; }
+#plotter-page-note, .plotter-cursor { margin: 0; color: #557064; font-size: 10px; font-variant-numeric: tabular-nums; }
+#plotter-view { display: block; width: 100%; height: clamp(315px, 49dvh, 560px); border-radius: 9px; background: #eef2eb; border: 1px solid #e2e9de; }
+.plotter-legend { display: flex; gap: 7px 16px; flex-wrap: wrap; padding: 8px 0; color: #385b4d; font-size: 10px; }
+.plotter-legend span { display: flex; align-items: center; gap: 5px; }
+.plotter-legend i { width: 13px; border-top: 2px solid #166653; }
+.plotter-legend span:nth-child(2) i { border-top: 2px dashed #9b6c41; }
+.plotter-legend span:nth-child(3) i { border-top: 2px dashed #168777; }
+.plotter-legend span:nth-child(4) i { border-top: 2px solid #85986f; }
+.plotter-transport { display: grid; grid-template-columns: max-content minmax(75px, 1fr) 65px; gap: 9px; align-items: center; }
+.plotter-cursor { padding: 7px 0; min-height: 28px; }
+.plotter-chart-menu { grid-template-columns: auto minmax(100px, 150px); align-items: center; justify-content: start; padding: 5px 0; }
+#plotter-chart { display: block; width: 100%; height: 82px; border: 1px solid #e2e9de; border-radius: 6px; background: #fff; }
+.plotter-settings .field { margin-bottom: 6px; }
+.plotter-settings textarea { min-height: 56px; padding: 5px; resize: vertical; font-family: monospace; }
+.plotter-settings input:not([type]), .plotter-settings input[type=number] { width: 100%; min-width: 0; }
+.plotter-settings .advanced { margin-bottom: 9px; }
+.plotter-settings .advanced > div, .plotter-settings .advanced > label { margin-top: 6px; }
+.plotter-generate { padding: 6px 0; }
+#plotter-progress { width: 100%; margin: 2px 0; }
+.plotter-summary { padding: 10px 0; border-top: 1px solid #dae5db; }
+#plotter-summary { padding: 0 0 5px; font-size: 12px; color: #23473b; }
+#plotter-warnings { margin: 0; padding-left: 19px; color: #62492f; font-size: 11px; max-height: 145px; overflow: auto; }
+#plotter-status[data-error=true] { color: #913421; }
+.plotter-exports { border-top: 1px solid #dae5db; padding-top: 8px; }
+@media (max-width: 800px) {
+  .plotter-workspace { grid-template-columns: minmax(0,1fr); }
+  .plotter-settings { border-left: 0; border-top: 1px solid #dae5db; }
+  .plotter-head { position: static; padding: 12px; }
+  .plotter-bed, .plotter-settings { padding: 12px; }
+  #plotter-open { padding: 5px 7px; font-size: 10px; }
+}
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: 59px; row-gap: 6px; padding-block: 8px; }
+  #plotter-panel { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+}

@@ -15,6 +15,7 @@
       <span>Plotter <b>Studio</b><small>手書き文書をつくる</small></span>
     </a>
     <div class="top-actions">
+      <button id="plotter-open" disabled>プロッター</button>
       <details class="menu" id="project-menu"><summary>プロジェクト <span aria-hidden="true">⌄</span></summary><div class="drop">
         <button id="new-project">新規作成</button><button id="open-project">ファイルを開く</button>
         <button data-export="project">プロジェクトを保存</button>
@@ -202,6 +203,68 @@
       </div>
     </section>
   </main>
+  <dialog id="plotter-panel" aria-labelledby="plotter-title">
+    <div class="plotter-head">
+      <div><h2 id="plotter-title">A1 mini シミュレーター</h2></div>
+      <div class="plotter-actions"><span class="plotter-chip">実機出力ロック中</span><button id="plotter-close" aria-label="プロッターを閉じる">閉じる</button></div>
+    </div>
+    <div class="plotter-workspace">
+      <section class="plotter-bed" aria-label="用紙とベッドの配置">
+        <div class="plotter-bed-head"><h3>ベッド配置</h3><span id="plotter-page-note">用紙・筆記可能領域</span></div>
+        <svg id="plotter-view" role="img" aria-label="機械座標上の用紙・筆記と離筆経路" viewBox="-15 -15 210 210"></svg>
+        <div class="plotter-legend"><span><i></i>筆記</span><span><i></i>離筆</span><span><i></i>筆記可能領域</span><span><i></i>用紙</span></div>
+        <div class="plotter-transport">
+          <button id="plotter-play" class="primary" disabled>再生</button>
+          <input id="plotter-time" type="range" min="0" max="1" value="0" step="0.01" aria-label="プロッター再生位置" disabled>
+          <select id="plotter-rate" aria-label="プロッター再生速度"><option value="1">1×</option><option value="4" selected>4×</option><option value="12">12×</option></select>
+        </div>
+        <p class="plotter-cursor" id="plotter-cursor">時刻 — · XYZ —</p>
+        <label class="field plotter-chart-menu">時系列<select id="plotter-metric"><option value="z">Z 軸</option><option value="xy">XY 軸</option><option value="velocity">速度</option><option value="accel">加速度</option><option value="pressure">相対筆圧</option></select></label>
+        <svg id="plotter-chart" role="img" aria-label="プロッター動作の時系列" viewBox="0 0 580 93"></svg>
+      </section>
+      <section class="plotter-settings">
+        <h3>機器とページ</h3>
+        <label class="field">機器プロファイル<select id="plotter-profile-choice"></select></label>
+        <div class="pair">
+          <label class="field">入力<select id="plotter-pattern"><option value="">Studioの文章</option></select></label>
+          <label class="field">ページ<select id="plotter-scope"><option value="current">表示中のページ</option><option value="all">全ページ</option></select></label>
+        </div>
+        <label class="field">筆圧制御<select id="plotter-mode"><option value="fixed">一定接触</option><option value="stroke">筆画ごとの荷重</option><option value="continuous">連続制御</option><option value="response" selected>Z応答を制限した連続制御</option></select></label>
+        <details class="advanced" id="plotter-machine-settings"><summary>用紙と機器の設定</summary><div id="plotter-controls" class="pair"></div></details>
+        <details class="advanced" id="plotter-calibration"><summary>校正データ</summary>
+          <div class="pair">
+            <label class="field">ホルダー<select id="plotter-holder"><option value="fixed">固定式</option><option value="spring">バネ式</option><option value="sensor">荷重センサー付き</option></select></label>
+            <label class="field">ファームウェア版<input id="plotter-firmware" maxlength="160"></label>
+          </div>
+          <label class="field">測定時の取り付け・出典<input id="plotter-measurement" maxlength="160"></label>
+          <div class="pair">
+            <label class="field">用紙X方向の基準点 XY<input id="plotter-anchor" placeholder="x, y"></label>
+            <label class="field">ノズル XYZ ／ ペン先 XYZ<input id="plotter-offset-measure" placeholder="x,y,z / x,y,z"></label>
+          </div>
+          <label class="field">紙面の高さ X,Y,Z mm<textarea id="plotter-surface" rows="3" placeholder="1行に1点、3点以上"></textarea></label>
+          <label class="field">Z変位 mm, 荷重 N<textarea id="plotter-force" rows="2" placeholder="変位と荷重の実測値"></textarea></label>
+          <label class="field">速度 mm/s, 線幅 mm, 相対濃度<textarea id="plotter-ink-table" rows="2" placeholder="速度と試し書きの実測値"></textarea></label>
+          <div class="plotter-actions">
+            <button id="plotter-load">JSONを開く</button><button id="plotter-save">プロファイル保存</button>
+            <input type="file" id="plotter-profile-file" accept=".json,application/json" hidden>
+          </div>
+        </details>
+        <div class="plotter-actions plotter-generate">
+          <button id="plotter-generate" class="primary">G-codeを生成・検査</button><button id="plotter-cancel" disabled>中止</button>
+        </div>
+        <progress id="plotter-progress" max="100" value="0" aria-label="プロッター生成の進捗"></progress>
+        <p id="plotter-status" class="note" role="status">シミュレーション専用。紙面の高さや荷重は仮定値です。</p>
+        <div class="plotter-summary" aria-live="polite">
+          <h3>安全性検査</h3>
+          <p id="plotter-summary">未検査</p><ul id="plotter-warnings"></ul>
+        </div>
+        <div class="plotter-exports">
+          <label class="field">出力ページ<select id="plotter-job" disabled></select></label>
+          <div class="plotter-actions"><button id="plotter-download" disabled>シミュレーション G-code</button><button id="plotter-manifest" disabled>ページ一覧 JSON</button></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
   <input id="project-file" type="file" accept=".json,application/json" hidden>
   <input id="library-file" type="file" accept=".json,application/json" hidden>
 </body>

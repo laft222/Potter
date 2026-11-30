@@ -1,4 +1,5 @@
 import { glyphEditor } from "./editor.js";
+import { plotterPanel } from "./plotter.js";
 import { path, svg, timeline } from "./timeline.js";
 
 const $ = (id) => document.getElementById(id);
@@ -103,7 +104,7 @@ function validSettings() {
   return false;
 }
 
-async function run(operation="preview") {
+async function run(operation="preview", options, onProgress) {
   if (!project || !validSettings()) return;
   cancel(true);
   const stamp = epoch;
@@ -112,7 +113,8 @@ async function run(operation="preview") {
   $("cancel").disabled = false;
   message(operation === "preview" ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
   try {
-    const res = await request("/api/jobs", {project,operation,page:currentPage});
+    const payload = operation === "plotter" ? {document: project, plotter: options} : project;
+    const res = await request("/api/jobs", {project:payload,operation,page:currentPage});
     const {id} = await res.json();
     if (stamp !== epoch) {
       await request("/api/jobs/"+id, undefined, "DELETE");
@@ -122,6 +124,7 @@ async function run(operation="preview") {
     while (stamp === epoch) {
       const status = await (await request("/api/jobs/"+id)).json();
       if (stamp !== epoch) return;
+      onProgress?.(status);
       if (status.state === "error") throw new Error(status.error);
       if (status.state === "cancelled") { message(status.stage,false,0); return; }
       message(status.stage,false,status.percent);
@@ -132,6 +135,11 @@ async function run(operation="preview") {
           if (stamp !== epoch) return;
           render(next);
           message(`${next.count}ページ · 生成完了`,false,100);
+        } else if (operation === "plotter") {
+          const plan = await file.json();
+          if (stamp !== epoch) return;
+          message("プロッターの計算が完了しました。",false,100);
+          return plan;
         } else if (operation === "ocr") {
           const reading = await file.json();
           if (stamp !== epoch) return;
@@ -151,7 +159,10 @@ async function run(operation="preview") {
       await new Promise((resolve) => setTimeout(resolve, 170));
     }
   } catch (error) {
-    if (stamp === epoch) message(error.message,true,0);
+    if (stamp === epoch) {
+      message(error.message,true,0);
+      if (operation === "plotter") throw error;
+    }
   } finally {
     if (stamp === epoch) {
       $("cancel").disabled = true;
@@ -587,11 +598,22 @@ $("show-order").onchange = overlay;
 $("show-air").onchange = overlay;
 new ResizeObserver(resize).observe($("stage"));
 
+const plotter = plotterPanel({
+  invoke:(settings,progress) => run("plotter",settings,progress),
+  cancel:() => cancel(),
+  download,
+  current:() => project ? {
+    page:currentPage+1,
+    paper:[project.settings.width,project.settings.height],
+  } : null,
+});
+
 async function boot() {
   $("generate").disabled = true;
   try {
     info = await (await request("/api/info")).json();
     project = clone(info.project);
+    plotter.setup(info.plotter);
     const template = $("template");
     for (const [id, spec] of Object.entries(info.templates)) {
       const option = element("option",spec.name);

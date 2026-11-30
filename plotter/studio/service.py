@@ -14,8 +14,10 @@ import numpy as np
 from ..data import Reference
 from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
+from ..phase60.profile import default_profile, read_profile
 from . import export, ocr
 from .layout import FLOW_KEYS, Phase312, paginate, translated
+from .plotter_jobs import options_metadata, simulate
 from .project import PAPERS, SCHEMA, STYLES, TEMPLATES, project
 from .quality import motion_quality, quality
 
@@ -103,6 +105,12 @@ class Service:
         self.config = cfg["studio"]
         self.defaults = cfg["document"]
         self.ocr_models = path.parent / self.config["ocr_models"]
+        machine_config = self.config.get("plotter_profile")
+        self.plotter_profile = (
+            read_profile(path.parent / machine_config)
+            if machine_config
+            else default_profile()
+        )
         if engine is None:
             self.reference = Reference(
                 reference or path.parent / self.config["reference"]
@@ -142,6 +150,7 @@ class Service:
             "styles": STYLES,
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
+            "plotter": options_metadata(self.plotter_profile),
             "style_examples": {
                 style: [
                     s["cubics"]
@@ -300,6 +309,8 @@ class Service:
         )
 
     def run(self, raw, page_index, operation, update, check):
+        if operation == "plotter":
+            return simulate(self, raw, page_index, update, check)
         item = self.normalize(raw)
         cfg = item["settings"]
         if operation == "project":

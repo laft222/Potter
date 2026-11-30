@@ -1,0 +1,242 @@
+{
+  "schema": "potter-a1-page-jobs/1",
+  "simulation_only": true,
+  "profile": {
+    "schema": "potter-a1-profile/1",
+    "name": "A1 mini · 仮想バネ式",
+    "machine": "Bambu Lab A1 mini",
+    "firmware": "",
+    "dialect": "potter-a1-simulation/1",
+    "holder": "spring",
+    "machine_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "machine_max_mm": [
+      180.0,
+      180.0,
+      180.0
+    ],
+    "writing_min_mm": [
+      8.0,
+      8.0
+    ],
+    "writing_max_mm": [
+      172.0,
+      172.0
+    ],
+    "start_xyz_mm": [
+      12.0,
+      12.0,
+      11.0
+    ],
+    "tip_offset_mm": [
+      4.0,
+      -5.0,
+      0.0
+    ],
+    "paper_origin_mm": [
+      12.0,
+      168.0
+    ],
+    "paper_angle_deg": 0.0,
+    "surface_z_mm": 8.0,
+    "lift_mm": 1.6,
+    "min_clearance_mm": 0.85,
+    "max_penetration_mm": 0.55,
+    "max_z_change_mm": 2.35,
+    "virtual_travel_mm": 0.5,
+    "response_s": 0.045,
+    "speed_mm_s": [
+      60.0,
+      60.0,
+      3.0
+    ],
+    "accel_mm_s2": [
+      420.0,
+      420.0,
+      70.0
+    ],
+    "draw_mm_s": 25.0,
+    "air_mm_s": 46.0,
+    "corner_mm": 0.025,
+    "chord_mm": 0.035,
+    "max_segment_mm": 2.0,
+    "surface_points": [],
+    "force_table": [],
+    "ink_table": [],
+    "measurement": ""
+  },
+  "page_setup": "one file per page; same configured start state and paper registration",
+  "pages": [
+    {
+      "page": 1,
+      "file": "long-01.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "file": "long-02.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "file": "long-03.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "file": "long-04.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "file": "long-05.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "file": "long-06.simulation.gcode",
+      "sha256": "352781d379dc7641c86cb92f4cc96bf0600983be6d43e2184f637b4fbd7f1cda",
+      "verified": true,
+      "stats": {
+        "seconds": 575.6445613,
+        "distance_mm": {
+          "draw": 1354.6187,
+          "air": 1400.7893,
+          "lower": 371.2,
+          "lift": 412.4346
+        },
+        "blocks": 2525,
+        "command_pressure_mae_at_blocks": 0.16846286652078774,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "file": "long-07.simulation.gcode",
+      "sha256": "295000c1b4c5c76cafa6be2450a868ba4af4998bacc71c24d8cf0f49ae3aa4eb",
+      "verified": true,
+      "stats": {
+        "seconds": 432.4654707,
+        "distance_mm": {
+          "draw": 1015.964,
+          "air": 1078.5893,
+          "lower": 278.4,
+          "lift": 309.3258
+        },
+        "blocks": 1894,
+        "command_pressure_mae_at_blocks": 0.16847475565280814,
+        "max_penetration_mm": 0.3104300000000002,
+        "peak_z_mm_s": 3.0,
+        "peak_accel_axis_mm_s2": [
+          210.0,
+          210.0,
+          35.0
+        ]
+      }
+    }
+  ]
+}

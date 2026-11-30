@@ -1,0 +1,4 @@
+PASS Studio document → inert G-code → independent validation → XYZ replay and downloads
+PASS invalid paper placement blocks G-code export and retains validation details
+PASS pressure comparison pattern and validated calibration profile save/load
+PASS multiple page files, current-page replay and machine-mode API denial

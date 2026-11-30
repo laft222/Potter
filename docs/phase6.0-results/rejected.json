@@ -1,0 +1,428 @@
+{
+  "simulation_ok": false,
+  "release_allowed": false,
+  "release_blockers": [
+    "紙面・取付機構の実測校正が未登録です。",
+    "Z変位と荷重の実測対応が未登録です。",
+    "ファームウェア版が未登録です。",
+    "Phase 6.0には実機で適格性を確認したファームウェアと開始・復帰手順がありません。"
+  ],
+  "warnings": [
+    {
+      "code": "paper-overhang",
+      "message": "用紙外形が公称ベッド範囲を越えます。接触経路は別に検査します。"
+    }
+  ],
+  "errors": [
+    {
+      "code": "range",
+      "line": 6,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "range",
+      "line": 7,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "range",
+      "line": 8,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "contact",
+      "line": 8,
+      "message": "接触位置が筆記範囲外か押し込み上限を超えています。"
+    },
+    {
+      "code": "range",
+      "line": 9,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 9,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 10,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 10,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 11,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 11,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 12,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 12,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 13,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 13,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 14,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 14,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 15,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 15,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 16,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 16,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 17,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 17,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 18,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 18,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 19,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 19,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 20,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 20,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 21,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 21,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 22,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 22,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 23,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 23,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 24,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 24,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 25,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 25,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 26,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 26,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 27,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 27,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 28,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 28,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 29,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 29,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 30,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 30,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 31,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 31,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 32,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 32,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 33,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 33,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 34,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 34,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 35,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 35,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 36,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 36,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 37,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 37,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 38,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 38,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 39,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 39,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 40,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 40,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 41,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 41,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 42,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 42,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 43,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 43,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 44,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 44,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 45,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 45,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    },
+    {
+      "code": "range",
+      "line": 46,
+      "message": "ノズル座標またはペン先が可動範囲外です。"
+    },
+    {
+      "code": "writing-range",
+      "line": 46,
+      "message": "接触移動が用紙または筆記可能領域を越えています。"
+    }
+  ],
+  "timeline": [],
+  "paper_mm": [
+    92.0,
+    72.0
+  ],
+  "last_xyz_mm": [
+    213.0,
+    137.0,
+    9.6
+  ]
+}

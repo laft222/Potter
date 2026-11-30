@@ -30,6 +30,10 @@ plotter-studio serve
 
 起動したマシンのブラウザで `http://127.0.0.1:3000/` を開きます。Studioの起動にはKanjiVGとPython依存パッケージだけが必要です。
 
+## A1 mini 筆記シミュレーション
+
+Studioの「プロッター」から用紙と筆記経路を確認し、検証済みのシミュレーションG-codeを書き出せます。CLIは `python -m plotter.phase60 --pattern circle` で再現できます。実機用出力はロックされています。 [Phase 6.0の画面・比較・サンプル](docs/phase6.0.md)
+
 ## 実行
 
 Python 3.11 以上。以下はプロジェクトのルートで実行します。
