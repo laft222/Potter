@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": "data/kanjivg*",
+      "excludeFiles": "{docs/**,runs/**,tests/**,deploy/browser/**}"
+    }
+  }
+}

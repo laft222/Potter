@@ -1,4 +1,5 @@
 import { glyphEditor } from "./editor.js";
+import { streamFile } from "./job-stream.js";
 import { plotterPanel } from "./plotter.js";
 import { path, svg, timeline } from "./timeline.js";
 
@@ -13,7 +14,7 @@ const presets = {
 };
 
 let info, project, result, selected = null, currentPage = 0;
-let job = null, epoch = 0, alarm, mode = "ink", playing = false;
+let job = null, abort = null, epoch = 0, alarm, mode = "ink", playing = false;
 let zoom = 1, fitWidth = 0, currentCursor = null;
 let dirty = false;
 let reloadEditor = false, draftModified = false;
@@ -26,11 +27,11 @@ function element(name, text, cls) {
   return node;
 }
 
-async function request(url, payload, method) {
+async function request(url, payload, method, signal) {
   const opts = payload === undefined ? {method:method || "GET"} : {
     method:method || "POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload),
   };
-  const response = await fetch(url, opts);
+  const response = await fetch(url, {...opts,signal});
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
     throw new Error(data.error || `通信に失敗しました (${response.status})`);
@@ -48,7 +49,8 @@ function cancel(silent=false) {
   clearTimeout(alarm);
   epoch++;
   const pending = job;
-  job = null;
+  abort?.abort();
+  abort = job = null;
   $("cancel").disabled = true;
   $("editor-main").inert = false;
   if (pending) request("/api/jobs/"+pending, undefined, "DELETE").catch(() => {});
@@ -104,6 +106,29 @@ function validSettings() {
   return false;
 }
 
+async function getJobFile(payload, stamp, progress) {
+  if (info.execution === "stream") {
+    abort = new AbortController();
+    const res = await request("/api/run", payload, "POST", abort.signal);
+    return streamFile(res, progress);
+  }
+  const {id} = await (await request("/api/jobs", payload)).json();
+  if (stamp !== epoch) {
+    await request("/api/jobs/"+id, undefined, "DELETE");
+    return;
+  }
+  job = id;
+  while (stamp === epoch) {
+    const status = await (await request("/api/jobs/"+id)).json();
+    if (stamp !== epoch) return;
+    if (status.state === "error") throw new Error(status.error);
+    if (status.state === "done") return request("/api/jobs/"+id+"/result");
+    progress(status);
+    if (status.state === "cancelled") return;
+    await new Promise((resolve) => setTimeout(resolve, 170));
+  }
+}
+
 async function run(operation="preview", options, onProgress) {
   if (!project || !validSettings()) return;
   cancel(true);
@@ -111,52 +136,38 @@ async function run(operation="preview", options, onProgress) {
   const preview = operation === "preview";
   if (preview && reloadEditor) $("editor-main").inert = true;
   $("cancel").disabled = false;
-  message(operation === "preview" ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
+  message(preview ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
   try {
     const payload = operation === "plotter" ? {document: project, plotter: options} : project;
-    const res = await request("/api/jobs", {project:payload,operation,page:currentPage});
-    const {id} = await res.json();
-    if (stamp !== epoch) {
-      await request("/api/jobs/"+id, undefined, "DELETE");
-      return;
-    }
-    job = id;
-    while (stamp === epoch) {
-      const status = await (await request("/api/jobs/"+id)).json();
+    const file = await getJobFile({project:payload,operation,page:currentPage},stamp,(status)=>{
       if (stamp !== epoch) return;
       onProgress?.(status);
-      if (status.state === "error") throw new Error(status.error);
-      if (status.state === "cancelled") { message(status.stage,false,0); return; }
       message(status.stage,false,status.percent);
-      if (status.state === "done") {
-        const file = await request("/api/jobs/"+id+"/result");
-        if (operation === "preview") {
-          const next = await file.json();
-          if (stamp !== epoch) return;
-          render(next);
-          message(`${next.count}ページ · 生成完了`,false,100);
-        } else if (operation === "plotter") {
-          const plan = await file.json();
-          if (stamp !== epoch) return;
-          message("プロッターの計算が完了しました。",false,100);
-          return plan;
-        } else if (operation === "ocr") {
-          const reading = await file.json();
-          if (stamp !== epoch) return;
-          $("ocr-status").textContent = `${reading.recognizer} · 文字誤り率 ${(reading.cer*100).toFixed(1)}％（補助指標）`;
-          $("ocr-output").textContent = reading.text || "認識した文字はありません。";
-          $("ocr-output").hidden = false;
-          message("OCRの補助検査が完了しました。", false, 100);
-        } else {
-          const data = await file.blob();
-          if (stamp !== epoch) return;
-          const name = /filename="([^"]+)"/.exec(file.headers.get("Content-Disposition") || "")?.[1] || "plotter";
-          download(data,name);
-          message("書き出しました。",false,100);
-        }
-        return;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 170));
+    });
+    if (!file || stamp !== epoch) return;
+    if (preview) {
+      const next = await file.json();
+      if (stamp !== epoch) return;
+      render(next);
+      message(`${next.count}ページ · 生成完了`,false,100);
+    } else if (operation === "plotter") {
+      const plan = await file.json();
+      if (stamp !== epoch) return;
+      message("プロッターの計算が完了しました。",false,100);
+      return plan;
+    } else if (operation === "ocr") {
+      const reading = await file.json();
+      if (stamp !== epoch) return;
+      $("ocr-status").textContent = `${reading.recognizer} · 文字誤り率 ${(reading.cer*100).toFixed(1)}％（補助指標）`;
+      $("ocr-output").textContent = reading.text || "認識した文字はありません。";
+      $("ocr-output").hidden = false;
+      message("OCRの補助検査が完了しました。", false, 100);
+    } else {
+      const data = await file.blob();
+      if (stamp !== epoch) return;
+      const name = /filename="([^"]+)"/.exec(file.headers.get("Content-Disposition") || "")?.[1] || "plotter";
+      download(data,name);
+      message("書き出しました。",false,100);
     }
   } catch (error) {
     if (stamp === epoch) {
@@ -166,7 +177,7 @@ async function run(operation="preview", options, onProgress) {
   } finally {
     if (stamp === epoch) {
       $("cancel").disabled = true;
-      job = null;
+      abort = job = null;
       $("editor-main").inert = false;
       if (!preview && reloadEditor) schedule();
     }

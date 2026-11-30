@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Writer-conditioned, pen-ready Japanese stroke generation"
 requires-python = ">=3.11"
 dependencies = [
+  "fastapi>=0.115,<1",
   "numpy>=1.26,<3",
   "scipy>=1.12,<2",
   "Pillow>=10,<14",
@@ -37,3 +38,6 @@ packages = ["plotter", "plotter.phase12", "plotter.phase13", "plotter.phase14", 
 "plotter.phase22" = ["web/*.html", "web/*.css", "web/*.js"]
 "plotter.phase28" = ["resources/*.json"]
 "plotter.phase29" = ["resources/*.json"]
+
+[tool.vercel.scripts]
+build = "python -m plotter.studio.prepare_web"

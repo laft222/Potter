@@ -30,6 +30,10 @@ plotter-studio serve
 
 起動したマシンのブラウザで `http://127.0.0.1:3000/` を開きます。Studioの起動にはKanjiVGとPython依存パッケージだけが必要です。
 
+### Vercelでの公開
+
+FastAPIエントリーポイントは `app.py`、Vercel設定は `vercel.json` です。ビルド時に固定版KanjiVGを取得・検証します。公開版は生成リクエストごとに進捗とファイルをストリーミングします。公開版の入力上限は4 MBです。任意のOCRは日本語モデルとTesseractがある環境で利用できます。
+
 ## A1 mini 筆記シミュレーション
 
 Studioの「プロッター」から用紙と筆記経路を確認し、検証済みのシミュレーションG-codeを書き出せます。CLIは `python -m plotter.phase60 --pattern circle` で再現できます。実機用出力はロックされています。 [Phase 6.0の画面・比較・サンプル](docs/phase6.0.md)

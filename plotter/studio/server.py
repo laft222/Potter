@@ -23,6 +23,7 @@ STATIC = {
     "/timeline.js": ("timeline.js", "text/javascript"),
     "/editor.js": ("editor.js", "text/javascript"),
     "/plotter.js": ("plotter.js", "text/javascript"),
+    "/job-stream.js": ("job-stream.js", "text/javascript"),
 }
 OPERATIONS = {
     "preview",
