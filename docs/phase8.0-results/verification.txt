@@ -1,0 +1,10 @@
+Python: 36 tests passed across Phase 4.0, 6.0, 7.0, 8.0 and Studio.
+Motion engine: zero-load raster stays white, contact and free movement share time, XY and XY velocity,
+manual adjustments change the correct outputs, authored light contact, and older project imports work.
+Chromium: compared three engines, inspected an individual trailing stroke, tested quarter-speed
+replay, and inspected the centerline and air overlays.
+A1 mini: generated commented simulation instructions from the Phase 8.0 Motion JSON.
+The Python test verified that the machine output remains locked.
+Chromium regression Phase 6.0: passed simulation validation, XYZ replay, calibration,
+multipage export and hardware-mode denial.
+Chromium regression Phase 7.0: passed component-transfer preview, apply and undo.

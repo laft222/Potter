@@ -10,7 +10,10 @@ from PIL import Image
 
 SCHEMA = "potter-studio-project/1"
 STYLES = ("neat", "fluent", "quick")
-GLYPH_ENGINES = {"phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）"}
+GLYPH_ENGINES = {
+    "phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）",
+    "phase80": "Phase 8.0（運筆・試験）",
+}
 PAPERS = {
     "A4": (210, 297),
     "A5": (148, 210),
@@ -72,6 +75,7 @@ LIMITS = {
     "sweep": (0.45, 1.7),
     "stop": (0.45, 1.7),
     "hook": (0.45, 1.7),
+    "lift": (0.55, 1.55),
 }
 PATTERN = re.compile(r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)")
 HEX = re.compile(r"#[\da-fA-F]{6}")
@@ -190,7 +194,7 @@ def project(raw, defaults, max_text, *, check_background=True):
     source = raw.get("settings", {})
     if not isinstance(source, dict):
         raise TypeError("設定が不正です。")
-    base = {"glyph_engine": "phase312", **defaults}
+    base = {"glyph_engine": "phase312", "lift": 1.0, **defaults}
     settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:

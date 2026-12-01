@@ -244,3 +244,7 @@ dialog::backdrop { background: #162c2770; }
 #engine-compare { width: min(900px, 94vw); }
 #component-compare { width: min(530px, 94vw); }
 #compare-engine { white-space: nowrap; }
+
+@media (min-width: 850px) {
+  .compare-grid.three-engines { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

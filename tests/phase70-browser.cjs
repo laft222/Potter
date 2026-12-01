@@ -26,7 +26,7 @@ async function scenario() {
     await id("compare-engine").click();
     await id("engine-compare").waitFor({state:"visible"});
     const images = id("compare-grid").locator("img");
-    assert.equal(await images.count(), 2);
+    assert.equal(await images.count(), 3);
     assert.notEqual(await images.nth(0).getAttribute("src"), await images.nth(1).getAttribute("src"));
     await shot("engine-comparison");
     await id("engine-compare").getByRole("button",{name:"閉じる"}).click();

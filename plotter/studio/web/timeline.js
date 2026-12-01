@@ -39,6 +39,7 @@ function sample(events, t, trail=false) {
     a: Math.hypot(...data.accel_mm_s2[i].map((a,n) => blend(data.accel_mm_s2[j][n], a))),
     heading: blend(data.heading_deg[j], data.heading_deg[i]),
     state: event.state,
+    height: data.height_rel && blend(data.height_rel[j], data.height_rel[i]),
   };
 }
 
@@ -62,6 +63,7 @@ export function timeline({ cursor, view }) {
   }
 
   function mark(a, b, width, depth) {
+    if (width <= 0 || depth <= 0) return;
     ctx.lineWidth = width;
     ctx.strokeStyle = color.length
       ? `rgb(${color.map((c) => Math.round(255*Math.exp(-depth*c))).join(",")})`
@@ -102,6 +104,7 @@ export function timeline({ cursor, view }) {
     cursor(s);
     if (s) {
       label.textContent = `XY ${s.xy.map((x) => x.toFixed(1)).join(", ")} mm · ${s.v.toFixed(0)} mm/s · 筆圧 ${s.p.toFixed(2)} · ${s.state === "pen_up" ? "離筆" : "接触"}`;
+      if (s.height !== undefined) label.textContent += ` · 相対高さ ${s.height.toFixed(2)}`;
     } else {
       label.textContent = "XY —";
     }
@@ -207,6 +210,12 @@ export function timeline({ cursor, view }) {
 
   return {
     stop,
+    seekStroke(glyph, stroke) {
+      const event = events.find((row) => row.refs?.some(([i,j]) => i === glyph && j === stroke));
+      if (!event) return;
+      const times = event.samples.t_s;
+      seek(Math.min(duration, times.at(-1) + 0.015));
+    },
     refreshCursor: paintCursor,
     set(result) {
       pause();

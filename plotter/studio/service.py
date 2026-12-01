@@ -16,7 +16,7 @@ from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
 from . import export, ocr
-from .layout import FLOW_KEYS, Phase70, Phase312, paginate, translated
+from .layout import FLOW_KEYS, Phase70, Phase80, Phase312, paginate, translated
 from .parts import plan_transfer
 from .plotter_jobs import options_metadata, simulate
 from .project import GLYPH_ENGINES, PAPERS, SCHEMA, STYLES, TEMPLATES, project
@@ -123,6 +123,7 @@ class Service:
         self.shapers = {"phase312": engine}
         if self.reference is not None:
             self.shapers["phase70"] = Phase70(self.reference)
+            self.shapers["phase80"] = Phase80(self.reference)
         self.layout_cache = Cache(4)
         self.quality_cache = Cache(14)
         self.motion_cache = Cache(9)
@@ -141,9 +142,12 @@ class Service:
 
     def stamp(self, item):
         engine = self.shapers[item["settings"]["glyph_engine"]]
+        engines = {**self.engines, "shaping": engine.version}
+        if item["settings"]["glyph_engine"] == "phase80":
+            engines.update(motion="phase8.0", film="phase8.0-contact")
         return {
             **item,
-            "engine": {**self.engines, "shaping": engine.version},
+            "engine": engines,
             "sources": [engine.provenance],
             "reproduction_sha256": fingerprint(item),
         }
@@ -193,9 +197,10 @@ class Service:
                 else ""
             )
             current = result["reproduction_sha256"]
-            if prior and prior != current and "glyph_engine" not in raw.get("settings", {}):
+            if prior and prior != current:
                 old_item = self.normalize(raw)
-                old_item["settings"].pop("glyph_engine")
+                for key in {"glyph_engine", "lift"} - raw.get("settings", {}).keys():
+                    old_item["settings"].pop(key, None)
                 current = fingerprint(old_item)
             if prior and prior != current:
                 notice += " 保存時の設定ハッシュと異なるため再計算します。"
@@ -267,7 +272,9 @@ class Service:
 
     def pages(self, item, check):
         engine = self.shapers[item["settings"]["glyph_engine"]]
-        settings = subset(item["settings"], FLOW_KEYS)
+        cfg = item["settings"]
+        keys = FLOW_KEYS + (("sweep", "hook", "stop") if cfg["glyph_engine"] == "phase80" else ())
+        settings = subset(cfg, keys)
         data = {key: item[key] for key in ("text", "library", "occurrences")}
         key = fingerprint([engine.version, settings, data])
         return key, self.layout_cache.get(
@@ -281,7 +288,10 @@ class Service:
         )
 
     def timed(self, doc, cfg, key, check):
+        modern = cfg["glyph_engine"] == "phase80"
         motion_keys = tuple(subset(cfg, TIME_KEYS).values())
+        if modern:
+            motion_keys += (cfg["lift"],)
 
         def create():
             if not any(g["strokes"] for g in doc["glyphs"]):
@@ -294,15 +304,21 @@ class Service:
                 stop_gain=cfg["stop"],
                 hook_gain=cfg["hook"],
             )
+            if modern:
+                from ..phase80.motion import Settings as MovementSettings
+                from ..phase80.motion import motion as movement
+
+                return movement(doc, MovementSettings(**vars(limits), lift_gain=cfg["lift"]), check=check)
             return motion(doc, limits, check=check)
 
         return self.motion_cache.get((key, motion_keys), create)
 
     def deposited(self, track, cfg, check):
-        key = (track["motion_sha256"], *subset(cfg, INK_KEYS).values())
+        variant = "phase80" if cfg["glyph_engine"] == "phase80" else "E"
+        key = (track["motion_sha256"], variant, *subset(cfg, INK_KEYS).values())
 
         def create():
-            layer = film(track, cfg["pen"], width_mm=cfg["width_mm"], check=check)
+            layer = film(track, cfg["pen"], variant, width_mm=cfg["width_mm"], check=check)
             color = np.array([int(cfg["color"][i : i + 2], 16) for i in (1, 3, 5)])
             layer["pigment"] = (-np.log((color + 0.5) / 255.5) / 2.65).round(6).tolist()
             layer["ink_color"] = cfg["color"]
@@ -327,7 +343,7 @@ class Service:
         for i, (key, engine) in enumerate(self.shapers.items()):
             cfg = item["settings"] | {"glyph_engine": key}
             candidate = item | {"settings": cfg}
-            update(8 + i * 45, GLYPH_ENGINES[key] + "を生成")
+            update(8 + i * 87 // len(self.shapers), GLYPH_ENGINES[key] + "を生成")
             layout_key, (pages, _) = self.pages(candidate, check)
             if page_index >= len(pages):
                 rows.append({"engine": key, "page_count": len(pages), "image": None})

@@ -83,9 +83,9 @@ class Phase70Tests(unittest.TestCase):
 
         difference = self.service.run(item, 0, "compare", noop, noop)
         self.assertEqual(
-            [r["engine"] for r in difference["renders"]], ["phase312", "phase70"]
+            [r["engine"] for r in difference["renders"]], ["phase312", "phase70", "phase80"]
         )
-        self.assertNotEqual(*(r["image"] for r in difference["renders"]))
+        self.assertNotEqual(*(r["image"] for r in difference["renders"][:2]))
         cfg = item["settings"]
         cfg["glyph_engine"] = "phase70"
         self.assertEqual(

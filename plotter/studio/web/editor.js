@@ -15,7 +15,7 @@ function line(a, b) {
   return [a, [0,1].map((i) => a[i]+(b[i]-a[i])/3), [0,1].map((i) => a[i]+(b[i]-a[i])*2/3), b];
 }
 
-export function glyphEditor({ apply, save, compareTransfer, draftChanged }) {
+export function glyphEditor({ apply, save, compareTransfer, reviewMotion, draftChanged }) {
   const board = $("edit-board");
   const strokeMenu = $("edit-stroke");
   const componentMenu = $("edit-component");
@@ -47,6 +47,14 @@ export function glyphEditor({ apply, save, compareTransfer, draftChanged }) {
     const methods = {"role-template":"役割別の軌跡", "anchored-motion":"端点を保つ軌跡", "learned-motion":"筆画見本", retained:"元の軌跡", authored:"設計字形"};
     $("part-trace").textContent = (glyph?.component_decisions || []).map(({component,method,reason}) =>
       `${component} ${methods[method]}${reason ? `（${reasons[reason] || reason}）` : ""}`).join(" · ");
+    const goals = {stop:"とめ", hook:"はね", "left-sweep":"左払い", "right-sweep":"右払い", dot:"点", curve:"曲線"};
+    const movement = glyph?.local[which]?.movement;
+    const inspect = $("review-stroke-motion");
+    inspect.hidden = !movement;
+    inspect.disabled = changed;
+    $("stroke-motion-note").textContent = movement
+      ? `${goals[movement.goal]} · ${movement.geometry === "retained" ? "既存の軌跡" : "運筆から組み立てた軌跡"}`
+      : "";
     draftChanged(changed);
   }
 
@@ -220,6 +228,7 @@ export function glyphEditor({ apply, save, compareTransfer, draftChanged }) {
     const alt = $("edit-alt").value;
     apply(glyph, {alt}, $("edit-scope").value);
   };
+  $("review-stroke-motion").onclick = () => reviewMotion(glyph, which);
   $("plan-part").onclick = () => compareTransfer(glyph, Number(part), payload());
   $("apply-edit").onclick = () => apply(glyph, payload(), $("edit-scope").value);
   $("save-glyph").onclick = () => save(glyph, payload());

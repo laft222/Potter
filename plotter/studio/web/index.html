@@ -118,6 +118,7 @@
       </section>
       <section class="settings" id="pen-settings">
         <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
+        <p class="note" id="phase80-note" hidden>運筆版はとめ・はね・払いで字形と動作を再計算します。</p>
         <p class="note" id="phase70-note" hidden>Phase 7.0の部品生成は「熟練」で使えます。端正・走り書きは従来字形を使います。</p>
         <h3>書体</h3>
         <div class="style-picker" role="group" aria-label="書体">
@@ -144,6 +145,7 @@
             <label class="field">払い<input data-setting="sweep" type="number" min="0.45" max="1.7" step="0.01"></label>
             <label class="field">とめ<input data-setting="stop" type="number" min="0.45" max="1.7" step="0.01"></label>
             <label class="field">はね<input data-setting="hook" type="number" min="0.45" max="1.7" step="0.01"></label>
+            <label class="field" id="lift-setting" hidden>離筆の高さ・解放<input data-setting="lift" type="number" min="0.55" max="1.55" step="0.01"></label>
             <label class="field">変動シード<input data-setting="seed" type="number" min="0" max="2147483647" step="1"></label>
           </div>
         </details>
@@ -180,6 +182,8 @@
           <button id="save-glyph" class="wide">字形をライブラリに登録</button>
           <button id="plan-part" class="wide" hidden>同じ役割の部品への転用を比較</button>
           <p id="part-trace" class="note"></p>
+          <button id="review-stroke-motion" class="wide" hidden>選択筆画の終筆を見る</button>
+          <p id="stroke-motion-note" class="note"></p>
           <p id="edit-error" class="note" role="status"></p>
         </div>
         <div class="edit-buttons applied-edits" role="group" aria-label="適用済みの字形の履歴">
@@ -195,7 +199,7 @@
         <div class="timeline-controls">
           <button id="play" class="play" aria-label="再生" disabled>▶</button>
           <div class="seek-wrap"><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="再生時刻" disabled><div class="time-readout"><label><input id="seek-time" type="number" min="0" max="1" step="0.01" value="0" aria-label="指定時刻（秒）" disabled> 秒</label><span id="time">0.0 / 0.0 秒</span></div></div>
-          <label class="play-speed"><span>再生速度</span><select id="speed" aria-label="再生速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <label class="play-speed"><span>再生速度</span><select id="speed" aria-label="再生速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
         </div>
         <div class="trace-options"><label><input id="show-air" type="checkbox" checked> 離筆</label><label><input id="show-order" type="checkbox"> 筆順と始終点</label><span id="cursor-status">XY —</span></div>
         <details id="motion-details" class="advanced"><summary>筆圧・速度・加速度のグラフ</summary><p id="motion-totals" class="note"></p><div id="graphs"></div></details>

@@ -6,7 +6,7 @@ from itertools import pairwise
 import numpy as np
 from PIL import Image
 
-MODES = ("B", "C", "D", "E", "F", "G", "negative")
+MODES = ("B", "C", "D", "E", "F", "G", "negative", "phase80")
 
 
 @dataclass(frozen=True)
@@ -71,6 +71,10 @@ def reservoir(t, transfer, speed, pen):
 
 
 def profile(event, pen, variant, absorption, calibration=None):
+    if variant == "phase80":
+        from ..phase80.ink import profile as contact_profile
+
+        return contact_profile(event, pen, absorption)
     samples = event["samples"]
     xy = np.asarray(samples["xy_mm"])
     p, speed, t, tilt = [
@@ -161,7 +165,7 @@ def film(
         if out
         else pen.diameter_mm
     )
-    multiplier = width_mm / mean if width_mm is not None else 1.0
+    multiplier = width_mm / mean if width_mm is not None and mean > 0 else 1.0
     for row in out:
         for key in ("axis_ratio", "width_mm", "optical_density"):
             value = np.asarray(row[key])

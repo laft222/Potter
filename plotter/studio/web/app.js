@@ -215,6 +215,7 @@ function reflect() {
   });
   document.querySelectorAll("[data-style]").forEach((node) => node.setAttribute("aria-pressed",String(node.dataset.style === cfg.style)));
   $("phase70-note").hidden = cfg.glyph_engine !== "phase70";
+  $("phase80-note").hidden = $("lift-setting").hidden = cfg.glyph_engine !== "phase80";
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
   $("text").value = project.text;
@@ -332,6 +333,7 @@ $("compare-engine").onclick = async () => {
     img.src = row.image;
     return compareFigure(`${label} · 補完 ${row.fallbacks} · 未対応 ${row.unsupported}`, img);
   });
+  $("compare-grid").classList.toggle("three-engines", figures.length === 3);
   $("compare-grid").replaceChildren(...figures);
   $("engine-compare").showModal();
 };
@@ -383,6 +385,11 @@ async function compareTransfer(glyph, part, edit) {
 
 const editor = glyphEditor({
   compareTransfer,
+  reviewMotion(glyph, stroke) {
+    const index = result.document.glyphs.findIndex((g) => g.index === glyph.index);
+    $("motion-details").open = true;
+    player.seekStroke(index, stroke);
+  },
   draftChanged(changed) {
     draftModified = changed;
     syncAppliedHistory();

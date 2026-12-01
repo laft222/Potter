@@ -248,6 +248,25 @@ class Phase70(Phase312):
                 slot["component_decisions"] = [asdict(d) for d in decisions]
             yield slot
 
+class Phase80(Phase70):
+    version = "phase8.0-studio/1"
+
+    def __init__(self, reference):
+        super().__init__(reference)
+        self.stroke_tags = lru_cache(maxsize=4096)(self.read_stroke_tags)
+
+    def read_stroke_tags(self, char):
+        if not self.reference.has(char):
+            return ()
+        return tuple(stroke.kind for stroke in self.reference.read(char).strokes)
+
+    def shape_line(self, line, settings, edited, offset, check):
+        from ..phase80.plan import build
+
+        for slot in super().shape_line(line, settings, edited, offset, check):
+            yield build(slot, self.stroke_tags(slot["character"]), settings)
+
+
 def separated(strokes):
     # Some imported reference paths contain separate SVG subpaths within one
     # stroke record. Lift explicitly between them instead of drawing across a gap.
