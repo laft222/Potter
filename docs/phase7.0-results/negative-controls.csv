@@ -1,0 +1,8 @@
+test,strokes,stroke_delta,lost_contacts,added_contacts,extent_log,part_offset,grid_cells,reference_distance,outside_cell,disconnected_path,flags
+original,9,0,0,0,0.0,2.6707,39,2.0032,False,False,
+missing_speech,2,-7,,,0.6265,,16,1.4306,False,False,stroke-count-review|extent-review
+extreme_shear,9,0,0,0,0.3447,3.6156,41,6.9445,True,False,extent-review
+foreign_component,5,-4,,,0.0379,,28,2.8426,False,False,stroke-count-review
+false_join,8,-1,,,0.001,,39,2.1612,False,True,stroke-count-review
+shifted_component,9,0,0,0,0.3274,19.5795,41,5.4067,False,False,component-offset-review
+mixed_same_structure,9,0,0,0,0.0396,6.6463,40,3.173,False,False,

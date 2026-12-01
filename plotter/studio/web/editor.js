@@ -15,7 +15,7 @@ function line(a, b) {
   return [a, [0,1].map((i) => a[i]+(b[i]-a[i])/3), [0,1].map((i) => a[i]+(b[i]-a[i])*2/3), b];
 }
 
-export function glyphEditor({ apply, save, draftChanged }) {
+export function glyphEditor({ apply, save, compareTransfer, draftChanged }) {
   const board = $("edit-board");
   const strokeMenu = $("edit-stroke");
   const componentMenu = $("edit-component");
@@ -38,7 +38,16 @@ export function glyphEditor({ apply, save, draftChanged }) {
     $("redo-edit").disabled = !redo.length;
     $("add-stroke").disabled = draft.length >= 64;
     $("save-glyph").disabled = !draft.length;
-    draftChanged(JSON.stringify(draft) !== baseDraft);
+    const changed = JSON.stringify(draft) !== baseDraft;
+    const component = part === "all" ? null : glyph?.components[Number(part)];
+    $("plan-part").hidden = !glyph?.component_decisions?.length;
+    $("plan-part").disabled = !changed || !component?.authored || !component.role || glyph.source === "edited";
+    const reasons = {"stroke-length":"筆画長", "internal-contact":"部品内の接触",
+      "host-contact":"周囲との接触", "unsupported-stroke-map":"筆画対応"};
+    const methods = {"role-template":"役割別の軌跡", "anchored-motion":"端点を保つ軌跡", "learned-motion":"筆画見本", retained:"元の軌跡", authored:"設計字形"};
+    $("part-trace").textContent = (glyph?.component_decisions || []).map(({component,method,reason}) =>
+      `${component} ${methods[method]}${reason ? `（${reasons[reason] || reason}）` : ""}`).join(" · ");
+    draftChanged(changed);
   }
 
   function draw(focus) {
@@ -142,7 +151,7 @@ export function glyphEditor({ apply, save, draftChanged }) {
   });
 
   strokeMenu.addEventListener("change", () => pick(Number(strokeMenu.value)));
-  componentMenu.addEventListener("change", () => { part = componentMenu.value; draw(); });
+  componentMenu.addEventListener("change", () => { part = componentMenu.value; refresh(); });
   $("add-stroke").onclick = () => {
     record();
     const group = part === "all" ? Math.min(64,Math.max(-1,...draft.map((r) => r.part))+1) : Number(part);
@@ -211,6 +220,7 @@ export function glyphEditor({ apply, save, draftChanged }) {
     const alt = $("edit-alt").value;
     apply(glyph, {alt}, $("edit-scope").value);
   };
+  $("plan-part").onclick = () => compareTransfer(glyph, Number(part), payload());
   $("apply-edit").onclick = () => apply(glyph, payload(), $("edit-scope").value);
   $("save-glyph").onclick = () => save(glyph, payload());
 
@@ -236,7 +246,7 @@ export function glyphEditor({ apply, save, draftChanged }) {
       undo = [];
       redo = [];
       $("edit-char").textContent = glyph.character;
-      $("edit-source").textContent = ({authored:"設計字形", edited:"編集済み", unsupported:"未対応", "KanjiVG fallback":"補完字形", "KanjiVG reference":"KanjiVG参考字形", "learned components":"学習部品", "rule components":"規則による部品", "partial with KanjiVG":"部品の一部を補完", "authored punctuation":"設計記号", "authored small kana":"設計小書き文字", "authored kana with mark":"設計字形・濁点等"})[glyph.source] || glyph.source;
+      $("edit-source").textContent = ({authored:"設計字形", edited:"編集済み", unsupported:"未対応", "KanjiVG fallback":"補完字形", "KanjiVG reference":"KanjiVG参考字形", "learned components":"学習部品", "rule components":"規則による部品", "partial with KanjiVG":"部品の一部を補完", "role-conditioned":"役割別の字形","role-conditioned + KanjiVG":"役割別の字形・一部補完","authored phase7":"Phase 7.0設計字形","learned motion + KanjiVG":"筆画見本・一部補完","authored punctuation":"設計記号", "authored small kana":"設計小書き文字", "authored kana with mark":"設計字形・濁点等"})[glyph.source] || glyph.source;
       $("edit-alt").value = glyph.alt || "hand";
       refresh();
     },

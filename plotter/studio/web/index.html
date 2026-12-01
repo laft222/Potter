@@ -54,6 +54,7 @@
         <div class="switch" aria-label="プレビュー表示">
           <button id="show-ink" type="button" aria-pressed="true">完成</button>
           <button id="show-path" type="button" aria-pressed="false">中心軌跡</button>
+          <button id="compare-engine" type="button" hidden>新旧比較</button>
         </div>
       </div>
       <div class="paper-info"><span class="paper-icon" aria-hidden="true">▤</span><span id="paper-info">A5 <span>·</span> 横書き</span></div>
@@ -116,6 +117,8 @@
         <div class="background-tools"><label class="file-button" for="background">背景画像を追加</label><button id="clear-background" disabled>背景を外す</button><input id="background" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
       </section>
       <section class="settings" id="pen-settings">
+        <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
+        <p class="note" id="phase70-note" hidden>Phase 7.0の部品生成は「熟練」で使えます。端正・走り書きは従来字形を使います。</p>
         <h3>書体</h3>
         <div class="style-picker" role="group" aria-label="書体">
           <button data-style="neat"><span class="style-glyph" aria-hidden="true"></span><small>端正</small></button>
@@ -151,7 +154,7 @@
           <div class="edit-heading"><h3 id="edit-char"></h3><small id="edit-source"></small></div>
           <svg id="edit-board" viewBox="-12 -12 124 124" role="group" aria-label="字形の制御点"></svg>
           <div class="pair">
-            <label class="field">代替字形<select id="edit-alt"><option value="hand">現在の書体</option><option value="neat">端正</option><option value="fluent">熟練</option><option value="quick">走り書き</option><option value="reference">KanjiVG参考字形</option></select></label>
+            <label class="field">代替字形<select id="edit-alt"><option value="hand">現在の書体</option><option value="neat">端正</option><option value="fluent">熟練</option><option value="quick">走り書き</option><option value="baseline">Phase 3.12従来字形</option><option value="reference">KanjiVG参考字形</option></select></label>
             <label class="field">対象<select id="edit-scope"><option value="one">選択文字のみ</option><option value="all">同じ文字すべて</option></select></label>
           </div>
           <button id="apply-alt" class="wide">代替を適用</button>
@@ -175,6 +178,8 @@
           </details>
           <div class="edit-buttons commit-edit"><button id="undo-edit">下書きを取り消す</button><button id="redo-edit">下書きをやり直す</button><button id="apply-edit" class="primary">字形を適用</button></div>
           <button id="save-glyph" class="wide">字形をライブラリに登録</button>
+          <button id="plan-part" class="wide" hidden>同じ役割の部品への転用を比較</button>
+          <p id="part-trace" class="note"></p>
           <p id="edit-error" class="note" role="status"></p>
         </div>
         <div class="edit-buttons applied-edits" role="group" aria-label="適用済みの字形の履歴">
@@ -267,5 +272,16 @@
   </dialog>
   <input id="project-file" type="file" accept=".json,application/json" hidden>
   <input id="library-file" type="file" accept=".json,application/json" hidden>
+  <dialog id="engine-compare" aria-labelledby="compare-title">
+    <div class="dialog-head"><h2 id="compare-title">字形エンジンを比較</h2><form method="dialog"><button>閉じる</button></form></div>
+    <p id="compare-page" class="note"></p>
+    <div id="compare-grid" class="compare-grid"></div>
+  </dialog>
+  <dialog id="component-compare" aria-labelledby="component-title">
+    <div class="dialog-head"><h2 id="component-title">部品の転用を比較</h2><form method="dialog"><button>閉じる</button></form></div>
+    <label class="field">適用先候補<select id="part-candidate"></select></label>
+    <div id="component-grid" class="compare-grid"></div>
+    <button id="confirm-part" class="primary">原字と選択した1字に適用</button>
+  </dialog>
 </body>
 </html>

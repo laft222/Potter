@@ -1,0 +1,9 @@
+Phase 7.0 Python (6): PASS.
+Baseline Studio Python (8): PASS.
+Chromium Phase 7.0: engine switch, paired rendering, component edit preview, apply and undo: PASS.
+Chromium Phase 5.0: generation and cache invalidation, motion timeline, glyph editor,
+quality repair, save/load, downloads, OCR, cancellation, long documents and mobile: PASS.
+Chromium Phase 6.0: validation of inert G-code, XYZ replay, calibration and hard lock: PASS.
+The full Python discovery run before the added roof regression test ran 183 tests,
+with 20 skipped and 2 legacy errors. Both errors (Phase 2.3 and Phase 2.9) required
+runs/phase2/models/klee.json.gz, absent in this checkout.

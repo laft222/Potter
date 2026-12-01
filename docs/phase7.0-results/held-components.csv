@@ -1,0 +1,9 @@
+character,source,masked_parts,strokes,stroke_delta,lost_contacts,added_contacts,extent_log,part_offset,grid_cells,reference_distance,outside_cell
+里,role-conditioned + KanjiVG,,7,0,0,0,0.0097,,47,1.3345,False
+界,learned motion + KanjiVG,田,9,0,0,0,0.0,,44,0.3778,False
+畑,learned motion + KanjiVG,田,9,0,0,0,0.0,,46,0.2333,False
+期,role-conditioned + KanjiVG,月,12,0,0,0,0.0,,58,0.7274,False
+脚,role-conditioned + KanjiVG,月,11,0,0,0,0.0,,55,0.3272,False
+練,role-conditioned + KanjiVG,糸,14,0,0,0,0.0,,66,0.5863,False
+線,role-conditioned + KanjiVG,糸,15,0,0,0,0.0,,67,0.4931,False
+組,KanjiVG fallback,月|糸,11,0,0,0,0.0,,56,0.0,False

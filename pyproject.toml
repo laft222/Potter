@@ -30,7 +30,7 @@ phase32 = ["transformers==4.52.4", "torch>=2.6,<3"]
 phase28 = ["torch>=2.3,<3"]
 
 [tool.setuptools]
-packages = ["plotter", "plotter.phase12", "plotter.phase13", "plotter.phase14", "plotter.phase2", "plotter.phase21", "plotter.phase22", "plotter.phase23", "plotter.phase24", "plotter.phase25", "plotter.phase26", "plotter.phase27", "plotter.phase28", "plotter.phase29", "plotter.phase30", "plotter.phase31", "plotter.phase32", "plotter.phase33", "plotter.phase34", "plotter.phase35", "plotter.natural_hand", "plotter.rhythm", "plotter.observed_hand", "plotter.mature_hand", "plotter.designed_hand", "plotter.phase312", "plotter.phase40", "plotter.phase60", "plotter.studio"]
+packages = ["plotter", "plotter.phase12", "plotter.phase13", "plotter.phase14", "plotter.phase2", "plotter.phase21", "plotter.phase22", "plotter.phase23", "plotter.phase24", "plotter.phase25", "plotter.phase26", "plotter.phase27", "plotter.phase28", "plotter.phase29", "plotter.phase30", "plotter.phase31", "plotter.phase32", "plotter.phase33", "plotter.phase34", "plotter.phase35", "plotter.natural_hand", "plotter.rhythm", "plotter.observed_hand", "plotter.mature_hand", "plotter.designed_hand", "plotter.phase312", "plotter.phase40", "plotter.phase60", "plotter.phase70", "plotter.studio"]
 
 [tool.setuptools.package-data]
 "plotter.phase60" = ["*.toml"]

@@ -138,7 +138,8 @@ async function run(operation="preview", options, onProgress) {
   $("cancel").disabled = false;
   message(preview ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
   try {
-    const payload = operation === "plotter" ? {document: project, plotter: options} : project;
+    const payload = operation === "plotter" ? {document: project, plotter: options}
+      : operation === "component" ? {document: project, transfer: options} : project;
     const file = await getJobFile({project:payload,operation,page:currentPage},stamp,(status)=>{
       if (stamp !== epoch) return;
       onProgress?.(status);
@@ -155,6 +156,11 @@ async function run(operation="preview", options, onProgress) {
       if (stamp !== epoch) return;
       message("プロッターの計算が完了しました。",false,100);
       return plan;
+    } else if (operation === "compare" || operation === "component") {
+      const comparison = await file.json();
+      if (stamp !== epoch) return;
+      message(operation === "compare" ? "比較を表示しました。" : "部品転用候補を調べました。",false,100);
+      return comparison;
     } else if (operation === "ocr") {
       const reading = await file.json();
       if (stamp !== epoch) return;
@@ -208,6 +214,7 @@ function reflect() {
     displayValue(node);
   });
   document.querySelectorAll("[data-style]").forEach((node) => node.setAttribute("aria-pressed",String(node.dataset.style === cfg.style)));
+  $("phase70-note").hidden = cfg.glyph_engine !== "phase70";
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
   $("text").value = project.text;
@@ -307,7 +314,75 @@ function moveApplied(source, destination) {
 $("undo-applied").onclick = () => moveApplied(applied.undo, applied.redo);
 $("redo-applied").onclick = () => moveApplied(applied.redo, applied.undo);
 
+function compareFigure(caption, visual) {
+  const figure = element("figure");
+  figure.append(element("figcaption", caption), visual);
+  return figure;
+}
+
+$("compare-engine").onclick = async () => {
+  const comparison = await run("compare");
+  if (!comparison) return;
+  $("compare-page").textContent = `ページ ${comparison.page} · 用紙・文字サイズ・筆記設定は共通です。`;
+  const figures = comparison.renders.map((row) => {
+    const label = info.glyph_engines[row.engine];
+    if (!row.image) return compareFigure(label, element("p", "このページはありません。"));
+    const img = element("img");
+    img.alt = label + "で生成した用紙";
+    img.src = row.image;
+    return compareFigure(`${label} · 補完 ${row.fallbacks} · 未対応 ${row.unsupported}`, img);
+  });
+  $("compare-grid").replaceChildren(...figures);
+  $("engine-compare").showModal();
+};
+
+function transferFigure(label, rows, component) {
+  const drawing = svg("svg", {viewBox:"-10 -10 120 120",role:"img","aria-label":label});
+  drawing.append(svg("path", {d:"M0 0H100V100H0Z",fill:"none",stroke:"#dee6dd","stroke-width":".5"}));
+  for (const row of rows) {
+    drawing.append(svg("path", {d:path(row.cubics),fill:"none",
+      stroke:row.part === component ? "#23745c" : "#455459","stroke-width":"2.1","stroke-linecap":"round"}));
+  }
+  return compareFigure(label,drawing);
+}
+
+async function compareTransfer(glyph, part, edit) {
+  const owner = project, page = result;
+  const comparison = await run("component", {index:glyph.index, part, edit});
+  if (!comparison || owner !== project || page !== result) return;
+  const candidates = comparison.candidates;
+  if (!candidates.length) {
+    $("edit-error").textContent = "このページに、同じ部品の役割と筆画構成を持つ変更候補がありません。";
+    return;
+  }
+  const field = $("part-candidate"), grid = $("component-grid"), dialog = $("component-compare");
+  $("component-title").textContent = `「${comparison.component}」の転用を比較`;
+  field.replaceChildren(...candidates.map((row,i) => {
+    const option = element("option", `${row.character} · 本文の ${row.index + 1} 字目`);
+    option.value = String(i);
+    return option;
+  }));
+  const paint = () => {
+    const row = candidates[Number(field.value)];
+    grid.replaceChildren(transferFigure("変更前",row.before,row.part),
+      transferFigure("変更後",row.edit.strokes,row.part));
+  };
+  field.onchange = paint;
+  paint();
+  $("confirm-part").onclick = () => {
+    if (project !== owner || result !== page) return;
+    const row = candidates[Number(field.value)];
+    dialog.close();
+    changeApplied(({occurrences}) => {
+      occurrences[glyph.index] = {...edit,character:glyph.character};
+      occurrences[row.index] = {...row.edit,character:row.character};
+    });
+  };
+  dialog.showModal();
+}
+
 const editor = glyphEditor({
+  compareTransfer,
   draftChanged(changed) {
     draftModified = changed;
     syncAppliedHistory();
@@ -624,6 +699,14 @@ async function boot() {
   try {
     info = await (await request("/api/info")).json();
     project = clone(info.project);
+    const engines = Object.entries(info.glyph_engines || {});
+    $("glyph-engine-field").hidden = engines.length < 2;
+    $("compare-engine").hidden = engines.length < 2;
+    $("glyph-engine").replaceChildren(...engines.map(([id,label]) => {
+      const option = element("option",label);
+      option.value = id;
+      return option;
+    }));
     plotter.setup(info.plotter);
     const template = $("template");
     for (const [id, spec] of Object.entries(info.templates)) {

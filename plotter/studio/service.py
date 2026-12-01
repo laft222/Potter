@@ -16,9 +16,10 @@ from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
 from . import export, ocr
-from .layout import FLOW_KEYS, Phase312, paginate, translated
+from .layout import FLOW_KEYS, Phase70, Phase312, paginate, translated
+from .parts import plan_transfer
 from .plotter_jobs import options_metadata, simulate
-from .project import PAPERS, SCHEMA, STYLES, TEMPLATES, project
+from .project import GLYPH_ENGINES, PAPERS, SCHEMA, STYLES, TEMPLATES, project
 from .quality import motion_quality, quality
 
 TIME_KEYS = ("pressure", "draw_speed", "air_speed", "sweep", "stop", "hook")
@@ -119,6 +120,9 @@ class Service:
         else:
             self.reference = None
         self.engine = engine
+        self.shapers = {"phase312": engine}
+        if self.reference is not None:
+            self.shapers["phase70"] = Phase70(self.reference)
         self.layout_cache = Cache(4)
         self.quality_cache = Cache(14)
         self.motion_cache = Cache(9)
@@ -130,13 +134,17 @@ class Service:
             self.reference.close()
 
     def normalize(self, raw):
-        return project(raw, self.defaults, self.config["max_text"])
+        item = project(raw, self.defaults, self.config["max_text"])
+        if item["settings"]["glyph_engine"] not in self.shapers:
+            raise ValueError("この環境では指定された字形エンジンを利用できません。")
+        return item
 
     def stamp(self, item):
+        engine = self.shapers[item["settings"]["glyph_engine"]]
         return {
             **item,
-            "engine": {**self.engines, "shaping": self.engine.version},
-            "sources": [self.engine.provenance],
+            "engine": {**self.engines, "shaping": engine.version},
+            "sources": [engine.provenance],
             "reproduction_sha256": fingerprint(item),
         }
 
@@ -148,6 +156,7 @@ class Service:
             "papers": PAPERS,
             "templates": TEMPLATES,
             "styles": STYLES,
+            "glyph_engines": {key: GLYPH_ENGINES[key] for key in self.shapers},
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
             "plotter": options_metadata(self.plotter_profile),
@@ -183,7 +192,12 @@ class Service:
                 )
                 else ""
             )
-            if prior and prior != result["reproduction_sha256"]:
+            current = result["reproduction_sha256"]
+            if prior and prior != current and "glyph_engine" not in raw.get("settings", {}):
+                old_item = self.normalize(raw)
+                old_item["settings"].pop("glyph_engine")
+                current = fingerprint(old_item)
+            if prior and prior != current:
                 notice += " 保存時の設定ハッシュと異なるため再計算します。"
             return {"project": result, "notice": notice}
         # Phase 3.11–4.0 centerline documents, optionally wrapped by a CLI.
@@ -252,12 +266,12 @@ class Service:
         }
 
     def pages(self, item, check):
-        shape = self.engine.version
+        engine = self.shapers[item["settings"]["glyph_engine"]]
         settings = subset(item["settings"], FLOW_KEYS)
         data = {key: item[key] for key in ("text", "library", "occurrences")}
-        key = fingerprint([shape, settings, data])
+        key = fingerprint([engine.version, settings, data])
         return key, self.layout_cache.get(
-            key, lambda: paginate(self.engine, item, check)
+            key, lambda: paginate(engine, item, check)
         )
 
     def inspection(self, item, doc, key, check):
@@ -308,11 +322,45 @@ class Service:
             lambda: export.print_page(item, track, layer, dpi, check),
         )
 
+    def comparison(self, item, page_index, update, check):
+        rows = []
+        for i, (key, engine) in enumerate(self.shapers.items()):
+            cfg = item["settings"] | {"glyph_engine": key}
+            candidate = item | {"settings": cfg}
+            update(8 + i * 45, GLYPH_ENGINES[key] + "を生成")
+            layout_key, (pages, _) = self.pages(candidate, check)
+            if page_index >= len(pages):
+                rows.append({"engine": key, "page_count": len(pages), "image": None})
+                continue
+            doc = pages[page_index]
+            track, _ = self.timed(doc, cfg, (layout_key, page_index), check)
+            ink_key, (layer, _) = self.deposited(track, cfg, check)
+            dpi = self.config["preview_dpi"]
+            image, _ = self.painted(candidate, track, layer, ink_key, dpi, check)
+            rows.append({
+                "engine": key, "version": engine.version, "page_count": len(pages),
+                "fallbacks": sum("kanjivg" in g["source"].lower() for g in doc["glyphs"]),
+                "unsupported": sum(g["source"] == "unsupported" for g in doc["glyphs"]),
+                "image": "data:image/png;base64," + base64.b64encode(export.png(image, dpi)).decode("ascii"),
+            })
+        return {"page": page_index + 1, "renders": rows}
+
     def run(self, raw, page_index, operation, update, check):
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
+        if operation == "component":
+            if not isinstance(raw, dict):
+                raise TypeError("部品転用の設定を指定してください。")
+            item = self.normalize(raw["document"])
+            _, (pages, _) = self.pages(item, check)
+            if page_index >= len(pages):
+                raise ValueError("選択中のページがありません。")
+            return plan_transfer(pages[page_index], raw.get("transfer"), check)
         item = self.normalize(raw)
         cfg = item["settings"]
+        engine = self.shapers[cfg["glyph_engine"]]
+        if operation == "compare":
+            return self.comparison(item, page_index, update, check)
         if operation == "project":
             return (
                 json_bytes(self.stamp(item)),
@@ -327,7 +375,7 @@ class Service:
         file = f"plotter-{page_index + 1:02d}"
         if operation == "svg":
             return (
-                export.center_svg(doc, cfg, self.engine.provenance),
+                export.center_svg(doc, cfg, engine.provenance),
                 "image/svg+xml",
                 file + "-center.svg",
             )
@@ -336,7 +384,8 @@ class Service:
                 json_bytes(
                     {
                         **doc,
-                        "source": self.engine.provenance,
+                        "source": engine.provenance,
+                        "glyph_engine": engine.version,
                         "mm_per_unit": 0.1,
                         "pen_sequences": [
                             [[i, j]]

@@ -10,6 +10,7 @@ from PIL import Image
 
 SCHEMA = "potter-studio-project/1"
 STYLES = ("neat", "fluent", "quick")
+GLYPH_ENGINES = {"phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）"}
 PAPERS = {
     "A4": (210, 297),
     "A5": (148, 210),
@@ -41,6 +42,7 @@ OPTIONS = {
     "paper": (*PAPERS, "custom"),
     "direction": ("horizontal", "vertical"),
     "style": STYLES,
+    "glyph_engine": tuple(GLYPH_ENGINES),
     "ruling": ("none", "lines", "grid"),
     "parser": ("light", "off", "ginza"),
     "pen": ("oil", "gel"),
@@ -89,7 +91,7 @@ def glyph_edit(value):
     if not isinstance(value, dict):
         raise TypeError("字形の修正データが不正です。")
     alt = value.get("alt", "hand")
-    if alt not in ("hand", "reference", *STYLES):
+    if alt not in ("hand", "reference", "baseline", *STYLES):
         raise ValueError("代替字形が不正です。")
     result = {"alt": alt}
     if "strokes" not in value:
@@ -188,7 +190,8 @@ def project(raw, defaults, max_text, *, check_background=True):
     source = raw.get("settings", {})
     if not isinstance(source, dict):
         raise TypeError("設定が不正です。")
-    settings = defaults | {key: source[key] for key in defaults.keys() & source.keys()}
+    base = {"glyph_engine": "phase312", **defaults}
+    settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:
             raise ValueError(f"{key} の設定値が不正です。")

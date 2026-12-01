@@ -231,3 +231,16 @@ input[type=color] { width: 24px; height: 20px; border: 1px solid var(--line); pa
   .topbar { flex-wrap: wrap; height: auto; min-height: 59px; row-gap: 6px; padding-block: 8px; }
   #plotter-panel { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
 }
+
+
+dialog { max-width: min(900px, 94vw); max-height: 92vh; color: inherit; border: 1px solid #ccd8cc; border-radius: 14px; padding: 18px; background: #f6f9f4; }
+dialog::backdrop { background: #162c2770; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.dialog-head h2 { margin: 0; font-size: 1.2rem; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.compare-grid figure { min-width: 0; margin: 0; }
+.compare-grid figcaption { margin: 4px 0 8px; }
+.compare-grid img, .compare-grid svg { display: block; width: 100%; height: auto; background: white; border: 1px solid #d9e1d7; }
+#engine-compare { width: min(900px, 94vw); }
+#component-compare { width: min(530px, 94vw); }
+#compare-engine { white-space: nowrap; }

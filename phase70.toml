@@ -1,0 +1,25 @@
+[audit]
+joyo = "docs/phase7.0-results/joyo.txt"
+reference = "data/kanjivg.zip"
+studio = "phase50.toml"
+focus = "木林森村想語話読認計河海流湖泳道近遠進通心思情感注早"
+held = "棟樹枯柱校棚諭誌証試講譲漁渓濃測淡済遂逆遍追迷避恩忍態悲曖鬱鑑懸"
+unseen_parts = "里界畑期脚練線組"
+disabled_components = ["田", "月", "糸"]
+
+[documents.letter]
+text = "遠くに住む姉へ\n新しい家にも少し慣れました。\n海の近くを歩くと、昔の話を思い出します。\n秋には一緒に森へ行きましょう。"
+paper = "A5"
+
+[documents.memo]
+text = "日曜日のメモ\n午前９時に駅前集合。\n地図とカメラを忘れずに。\n帰りに牛乳とパンを買う。"
+paper = "A5"
+
+[documents.vertical]
+text = "静かな雨の午後、窓辺で手紙を読みました。\nまた会える日を楽しみにしています。"
+direction = "vertical"
+paper = "A5"
+
+[documents.long]
+text = "手紙を書くために、駅前の店で便箋を選んだ。帰り道、細い路地の奥から猫の鳴き声が聞こえた。夕方の石畳は少し濡れていた。\n翌朝は晴れたので、道に迷いながらも小さな港まで歩いた。潮の香りのする風が吹き、近くの市場では魚や果物が並んでいた。"
+paper = "A4"

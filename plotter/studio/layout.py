@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from dataclasses import replace
+from dataclasses import asdict, replace
 from functools import lru_cache
 from itertools import pairwise
 from threading import Lock
@@ -46,6 +46,7 @@ FLOW_KEYS = (
     "phrase_gap",
     "parser",
     "style",
+    "glyph_engine",
     "neatness",
     "slant",
     "simplification",
@@ -120,6 +121,8 @@ class Phase312:
 
     def make_shape(self, char, style, simplify, variant):
         hand = self.hand(style, simplify)
+        if variant == "baseline":
+            hand = getattr(hand, "baseline", hand)
         glyph = cell(
             char,
             hand.glyph(
@@ -176,8 +179,8 @@ class Phase312:
                         or char in PUNCTUATION
                     ):
                         mode = (
-                            "reference"
-                            if alt == "reference"
+                            alt
+                            if alt in {"reference", "baseline"}
                             else ("running" if alt != "neat" else "separate")
                         )
                         glyph, strokes = self.shape(char, chosen_style, simplify, mode)
@@ -227,6 +230,23 @@ class Phase312:
                     "strokes": strokes,
                 }
 
+
+
+class Phase70(Phase312):
+    version = "phase7.0-studio/1"
+
+    def make_hand(self, style, simplify):
+        from ..phase70.hand import Hand as StructureHand
+
+        return StructureHand(self.reference, style, replace(Settings(), max_detail_trim=simplify))
+
+    def shape_line(self, line, settings, edited, offset, check):
+        for slot in super().shape_line(line, settings, edited, offset, check):
+            if slot["source"] not in {"unsupported", "edited"} and slot["alt"] not in {"reference", "baseline"}:
+                hand = self.hand(slot["style"], settings["simplification"])
+                _, decisions = hand.plan(slot["character"], "learned", slot["variant"] == "running")
+                slot["component_decisions"] = [asdict(d) for d in decisions]
+            yield slot
 
 def separated(strokes):
     # Some imported reference paths contain separate SVG subpaths within one

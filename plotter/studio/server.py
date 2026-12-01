@@ -27,6 +27,8 @@ STATIC = {
 }
 OPERATIONS = {
     "preview",
+    "compare",
+    "component",
     "project",
     "png",
     "svg",
