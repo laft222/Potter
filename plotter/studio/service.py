@@ -16,7 +16,7 @@ from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
 from . import export, ocr
-from .layout import FLOW_KEYS, Phase70, Phase80, Phase312, paginate, translated
+from .layout import FLOW_KEYS, Phase70, Phase80, Phase81, Phase312, paginate, translated
 from .parts import plan_transfer
 from .plotter_jobs import options_metadata, simulate
 from .project import GLYPH_ENGINES, PAPERS, SCHEMA, STYLES, TEMPLATES, project
@@ -124,6 +124,7 @@ class Service:
         if self.reference is not None:
             self.shapers["phase70"] = Phase70(self.reference)
             self.shapers["phase80"] = Phase80(self.reference)
+            self.shapers["phase81"] = Phase81(self.reference)
         self.layout_cache = Cache(4)
         self.quality_cache = Cache(14)
         self.motion_cache = Cache(9)
@@ -145,6 +146,8 @@ class Service:
         engines = {**self.engines, "shaping": engine.version}
         if item["settings"]["glyph_engine"] == "phase80":
             engines.update(motion="phase8.0", film="phase8.0-contact")
+        if item["settings"]["glyph_engine"] == "phase81":
+            engines.update(motion="phase8.1", film="phase8.1-rolling")
         return {
             **item,
             "engine": engines,
@@ -199,7 +202,7 @@ class Service:
             current = result["reproduction_sha256"]
             if prior and prior != current:
                 old_item = self.normalize(raw)
-                for key in {"glyph_engine", "lift"} - raw.get("settings", {}).keys():
+                for key in {"glyph_engine", "lift", "shape_mode"} - raw.get("settings", {}).keys():
                     old_item["settings"].pop(key, None)
                 current = fingerprint(old_item)
             if prior and prior != current:
@@ -273,7 +276,12 @@ class Service:
     def pages(self, item, check):
         engine = self.shapers[item["settings"]["glyph_engine"]]
         cfg = item["settings"]
-        keys = FLOW_KEYS + (("sweep", "hook", "stop") if cfg["glyph_engine"] == "phase80" else ())
+        modern = cfg["glyph_engine"] in {"phase80", "phase81"}
+        keys = FLOW_KEYS + (("sweep", "hook", "stop") if modern else ())
+        if cfg["glyph_engine"] == "phase81":
+            keys += ("shape_mode",)
+            if cfg["shape_mode"] == "dynamic":
+                keys += ("draw_speed",)
         settings = subset(cfg, keys)
         data = {key: item[key] for key in ("text", "library", "occurrences")}
         key = fingerprint([engine.version, settings, data])
@@ -288,7 +296,7 @@ class Service:
         )
 
     def timed(self, doc, cfg, key, check):
-        modern = cfg["glyph_engine"] == "phase80"
+        modern = cfg["glyph_engine"] in {"phase80", "phase81"}
         motion_keys = tuple(subset(cfg, TIME_KEYS).values())
         if modern:
             motion_keys += (cfg["lift"],)
@@ -308,13 +316,19 @@ class Service:
                 from ..phase80.motion import Settings as MovementSettings
                 from ..phase80.motion import motion as movement
 
-                return movement(doc, MovementSettings(**vars(limits), lift_gain=cfg["lift"]), check=check)
+                policy = None
+                if cfg["glyph_engine"] == "phase81":
+                    from ..phase81.motion import Policy
+
+                    policy = Policy()
+                return movement(doc, MovementSettings(**vars(limits), lift_gain=cfg["lift"]),
+                                check=check, policy=policy)
             return motion(doc, limits, check=check)
 
         return self.motion_cache.get((key, motion_keys), create)
 
     def deposited(self, track, cfg, check):
-        variant = "phase80" if cfg["glyph_engine"] == "phase80" else "E"
+        variant = cfg["glyph_engine"] if cfg["glyph_engine"] in {"phase80", "phase81"} else "E"
         key = (track["motion_sha256"], variant, *subset(cfg, INK_KEYS).values())
 
         def create():
@@ -338,15 +352,25 @@ class Service:
             lambda: export.print_page(item, track, layer, dpi, check),
         )
 
-    def comparison(self, item, page_index, update, check):
+    def comparison(self, item, page_index, update, check, *, by_speed=False):
         rows = []
-        for i, (key, engine) in enumerate(self.shapers.items()):
-            cfg = item["settings"] | {"glyph_engine": key}
+        if by_speed:
+            if "phase81" not in self.shapers:
+                raise ValueError("この環境では筆記速度を比較できません。")
+            views = [("phase81", {"draw_speed": speed}, f"{label} {speed} mm/s")
+                     for label, speed in (("低速",28), ("通常",57), ("高速",93))]
+        elif item["settings"]["glyph_engine"] == "phase81":
+            views = [(key, {}, GLYPH_ENGINES[key]) for key in ("phase80", "phase81")]
+        else:
+            views = [(key, {}, GLYPH_ENGINES[key]) for key in self.shapers if key != "phase81"]
+        for i, (key, overrides, label) in enumerate(views):
+            engine = self.shapers[key]
+            cfg = item["settings"] | {"glyph_engine": key} | overrides
             candidate = item | {"settings": cfg}
-            update(8 + i * 87 // len(self.shapers), GLYPH_ENGINES[key] + "を生成")
+            update(8 + i * 87 // len(views), label + "を生成")
             layout_key, (pages, _) = self.pages(candidate, check)
             if page_index >= len(pages):
-                rows.append({"engine": key, "page_count": len(pages), "image": None})
+                rows.append({"engine": key, "label": label, "page_count": len(pages), "image": None})
                 continue
             doc = pages[page_index]
             track, _ = self.timed(doc, cfg, (layout_key, page_index), check)
@@ -354,7 +378,8 @@ class Service:
             dpi = self.config["preview_dpi"]
             image, _ = self.painted(candidate, track, layer, ink_key, dpi, check)
             rows.append({
-                "engine": key, "version": engine.version, "page_count": len(pages),
+                "engine": key, "label": label, "version": engine.version, "page_count": len(pages),
+                "centerline_sha256": track["centerline_sha256"], "seconds": track_stats(track)["seconds"],
                 "fallbacks": sum("kanjivg" in g["source"].lower() for g in doc["glyphs"]),
                 "unsupported": sum(g["source"] == "unsupported" for g in doc["glyphs"]),
                 "image": "data:image/png;base64," + base64.b64encode(export.png(image, dpi)).decode("ascii"),
@@ -375,8 +400,8 @@ class Service:
         item = self.normalize(raw)
         cfg = item["settings"]
         engine = self.shapers[cfg["glyph_engine"]]
-        if operation == "compare":
-            return self.comparison(item, page_index, update, check)
+        if operation in ("compare", "compare-speed"):
+            return self.comparison(item, page_index, update, check, by_speed=operation == "compare-speed")
         if operation == "project":
             return (
                 json_bytes(self.stamp(item)),

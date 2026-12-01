@@ -267,6 +267,17 @@ class Phase80(Phase70):
             yield build(slot, self.stroke_tags(slot["character"]), settings)
 
 
+class Phase81(Phase80):
+    version = "phase8.1-studio/1"
+
+    def shape_line(self, line, settings, edited, offset, check):
+        from ..phase81.shape import plan_slot
+
+        boundaries = self.boundaries(line, settings["parser"]) if line.strip() else set()
+        for slot in super().shape_line(line, settings, edited, offset, check):
+            yield plan_slot(slot, settings, slot["index"] - offset in boundaries)
+
+
 def separated(strokes):
     # Some imported reference paths contain separate SVG subpaths within one
     # stroke record. Lift explicitly between them instead of drawing across a gap.

@@ -40,7 +40,12 @@ def contact(
     following_gap,
     observed,
     light_spans,
+    policy=None,
+    context=None,
+    audit=False,
 ):
+    profile = goal
+    stages = {}
     gain = {L: settings.sweep_gain, R: settings.sweep_gain, H: settings.hook_gain}.get(
         goal, settings.stop_gain
     )
@@ -75,28 +80,47 @@ def contact(
         )
         prior = min(previous_gap, 8.0) / 8
         following = min(following_gap, 8.0) / 8
-        base = settings.draw_speed_mm_s * (0.37 + 0.63 * (1 - np.exp(-length / 3.0)))
-        base *= 0.85 if goal in {D, C} else 1.0
-        u = 0.27 + 0.73 * np.power(np.maximum(0, 4 * q * (1 - q)), 0.64)
-        if goal in {L, R, H}:
-            launch = smoothstep((q - (0.58 if goal in {L, R} else 0.72)) / 0.23)
-            u += (0.45 if goal in {L, R} else 0.20) * launch * gain
-        if goal == H:
-            u *= 1 - 0.36 * np.exp(-(((q - 0.76) / 0.085) ** 2))
-        if goal == S:
-            u /= 1 + 0.45 * gain * smoothstep((q - 0.63) / 0.37)
-        if observed is not None:
-            real_drive = np.interp(q, observed["progress"], observed["speed"])
-            u *= 0.72 + 0.28 * np.clip(real_drive, 0.34, 1.75)
-        cap = base * u * (1 - 0.30 * bend) / np.power(1 + (1.45 * k) ** 2, 0.15)
-        cap = np.minimum(
-            cap, np.sqrt(settings.normal_accel_mm_s2 / np.maximum(abs(k), 1e-8))
-        )
-        start = 0 if goal == D else base * (0.13 + 0.08 * prior)
-        end = lift_boundary(goal, length, gain, settings) * (0.88 + 0.12 * following)
-        speed = speed_envelope(
-            s, np.maximum(1, cap), settings.tangent_accel_mm_s2, start, end
-        )
+        if policy is not None:
+            speed, profile, stages = policy.pace(
+                s, k, turn, tangent, goal, settings, context, observed
+            )
+        else:
+            base = settings.draw_speed_mm_s * (
+                0.37 + 0.63 * (1 - np.exp(-length / 3.0))
+            )
+            base *= 0.85 if goal in {D, C} else 1.0
+            u = 0.27 + 0.73 * np.power(np.maximum(0, 4 * q * (1 - q)), 0.64)
+            if goal in {L, R, H}:
+                launch = smoothstep((q - (0.58 if goal in {L, R} else 0.72)) / 0.23)
+                u += (0.45 if goal in {L, R} else 0.20) * launch * gain
+            if goal == H:
+                u *= 1 - 0.36 * np.exp(-(((q - 0.76) / 0.085) ** 2))
+            if goal == S:
+                u /= 1 + 0.45 * gain * smoothstep((q - 0.63) / 0.37)
+            if observed is not None:
+                real_drive = np.interp(q, observed["progress"], observed["speed"])
+                u *= 0.72 + 0.28 * np.clip(real_drive, 0.34, 1.75)
+            requested = base * u
+            cap = requested * (1 - 0.30 * bend) / np.power(1 + (1.45 * k) ** 2, 0.15)
+            curved = cap
+            cap = np.minimum(
+                cap, np.sqrt(settings.normal_accel_mm_s2 / np.maximum(abs(k), 1e-8))
+            )
+            start = 0 if goal == D else base * (0.13 + 0.08 * prior)
+            end = lift_boundary(goal, length, gain, settings) * (
+                0.88 + 0.12 * following
+            )
+            speed = speed_envelope(
+                s, np.maximum(1, cap), settings.tangent_accel_mm_s2, start, end
+            )
+            if audit:
+                stages = {
+                    "requested_speed_mm_s": requested,
+                    "curvature_shaped_speed_mm_s": curved,
+                    "capped_speed_mm_s": cap,
+                    "requested_entry_speed_mm_s": float(start),
+                    "requested_exit_speed_mm_s": float(end),
+                }
         velocity = tangent * speed[:, None]
         t = np.r_[
             0, np.cumsum(2 * np.diff(s) / np.maximum(1e-8, speed[:-1] + speed[1:]))
@@ -128,6 +152,11 @@ def contact(
     pressure = np.clip(hold * rise * fall * settings.pressure_gain, 0, 0.94)
     pressure[[0, -1]] = 0
     accel = np.gradient(velocity, t, axis=0, edge_order=2)
+    if policy is not None:
+        pressure = policy.pressure(
+            pressure, q, t, k, velocity, accel, goal, settings, context, observed
+        )
+        pressure[[0, -1]] = 0
     exported = event(
         t,
         xy,
@@ -146,28 +175,58 @@ def contact(
         light_contact=bool(light_spans),
     )
     exported["samples"]["height_rel"] = (-0.15 * pressure).round(7).tolist()
+    if policy is not None or audit:
+        exported["movement_profile"] = profile
+        exported["samples"]["arc_progress"] = q.round(7).tolist()
+        exported["samples"]["jerk_mm_s3"] = (
+            np.gradient(accel, t, axis=0, edge_order=2).round(5).tolist()
+        )
+        for key, value in stages.items():
+            if isinstance(value, np.ndarray):
+                exported["samples"][key] = value.round(7).tolist()
+            else:
+                exported[key] = value
     return exported
 
 
-def flight(start, end, v0, v1, clock, params, lead=None, trail=None):
+def flight(
+    start,
+    end,
+    v0,
+    v1,
+    clock,
+    params,
+    lead=None,
+    trail=None,
+    *,
+    acceleration=None,
+    prepare=0.0,
+):
     distance = np.linalg.norm(end - start)
     duration = motion_time(
         float(distance), params.air_speed_mm_s, params.tangent_accel_mm_s2, 0.045
     )
+    duration += prepare
     n = max(9, ceil(duration / 0.008) + 1)
     q = np.linspace(0, 1, n)
     delta = end - start
-    # Quintic Hermite with prescribed boundary velocities and zero endpoint
-    # acceleration. Its solution is minimum integrated squared XY jerk here.
+    # Quintic Hermite with position, velocity and acceleration at the ends.
+    initial_a, final_a = (
+        acceleration if acceleration is not None else (np.zeros(2), np.zeros(2))
+    )
     c1 = v0 * duration
+    c2 = 0.5 * initial_a * duration**2
     target = v1 * duration
-    c3 = 10 * delta - 6 * c1 - 4 * target
-    c4 = -15 * delta + 8 * c1 + 7 * target
-    c5 = 6 * delta - 3 * c1 - 3 * target
+    final = 0.5 * final_a * duration**2
+    c3 = 10 * delta - 6 * c1 - 4 * target - 6 * c2 + final
+    c4 = -15 * delta + 8 * c1 + 7 * target + 8 * c2 - 2 * final
+    c5 = 6 * delta - 3 * c1 - 3 * target - 3 * c2 + final
     u = q[:, None]
-    xy = start + c1 * u + c3 * u**3 + c4 * u**4 + c5 * u**5
-    v = (c1 + 3 * c3 * u**2 + 4 * c4 * u**3 + 5 * c5 * u**4) / duration
-    a = (6 * c3 * u + 12 * c4 * u**2 + 20 * c5 * u**3) / duration**2
+    xy = start + c1 * u + c2 * u**2 + c3 * u**3 + c4 * u**4 + c5 * u**5
+    v = (c1 + 2 * c2 * u + 3 * c3 * u**2 + 4 * c4 * u**3 + 5 * c5 * u**4) / duration
+    a = (2 * c2 + 6 * c3 * u + 12 * c4 * u**2 + 20 * c5 * u**3) / duration**2
+    if acceleration is not None:
+        a[0], a[-1] = initial_a, final_a
     xy[0], xy[-1] = start, end
     v[0], v[-1] = v0, v1
     z = (
@@ -192,7 +251,15 @@ def flight(start, end, v0, v1, clock, params, lead=None, trail=None):
     return row
 
 
-def motion(document, settings=Settings(), *, observed=None, check=None):
+def motion(
+    document,
+    settings=Settings(),
+    *,
+    observed=None,
+    check=None,
+    policy=None,
+    audit=False,
+):
     ordered = []
     for refs in contacts(document):
         if check is not None:
@@ -225,6 +292,13 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
             )
         ordered.append((refs, curves, goal, light_spans))
     rows = []
+    if policy is not None and policy.predictor is not None:
+        lengths = [
+            np.linalg.norm(np.diff(c, axis=1), axis=-1).sum() for _, c, _, _ in ordered
+        ]
+        median_length = max(float(np.median(lengths)), 0.001)
+    else:
+        median_length = 1.0
     clock = 0.0
     previous = None
     for index, (refs, curves, goal, light_spans) in enumerate(ordered):
@@ -237,8 +311,39 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
             np.linalg.norm(start - prev_end),
             np.linalg.norm(end - next_start),
         )
+        owner = document["glyphs"][refs[0][0]]
+        previous_index = ordered[index - 1][0][-1][0] if index else refs[0][0]
+        crossed = previous_index != refs[0][0]
+        previous_char = document["glyphs"][previous_index].get("character", "")
+        context = {
+            "refs": tuple(map(tuple, refs)),
+            "pace": owner.get("pace_factor", 1.0),
+            "incoming": start - prev_end if index else None,
+            "outgoing": next_start - end if index + 1 < len(ordered) else None,
+            "following_gap": float(next_gap),
+            "pause": (0.10 if previous_char in {"。", "！", "？"} else 0.055)
+            if crossed
+            and (owner.get("phrase_start") or previous_char in {"、", "。", "！", "？"})
+            else 0.0,
+        }
+        local_observed = (
+            policy.predictor(curves, median_length)
+            if policy is not None and policy.predictor
+            else observed
+        )
         stroke = contact(
-            curves, goal, 0.0, settings, refs, gap, next_gap, observed, light_spans
+            curves,
+            goal,
+            0.0,
+            settings,
+            refs,
+            gap,
+            next_gap,
+            local_observed,
+            light_spans,
+            policy=policy,
+            context=context,
+            audit=audit,
         )
         state = stroke["samples"]
         entry = np.asarray(state["velocity_mm_s"][0])
@@ -248,16 +353,30 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
         else:
             air_start = np.asarray(previous["samples"]["xy_mm"][-1])
             old_v = np.asarray(previous["samples"]["velocity_mm_s"][-1])
-        air = flight(
-            air_start,
-            start,
-            old_v,
-            entry,
-            clock,
-            settings,
-            lead=previous["refs"] if previous else None,
-            trail=refs,
-        )
+        lead = previous["refs"] if previous else None
+        if policy is not None:
+            a0 = (
+                np.asarray(previous["samples"]["accel_mm_s2"][-1])
+                if previous
+                else np.zeros(2)
+            )
+            air = policy.transition(
+                air_start,
+                start,
+                old_v,
+                entry,
+                a0,
+                np.asarray(state["accel_mm_s2"][0]),
+                clock,
+                settings,
+                lead,
+                refs,
+                context,
+            )
+        else:
+            air = flight(
+                air_start, start, old_v, entry, clock, settings, lead=lead, trail=refs
+            )
         rows.append(air)
         clock = air["samples"]["t_s"][-1]
         state["t_s"] = (np.asarray(state["t_s"]) + clock).round(7).tolist()
@@ -266,8 +385,8 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
         previous = stroke
     speed = np.asarray(previous["samples"]["velocity_mm_s"][-1])
     end = np.asarray(previous["samples"]["xy_mm"][-1])
-    rows.append(
-        flight(
+    if policy is None:
+        departing = flight(
             end,
             end + speed * 0.025,
             speed,
@@ -276,10 +395,24 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
             settings,
             lead=previous["refs"],
         )
-    )
+    else:
+        departing = policy.transition(
+            end,
+            end + speed * 0.025,
+            speed,
+            np.zeros(2),
+            np.asarray(previous["samples"]["accel_mm_s2"][-1]),
+            np.zeros(2),
+            clock,
+            settings,
+            previous["refs"],
+            None,
+            {},
+        )
+    rows.append(departing)
     result = {
         "schema": "potter-writing-motion/1",
-        "model": "phase8.0",
+        "model": "phase8.0" if policy is None else policy.model,
         "text": document.get("text", ""),
         "style": document.get("style"),
         "direction": document.get("direction", "horizontal"),
@@ -300,6 +433,14 @@ def motion(document, settings=Settings(), *, observed=None, check=None):
         },
         "events": rows,
     }
+    if policy is not None:
+        result["provenance"]["time_and_kinematics"] = (
+            "role and time-domain pulses, geometric limits and boundary-state flight"
+        )
+        if policy.predictor is not None:
+            result["provenance"]["pressure"] = (
+                "relative load with conditional S-Pen prior"
+            )
     result["motion_sha256"] = sha256(
         json.dumps(
             result, sort_keys=True, separators=(",", ":"), allow_nan=False

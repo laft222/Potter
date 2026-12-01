@@ -156,10 +156,10 @@ async function run(operation="preview", options, onProgress) {
       if (stamp !== epoch) return;
       message("プロッターの計算が完了しました。",false,100);
       return plan;
-    } else if (operation === "compare" || operation === "component") {
+    } else if (operation === "compare" || operation === "compare-speed" || operation === "component") {
       const comparison = await file.json();
       if (stamp !== epoch) return;
-      message(operation === "compare" ? "比較を表示しました。" : "部品転用候補を調べました。",false,100);
+      message(operation === "component" ? "部品転用候補を調べました。" : "比較を表示しました。",false,100);
       return comparison;
     } else if (operation === "ocr") {
       const reading = await file.json();
@@ -215,7 +215,9 @@ function reflect() {
   });
   document.querySelectorAll("[data-style]").forEach((node) => node.setAttribute("aria-pressed",String(node.dataset.style === cfg.style)));
   $("phase70-note").hidden = cfg.glyph_engine !== "phase70";
-  $("phase80-note").hidden = $("lift-setting").hidden = cfg.glyph_engine !== "phase80";
+  $("phase80-note").hidden = !["phase80","phase81"].includes(cfg.glyph_engine);
+  $("lift-setting").hidden = $("phase80-note").hidden;
+  $("phase81-fields").hidden = cfg.glyph_engine !== "phase81";
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
   $("text").value = project.text;
@@ -232,8 +234,8 @@ function updateSetting(event, done) {
   if (key === "paper") {
     const size = info.papers[node.value];
     if (size) [project.settings.width,project.settings.height] = size;
-    reflect();
   }
+  if (key === "paper" || key === "glyph_engine") reflect();
   if (done) schedule(["paper","width","height","direction"].includes(key));
 }
 
@@ -321,22 +323,26 @@ function compareFigure(caption, visual) {
   return figure;
 }
 
-$("compare-engine").onclick = async () => {
-  const comparison = await run("compare");
+async function comparePages(operation) {
+  const comparison = await run(operation);
   if (!comparison) return;
-  $("compare-page").textContent = `ページ ${comparison.page} · 用紙・文字サイズ・筆記設定は共通です。`;
+  const label = operation === "compare-speed" ? "文字サイズ・用紙は共通。値は筆記速度の要求値です。" : "用紙・文字サイズ・筆記設定は共通です。";
+  $("compare-page").textContent = `ページ ${comparison.page} · ${label}`;
   const figures = comparison.renders.map((row) => {
-    const label = info.glyph_engines[row.engine];
+    const label = row.label || info.glyph_engines[row.engine];
     if (!row.image) return compareFigure(label, element("p", "このページはありません。"));
     const img = element("img");
     img.alt = label + "で生成した用紙";
     img.src = row.image;
-    return compareFigure(`${label} · 補完 ${row.fallbacks} · 未対応 ${row.unsupported}`, img);
+    const details = operation === "compare-speed" ? `${row.seconds.toFixed(1)} 秒` : `補完 ${row.fallbacks} · 未対応 ${row.unsupported}`;
+    return compareFigure(`${label} · ${details}`, img);
   });
   $("compare-grid").classList.toggle("three-engines", figures.length === 3);
   $("compare-grid").replaceChildren(...figures);
   $("engine-compare").showModal();
-};
+}
+$("compare-engine").onclick = () => comparePages("compare");
+$("compare-speed").onclick = () => comparePages("compare-speed");
 
 function transferFigure(label, rows, component) {
   const drawing = svg("svg", {viewBox:"-10 -10 120 120",role:"img","aria-label":label});
@@ -435,6 +441,26 @@ function cursorDraw(value) {
   container.append(svg("path",{d:"M0 -.68L2.25 0L0 .68Z",fill,transform:`translate(${x} ${y}) rotate(${value.heading})`}));
 }
 
+function heatmap(group, events) {
+  const colors = ["#243c77","#315f96","#3a7997","#428b70","#939d48","#bc8d37","#bd6336","#a83d37"];
+  const segments = colors.map(() => []);
+  let maximum = 0;
+  for (const row of events) {
+    if (row.state !== "contact") continue;
+    const {xy_mm: xy, speed_mm_s: speed} = row.samples;
+    for (let i=1; i<xy.length; i++) {
+      const v = (speed[i-1]+speed[i])/2;
+      maximum = Math.max(maximum,v);
+      const id = Math.min(colors.length-1,Math.floor(v/12));
+      segments[id].push(`M${xy[i-1].join(" ")}L${xy[i].join(" ")}`);
+    }
+  }
+  for (let i=0; i<colors.length; i++) {
+    if (segments[i].length) group.append(svg("path",{d:segments[i].join(""),stroke:colors[i],"stroke-width":.34}));
+  }
+  $("heat-legend").textContent = `実際の接触速度 · 青 0 → 赤 84 mm/s以上 · このページの最大値 ${maximum.toFixed(1)} mm/s`;
+}
+
 function overlay() {
   const page = $("page-svg");
   page.replaceChildren();
@@ -442,6 +468,7 @@ function overlay() {
   const [w,h] = result.paper_mm;
   page.setAttribute("viewBox",`0 0 ${w} ${h}`);
   const normals = svg("g",{"pointer-events":"none",fill:"none","stroke-linecap":"round"});
+  if (mode === "heat" && !playing) heatmap(normals,result.track.events);
   if (mode === "path" && !playing) {
     if ($("show-air").checked) {
       const air = result.track.events.filter((e) => e.state === "pen_up");
@@ -500,6 +527,8 @@ function stageView(isPlaying) {
   $("animation").hidden = !playing;
   $("show-ink").setAttribute("aria-pressed", String(mode === "ink"));
   $("show-path").setAttribute("aria-pressed", String(mode === "path"));
+  $("show-heat").setAttribute("aria-pressed", String(mode === "heat"));
+  $("heat-legend").hidden = mode !== "heat" || playing;
   overlay();
 }
 
@@ -547,6 +576,13 @@ function warnings() {
 
 function render(next) {
   result = next;
+  $("active-shaper").textContent = info.glyph_engines[project.settings.glyph_engine];
+  $("active-motion").textContent = ({
+    "phase8.0":"Phase 8.0", "phase8.1":"Phase 8.1",
+  })[next.track.model] || "Phase 4.0";
+  $("active-motion").append(" 運筆・描画");
+  $("show-heat").hidden = next.track.model !== "phase8.1";
+  if ($("show-heat").hidden && mode === "heat") mode = "ink";
   dirty = false;
   $("ocr-output").hidden = true;
   $("ocr").disabled = !info.ocr || !next.document.glyphs.length;
@@ -687,6 +723,7 @@ $("zoom-in").onclick = () => { if(result) zoom=Math.min(4, (zoom==="actual" ? re
 $("zoom-actual").onclick = () => { zoom="actual"; resize(); };
 $("show-ink").onclick = () => { mode="ink"; player.stop(); };
 $("show-path").onclick = () => { mode="path"; player.stop(); };
+$("show-heat").onclick = () => { mode="heat"; player.stop(); };
 $("show-order").onchange = overlay;
 $("show-air").onchange = overlay;
 new ResizeObserver(resize).observe($("stage"));

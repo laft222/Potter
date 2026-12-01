@@ -1,0 +1,10 @@
+character,changed,high_corners,rejected,strokes,stroke_delta,lost_contacts,added_contacts,extent_log,part_offset,grid_cells,reference_distance,outside_cell
+一,False,0,,1,0,0,0,0.0,,10,0.0,False
+十,False,0,,2,0,0,0,0.0,,21,0.0,False
+永,True,0,,5,0,0,0,0.0559,,37,0.6095,False
+水,True,1,,4,0,0,0,0.0532,,37,0.8707,False
+木,True,0,,4,0,0,0,0.0582,,35,0.4601,False
+小,True,0,,3,0,0,0,0.0191,,22,0.4701,False
+手,True,0,,4,0,0,0,0.008,,36,0.4101,False
+道,True,2,,11,0,0,0,0.0239,,57,0.2149,False
+の,True,0,,1,0,0,0,0.0103,,18,0.7021,False

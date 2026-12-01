@@ -1,0 +1,61 @@
+Phase 8.1 evaluation and regression
+
+rendered letter
+rendered memo
+rendered long
+rendered vertical
+
+Python regression
+test_paint_layer_rejects_another_motion_with_the_same_centerline (test_phase40.InkTests.test_paint_layer_rejects_another_motion_with_the_same_centerline) ... ok
+test_same_motion_produces_different_pens_and_matches_mean_width (test_phase40.InkTests.test_same_motion_produces_different_pens_and_matches_mean_width) ... ok
+test_speed_and_pressure_ablation_have_independent_inputs (test_phase40.InkTests.test_speed_and_pressure_ablation_have_independent_inputs) ... ok
+test_stationary_dot_uses_dwell_with_ink_and_no_false_velocity (test_phase40.InkTests.test_stationary_dot_uses_dwell_with_ink_and_no_false_velocity) ... ok
+test_authored_link_is_a_single_light_contact (test_phase40.MotionTests.test_authored_link_is_a_single_light_contact) ... ok
+test_corner_slows_down_in_contact (test_phase40.MotionTests.test_corner_slows_down_in_contact) ... ok
+test_invalid_contact_order_and_jump_are_rejected (test_phase40.MotionTests.test_invalid_contact_order_and_jump_are_rejected) ... ok
+test_path_ends_order_and_timed_contact_boundaries (test_phase40.MotionTests.test_path_ends_order_and_timed_contact_boundaries) ... ok
+test_alignment_tip_offset_and_inverse (test_phase60.MachineTests.test_alignment_tip_offset_and_inverse) ... ok
+test_check_ranges_feeds_clearance_and_stroke_order (test_phase60.MachineTests.test_check_ranges_feeds_clearance_and_stroke_order) ... ok
+test_cli_machine_mode_cannot_create_files (test_phase60.MachineTests.test_cli_machine_mode_cannot_create_files) ... ok
+test_geometry_order_round_trip_and_no_executable_commands (test_phase60.MachineTests.test_geometry_order_round_trip_and_no_executable_commands) ... ok
+test_measured_fixture_registry_and_lock (test_phase60.MachineTests.test_measured_fixture_registry_and_lock) ... ok
+test_patterns_and_all_pressure_modes (test_phase60.MachineTests.test_patterns_and_all_pressure_modes) ... ok
+test_phase5_both_inputs_and_multiple_page_manifest (test_phase60.MachineTests.test_phase5_both_inputs_and_multiple_page_manifest) ... ok
+test_reparsed_geometry_blocks_a_valid_but_shifted_toolpath (test_phase60.MachineTests.test_reparsed_geometry_blocks_a_valid_but_shifted_toolpath) ... ok
+test_unsafe_dialect_and_status_rejected (test_phase60.MachineTests.test_unsafe_dialect_and_status_rejected) ... ok
+test_guard_catches_false_contact (test_phase70.Phase70Tests.test_guard_catches_false_contact) ... ok
+test_medoid_motion_held_characters_and_unchanged_engine (test_phase70.Phase70Tests.test_medoid_motion_held_characters_and_unchanged_engine) ... ok
+test_repeated_roles_and_order_remain_distinct (test_phase70.Phase70Tests.test_repeated_roles_and_order_remain_distinct) ... ok
+test_reported_provenance_and_legacy_project (test_phase70.Phase70Tests.test_reported_provenance_and_legacy_project) ... ok
+test_roof_dot_keeps_contact_on_previously_flagged_hosts (test_phase70.Phase70Tests.test_roof_dot_keeps_contact_on_previously_flagged_hosts) ... ok
+test_transfer_is_explicit_and_respects_roles (test_phase70.Phase70Tests.test_transfer_is_explicit_and_respects_roles) ... ok
+test_authored_continuous_contact_has_a_light_transition (test_phase80.MotionTests.test_authored_continuous_contact_has_a_light_transition) ... ok
+test_zero_load_and_air_produce_no_width_or_ink (test_phase80.MotionTests.test_zero_load_and_air_produce_no_width_or_ink) ... ok
+test_compatible_target_and_old_project_hash (test_phase80.StudioMotionTests.test_compatible_target_and_old_project_hash) ... ok
+test_controls_update_the_appropriate_output (test_phase80.StudioMotionTests.test_controls_update_the_appropriate_output) ... ok
+test_moving_exit_is_continuous_with_flight (test_phase80.StudioMotionTests.test_moving_exit_is_continuous_with_flight) ... ok
+test_constant_speed_control_matches_supplied_arc_mean (test_phase81.MotionTests.test_constant_speed_control_matches_supplied_arc_mean) ... ok
+test_ink_at_zero_load_and_studio_machine_lock (test_phase81.RhythmStudioTests.test_ink_at_zero_load_and_studio_machine_lock) ... ok
+test_speed_changes_geometry_only_in_dynamic_mode (test_phase81.RhythmStudioTests.test_speed_changes_geometry_only_in_dynamic_mode) ... ok
+test_speed_constraint_and_contact_boundary_observability (test_phase81.RhythmStudioTests.test_speed_constraint_and_contact_boundary_observability) ... ok
+test_cancel_background_job_and_consume_result_once (test_studio.JobsTests.test_cancel_background_job_and_consume_result_once) ... ok
+test_blank_and_invalid_configuration (test_studio.PageTests.test_blank_and_invalid_configuration) ... ok
+test_cache_reuses_motion_when_only_the_pen_or_paper_changes (test_studio.PageTests.test_cache_reuses_motion_when_only_the_pen_or_paper_changes) ... ok
+test_flow_pagination_vertical_numeric_seed_and_conditioned_spacing (test_studio.PageTests.test_flow_pagination_vertical_numeric_seed_and_conditioned_spacing) ... ok
+test_nonempty_warning_can_be_repaired_and_review_is_ranked (test_studio.PageTests.test_nonempty_warning_can_be_repaired_and_review_is_ranked) ... ok
+test_optional_ocr_is_separate (test_studio.PageTests.test_optional_ocr_is_separate) ... ok
+test_phase312_shape_geometry_is_preserved_at_neutral_settings (test_studio.PageTests.test_phase312_shape_geometry_is_preserved_at_neutral_settings) ... ok
+test_roundtrip_projects_exports_paper_background_and_legacy (test_studio.PageTests.test_roundtrip_projects_exports_paper_background_and_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 37.991s
+
+OK
+
+Playwright integration and regression
+PASS Phase 8.0/8.1, three writing speeds, fixed/dynamic, heatmap, six synchronized traces and quarter-speed playback
+PASS three-engine comparison, selected-stroke flight, graphs, quarter speed and centerlines.
+PASS Studio document → inert G-code → independent validation → XYZ replay and downloads
+PASS invalid paper placement blocks G-code export and retains validation details
+PASS pressure comparison pattern and validated calibration profile save/load
+PASS multiple page files, current-page replay and machine-mode API denial

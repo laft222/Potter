@@ -6,7 +6,7 @@ from itertools import pairwise
 import numpy as np
 from PIL import Image
 
-MODES = ("B", "C", "D", "E", "F", "G", "negative", "phase80")
+MODES = ("B", "C", "D", "E", "F", "G", "negative", "phase80", "phase81")
 
 
 @dataclass(frozen=True)
@@ -75,6 +75,10 @@ def profile(event, pen, variant, absorption, calibration=None):
         from ..phase80.ink import profile as contact_profile
 
         return contact_profile(event, pen, absorption)
+    if variant == "phase81":
+        from ..phase81.ink import profile as rhythm_profile
+
+        return rhythm_profile(event, pen, absorption)
     samples = event["samples"]
     xy = np.asarray(samples["xy_mm"])
     p, speed, t, tilt = [

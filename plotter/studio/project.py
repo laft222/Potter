@@ -13,6 +13,7 @@ STYLES = ("neat", "fluent", "quick")
 GLYPH_ENGINES = {
     "phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）",
     "phase80": "Phase 8.0（運筆・試験）",
+    "phase81": "Phase 8.1（非等速・試験）",
 }
 PAPERS = {
     "A4": (210, 297),
@@ -46,6 +47,7 @@ OPTIONS = {
     "direction": ("horizontal", "vertical"),
     "style": STYLES,
     "glyph_engine": tuple(GLYPH_ENGINES),
+    "shape_mode": ("dynamic", "fixed"),
     "ruling": ("none", "lines", "grid"),
     "parser": ("light", "off", "ginza"),
     "pen": ("oil", "gel"),
@@ -194,7 +196,7 @@ def project(raw, defaults, max_text, *, check_background=True):
     source = raw.get("settings", {})
     if not isinstance(source, dict):
         raise TypeError("設定が不正です。")
-    base = {"glyph_engine": "phase312", "lift": 1.0, **defaults}
+    base = {"glyph_engine": "phase312", "lift": 1.0, "shape_mode": "dynamic", **defaults}
     settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:

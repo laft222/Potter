@@ -28,6 +28,7 @@ STATIC = {
 OPERATIONS = {
     "preview",
     "compare",
+    "compare-speed",
     "component",
     "project",
     "png",

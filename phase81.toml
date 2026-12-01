@@ -1,0 +1,22 @@
+[study]
+studio = "phase50.toml"
+captures = "runs/phase4.0/sources"
+paper_source = "runs/phase3.0/sources"
+focus = "一十永水木人大心小手道風飛必書愛夢あのすむめ"
+holdout = "本林森技祝浜歌駅帰善梅読硫絵休"
+size_mm = 9
+matched_width_mm = 0.34
+speeds = [28, 57, 93]
+
+[documents.letter]
+text = "お手紙をありがとうございました。\n今朝、水辺を歩きながら、春の風を感じました。\nまたお会いできる日を楽しみにしています。"
+
+[documents.memo]
+text = "水を買う。手紙を出す。\n午後は駅の近くで本を返す。"
+
+[documents.long]
+text = "朝、木の枝に雨のしずくが残っていた。門を出て、川沿いの道をゆっくり歩いた。\n途中で友人に会い、近くの店で温かいお茶を飲んだ。話しているうちに空が明るくなった。\n家に帰ってから、次に会う日を手帳に書いた。"
+
+[documents.vertical]
+text = "風の強い朝でした。\n川のそばで、小さな鳥の声を聞きました。\nまたご一緒できる日を楽しみにしています。"
+direction = "vertical"
