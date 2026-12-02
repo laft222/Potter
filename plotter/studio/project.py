@@ -8,12 +8,16 @@ from io import BytesIO
 
 from PIL import Image
 
+from ..phase90.glyphs import SOURCES
+from ..phase90.spacing import MODES
+
 SCHEMA = "potter-studio-project/1"
 STYLES = ("neat", "fluent", "quick")
 GLYPH_ENGINES = {
     "phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）",
     "phase80": "Phase 8.0（運筆・試験）",
     "phase81": "Phase 8.1（非等速・試験）",
+    "phase90": "Phase 9.0（空間構成・試験）",
 }
 PAPERS = {
     "A4": (210, 297),
@@ -48,6 +52,8 @@ OPTIONS = {
     "style": STYLES,
     "glyph_engine": tuple(GLYPH_ENGINES),
     "shape_mode": ("dynamic", "fixed"),
+    "layout_mode": ("auto", *MODES),
+    "glyph_source": tuple(SOURCES),
     "ruling": ("none", "lines", "grid"),
     "parser": ("light", "off", "ginza"),
     "pen": ("oil", "gel"),
@@ -183,6 +189,26 @@ def edit_map(values, occurrence, limit):
     return result
 
 
+def placement_map(values, limit):
+    if not isinstance(values, dict) or len(values) > 512:
+        raise ValueError("個別配置は512文字までです。")
+    out = {}
+    for key, entry in values.items():
+        if (not isinstance(key, str) or not key.isascii() or not key.isdecimal()
+            or len(key) > 4 or int(key) >= limit or not isinstance(entry, dict)):
+            raise ValueError("個別配置の出現位置が不正です。")
+        char, xy = entry.get("character"), entry.get("xy_mm")
+        if (
+            not isinstance(char, str) or len(char) != 1 or 0xD800 <= ord(char) <= 0xDFFF
+            or not isinstance(xy, list) or len(xy) != 2
+        ):
+            raise ValueError("個別配置には文字とXY座標が必要です。")
+        for value in xy:
+            number(value, -12, 12, "配置の移動量")
+        out[str(int(key))] = {"character": char, "xy_mm": xy}
+    return out
+
+
 def project(raw, defaults, max_text, *, check_background=True):
     if not isinstance(raw, dict) or raw.get("schema", SCHEMA) != SCHEMA:
         raise ValueError("Plotter Studioのプロジェクト形式ではありません。")
@@ -196,7 +222,8 @@ def project(raw, defaults, max_text, *, check_background=True):
     source = raw.get("settings", {})
     if not isinstance(source, dict):
         raise TypeError("設定が不正です。")
-    base = {"glyph_engine": "phase312", "lift": 1.0, "shape_mode": "dynamic", **defaults}
+    base = {"glyph_engine": "phase312", "lift": 1.0, "shape_mode": "dynamic",
+            "layout_mode": "auto", "glyph_source": "integrated", **defaults}
     settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:
@@ -229,4 +256,5 @@ def project(raw, defaults, max_text, *, check_background=True):
         "background": bg,
         "occurrences": edit_map(raw.get("occurrences", {}), True, max_text),
         "library": edit_map(raw.get("library", {}), False, max_text),
+        "placements": placement_map(raw.get("placements", {}), max_text),
     }

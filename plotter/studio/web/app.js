@@ -17,6 +17,7 @@ let info, project, result, selected = null, currentPage = 0;
 let job = null, abort = null, epoch = 0, alarm, mode = "ink", playing = false;
 let zoom = 1, fitWidth = 0, currentCursor = null;
 let dirty = false;
+let showCells = false;
 let reloadEditor = false, draftModified = false;
 const applied = { undo: [], redo: [] };
 
@@ -77,18 +78,21 @@ function updateText(value) {
   let front = 0, back = 0;
   while (front < Math.min(a.length,b.length) && a[front] === b[front]) front++;
   while (front+back < Math.min(a.length,b.length) && a[a.length-back-1] === b[b.length-back-1]) back++;
-  const edits = {};
-  for (const [raw, edit] of Object.entries(project.occurrences)) {
-    const i = Number(raw);
-    if (i < front) edits[i] = edit;
-    else if (i >= a.length-back) edits[i + b.length-a.length] = edit;
+  for (const key of ["occurrences","placements"]) {
+    const edits = {};
+    for (const [raw, edit] of Object.entries(project[key] || {})) {
+      const i = Number(raw);
+      if (i < front) edits[i] = edit;
+      else if (i >= a.length-back) edits[i + b.length-a.length] = edit;
+    }
+    project[key] = edits;
   }
-  project.occurrences = edits;
   project.text = value;
   resetAppliedHistory();
   dirty = true;
   selected = null;
   editor.select(null);
+  synchronizeSpace(null);
   currentPage = 0;
   $("text-count").textContent = `${b.length} / ${info.max_text} 文字`;
   message("本文を変更しました。生成で用紙を更新します。", false, 0);
@@ -156,7 +160,7 @@ async function run(operation="preview", options, onProgress) {
       if (stamp !== epoch) return;
       message("プロッターの計算が完了しました。",false,100);
       return plan;
-    } else if (operation === "compare" || operation === "compare-speed" || operation === "component") {
+    } else if (["compare","compare-speed","compare-layout","component"].includes(operation)) {
       const comparison = await file.json();
       if (stamp !== epoch) return;
       message(operation === "component" ? "部品転用候補を調べました。" : "比較を表示しました。",false,100);
@@ -215,9 +219,10 @@ function reflect() {
   });
   document.querySelectorAll("[data-style]").forEach((node) => node.setAttribute("aria-pressed",String(node.dataset.style === cfg.style)));
   $("phase70-note").hidden = cfg.glyph_engine !== "phase70";
-  $("phase80-note").hidden = !["phase80","phase81"].includes(cfg.glyph_engine);
+  $("phase80-note").hidden = !["phase80","phase81","phase90"].includes(cfg.glyph_engine);
   $("lift-setting").hidden = $("phase80-note").hidden;
-  $("phase81-fields").hidden = cfg.glyph_engine !== "phase81";
+  $("phase81-fields").hidden = !["phase81","phase90"].includes(cfg.glyph_engine);
+  $("glyph-source-field").hidden = cfg.glyph_engine !== "phase90";
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
   $("text").value = project.text;
@@ -245,7 +250,9 @@ function openTab(name) {
     button.setAttribute("aria-pressed",String(on));
     $(button.dataset.tab).hidden = !on;
   }
+  if (name === "space-settings" && !$("show-cells").hidden) showCells = true;
   resize();
+  stageView(playing);
 }
 
 function syncLibrary() {
@@ -326,7 +333,12 @@ function compareFigure(caption, visual) {
 async function comparePages(operation) {
   const comparison = await run(operation);
   if (!comparison) return;
-  const label = operation === "compare-speed" ? "文字サイズ・用紙は共通。値は筆記速度の要求値です。" : "用紙・文字サイズ・筆記設定は共通です。";
+  $("compare-title").textContent = operation === "compare-layout" ? "配置方式を比較" : operation === "compare-speed" ? "筆記速度を比較" : "字形エンジンを比較";
+  const label = operation === "compare-speed"
+    ? "文字サイズ・用紙は共通。値は筆記速度の要求値です。"
+    : operation === "compare-layout" || project.settings.glyph_engine === "phase90"
+      ? "自動配置で比較。用紙・文字サイズ・筆記設定は共通です。"
+      : "用紙・文字サイズ・筆記設定は共通です。";
   $("compare-page").textContent = `ページ ${comparison.page} · ${label}`;
   const figures = comparison.renders.map((row) => {
     const label = row.label || info.glyph_engines[row.engine];
@@ -343,6 +355,7 @@ async function comparePages(operation) {
 }
 $("compare-engine").onclick = () => comparePages("compare");
 $("compare-speed").onclick = () => comparePages("compare-speed");
+$("compare-layout").onclick = () => comparePages("compare-layout");
 
 function transferFigure(label, rows, component) {
   const drawing = svg("svg", {viewBox:"-10 -10 120 120",role:"img","aria-label":label});
@@ -417,13 +430,41 @@ const editor = glyphEditor({
   },
 });
 
-function selectGlyph(index, edit=true) {
+function synchronizeSpace(glyph) {
+  const data = glyph?.placement;
+  $("space-edit").hidden = !data;
+  if (!data) {
+    $("space-selection").textContent = "文字枠を使う配置で、用紙上の文字を選びます。";
+    return;
+  }
+  const number = n => n.toFixed(2);
+  $("space-selection").textContent = `「${glyph.character}」 · ${glyph.index+1}文字目`;
+  const next = data.next_origin_gap_mm === null ? "行末" : `${number(data.next_origin_gap_mm)} mm`;
+  $("space-measures").textContent = `送り ${number(data.advance_mm)} mm · 次の基準点 ${next} · 前後の余白 ${data.bearings_mm.map(number).join(" / ")} mm`;
+  const study = glyph.source_study;
+  const source = ({
+    "learned motion + KanjiVG":"筆画モデル＋KanjiVG", "role-conditioned + KanjiVG":"部品モデル＋KanjiVG",
+    "role-conditioned":"部品モデル", authored:"設計済み字形", "Klee One inferred":"Klee Oneから推定",
+    "JaWildText inferred":"実原稿から推定", "Stroke LOD observed XY":"実測のオンライン筆記",
+  })[glyph.source] || glyph.source;
+  const reason = ({
+    "single-component":"単一部品のため補正なし", "no-valid-role":"適用可能な部品補正なし",
+    "no-teacher-for-character":"未収録のため従来字形", "count-mismatch":"画数が異なるため従来字形",
+    "final-contact-recheck":"接触関係の検査で従来字形に戻した",
+  })[study?.fallback] || study?.fallback;
+  const adjusted = study?.component_space?.filter(part => part.accepted).length || 0;
+  $("space-source").textContent = [source, study?.sample, reason, adjusted && `補正 ${adjusted} 部品`].filter(Boolean).join(" · ");
+  [$("space-x").value, $("space-y").value] = data.offset_mm;
+}
+
+function selectGlyph(index, edit=$("space-settings").hidden) {
   if (dirty || $("editor-main").inert) return;
   const glyph = result?.document.glyphs.find((g) => g.index === index);
   if (!glyph) return;
   const changed = selected !== index;
   selected = index;
   editor.select(glyph, changed);
+  synchronizeSpace(glyph);
   if (edit) openTab("editor-settings");
   overlay();
 }
@@ -501,6 +542,20 @@ function overlay() {
       }
     }
   }
+  if (showCells && !playing) {
+    for (const glyph of result.document.glyphs) {
+      const p = glyph.placement;
+      if (!p) continue;
+      const active = glyph.index === selected;
+      for (const [[x,y,a,b],name,color] of [[p.cell_mm,"logical-cell","#477f85"],[glyph.box_mm,"ink-bounds","#ac6e4b"]]) {
+        normals.append(svg("rect",{x,y,width:a-x,height:b-y,stroke:color,"class":name,
+          opacity:active ? 1 : .59,"stroke-width":active ? .25 : .14,
+          "stroke-dasharray":name === "ink-bounds" ? ".64 .46" : "none"}));
+      }
+      for (const [[cx,cy],color] of [[p.origin_mm,"#477f85"],[p.centroid_mm,"#ac6e4b"]])
+        normals.append(svg("circle",{cx,cy,r:active ? .41 : .25,fill:color}));
+    }
+  }
   page.append(normals);
   const hits = new Set(result.warnings.filter((row) => row.severity !== "notice").map((row) => row.index));
   for (const g of result.document.glyphs) {
@@ -528,6 +583,8 @@ function stageView(isPlaying) {
   $("show-ink").setAttribute("aria-pressed", String(mode === "ink"));
   $("show-path").setAttribute("aria-pressed", String(mode === "path"));
   $("show-heat").setAttribute("aria-pressed", String(mode === "heat"));
+  $("show-cells").setAttribute("aria-pressed", String(showCells));
+  $("cell-legend").hidden = !showCells || $("show-cells").hidden || playing;
   $("heat-legend").hidden = mode !== "heat" || playing;
   overlay();
 }
@@ -582,6 +639,7 @@ function render(next) {
   })[next.track.model] || "Phase 4.0";
   $("active-motion").append(" 運筆・描画");
   $("show-heat").hidden = next.track.model !== "phase8.1";
+  $("show-cells").hidden = !next.document.glyphs.some(g => g.placement);
   if ($("show-heat").hidden && mode === "heat") mode = "ink";
   dirty = false;
   $("ocr-output").hidden = true;
@@ -599,8 +657,8 @@ function render(next) {
   warnings();
   if (selected !== null) {
     const glyph = next.document.glyphs.find((g)=>g.index === selected);
-    if (glyph) editor.select(glyph, reloadEditor);
-    else { selected = null; editor.select(null); }
+    if (glyph) { editor.select(glyph, reloadEditor); synchronizeSpace(glyph); }
+    else { selected = null; editor.select(null); synchronizeSpace(null); }
   }
   reloadEditor = false;
   player.set(next);
@@ -644,6 +702,7 @@ function useProject(data) {
   currentPage = 0;
   selected = null;
   editor.select(null);
+  synchronizeSpace(null);
   reflect();
 }
 
@@ -680,7 +739,7 @@ $("template").onchange = (e) => {
   const next = template || {text:"",paper:project.settings.paper,style:project.settings.style};
   const [width,height] = info.papers[next.paper] || [project.settings.width,project.settings.height];
   const settings = {...project.settings,template:id,paper:next.paper,style:next.style,width,height};
-  useProject({...project,text:next.text,settings,occurrences:{}});
+  useProject({...project,text:next.text,settings,occurrences:{},placements:{}});
 
   run();
 };
@@ -724,6 +783,19 @@ $("zoom-actual").onclick = () => { zoom="actual"; resize(); };
 $("show-ink").onclick = () => { mode="ink"; player.stop(); };
 $("show-path").onclick = () => { mode="path"; player.stop(); };
 $("show-heat").onclick = () => { mode="heat"; player.stop(); };
+$("show-cells").onclick = () => { showCells = !showCells; stageView(playing); };
+$("apply-space").onclick = () => {
+  const glyph = result?.document.glyphs.find(g => g.index === selected);
+  const xy = [$("space-x"),$("space-y")];
+  if (!glyph?.placement || dirty || !xy.every(node => Number.isFinite(node.valueAsNumber) && node.reportValidity())) return;
+  project.placements[String(glyph.index)] = {character:glyph.character,xy_mm:xy.map(node => node.valueAsNumber)};
+  run();
+};
+$("reset-space").onclick = () => {
+  if (selected === null || dirty) return;
+  delete project.placements[String(selected)];
+  run();
+};
 $("show-order").onchange = overlay;
 $("show-air").onchange = overlay;
 new ResizeObserver(resize).observe($("stage"));
@@ -751,6 +823,9 @@ async function boot() {
       option.value = id;
       return option;
     }));
+    for (const [key, options] of [["layout_mode",info.layout_modes],["glyph_source",info.glyph_sources]]) {
+      field(key).replaceChildren(...Object.entries(options).map(([value,label]) => new Option(label,value)));
+    }
     plotter.setup(info.plotter);
     const template = $("template");
     for (const [id, spec] of Object.entries(info.templates)) {

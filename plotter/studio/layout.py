@@ -278,6 +278,17 @@ class Phase81(Phase80):
             yield plan_slot(slot, settings, slot["index"] - offset in boundaries)
 
 
+class Phase90(Phase80):
+    version = "phase9.0-studio/1"
+
+    def shape_line(self, line, settings, edited, offset, check):
+        from ..phase90.glyphs import select
+
+        boundaries = self.boundaries(line, settings["parser"]) if line.strip() else set()
+        for slot in Phase70.shape_line(self, line, settings, edited, offset, check):
+            yield select(self, slot, settings, slot["index"] - offset in boundaries)
+
+
 def separated(strokes):
     # Some imported reference paths contain separate SVG subpaths within one
     # stroke record. Lift explicitly between them instead of drawing across a gap.
@@ -356,6 +367,9 @@ def paginate(engine, project, check):
     cfg = project["settings"]
     text = translated(project["text"])
     occurrences, library = project["occurrences"], project["library"]
+    mode = cfg.get("layout_mode", "auto")
+    if mode == "auto":
+        mode = "integrated" if cfg["glyph_engine"] == "phase90" else "bounds"
     axis = int(cfg["direction"] == "vertical")
     em = cfg["size"]
     starts = np.array([cfg["left"], cfg["top"]])
@@ -469,7 +483,14 @@ def paginate(engine, project, check):
         for slot in engine.shape_line(line, cfg, edit, offset, check):
             i = slot["index"] - offset
             items.append((slot, i, i in spans))
-        write_line(items, flow_limit)
+        if mode == "bounds":
+            write_line(items, flow_limit)
+        else:
+            from ..phase90.spacing import write_line as compose
+
+            compose(items, cfg, starts, limits, flow_limit, local_shape,
+                    project.get("placements", {}), mode, lambda: row,
+                    lambda: pages[-1], next_row, check)
         offset += len(line) + 1
     return [
         {

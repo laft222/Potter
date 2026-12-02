@@ -114,6 +114,8 @@ def observe(job):
                 "slope": slope,
                 "baseline": baseline,
                 "start": start,
+                "center_steps": (np.diff([p.mean(0)[axis] for p in clouds]) / em).tolist(),
+                "ink_span": (np.asarray([np.ptp(p, axis=0) for p in clouds]) / em).tolist(),
             }
         )
     for direction in ("horizontal", "vertical"):

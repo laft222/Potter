@@ -55,6 +55,7 @@
           <button id="show-ink" type="button" aria-pressed="true">完成</button>
           <button id="show-path" type="button" aria-pressed="false">中心軌跡</button>
           <button id="show-heat" type="button" aria-pressed="false" hidden>速度マップ</button>
+          <button id="show-cells" type="button" aria-pressed="false" hidden>文字枠</button>
           <button id="compare-engine" type="button" hidden>新旧比較</button>
         </div>
       </div>
@@ -68,6 +69,7 @@
         </div>
       </div>
       <p id="heat-legend" class="note" hidden></p>
+      <p id="cell-legend" class="note" hidden>青は文字枠と基準点。茶はインクの外接矩形と重心。</p>
       <div class="preview-tools">
         <div class="page-tools">
           <button id="previous" disabled aria-label="前のページ">‹</button>
@@ -86,7 +88,7 @@
     <aside class="inspector panel">
       <div class="panel-head"><div><h2>設定</h2></div><span class="section-icon" aria-hidden="true">≋</span></div>
       <div class="tabs" aria-label="設定パネル">
-        <button data-tab="paper-settings" aria-pressed="false">用紙</button><button data-tab="pen-settings" aria-pressed="true">書体・筆記</button><button data-tab="editor-settings" aria-pressed="false">字形編集</button>
+        <button data-tab="paper-settings" aria-pressed="false">用紙</button><button data-tab="pen-settings" aria-pressed="true">書体・筆記</button><button data-tab="space-settings" aria-pressed="false">配置</button><button data-tab="editor-settings" aria-pressed="false">字形編集</button>
       </div>
       <section class="settings" id="paper-settings" hidden>
         <h3>用紙と字配り</h3>
@@ -120,6 +122,7 @@
       </section>
       <section class="settings" id="pen-settings">
         <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
+        <label class="field" id="glyph-source-field" hidden>学習元<select data-setting="glyph_source"></select></label>
         <div id="phase81-fields" hidden>
           <label class="field">速度と字形<select data-setting="shape_mode"><option value="dynamic">速度に応じて変更</option><option value="fixed">中心軌跡を固定</option></select></label>
           <button id="compare-speed" class="wide" type="button">低速・通常・高速を比較</button>
@@ -155,6 +158,20 @@
             <label class="field">変動シード<input data-setting="seed" type="number" min="0" max="2147483647" step="1"></label>
           </div>
         </details>
+      </section>
+      <section class="settings" id="space-settings" hidden>
+        <label class="field">配置方式<select data-setting="layout_mode"></select></label>
+        <button id="compare-layout" type="button" class="wide">外接矩形・固定枠・統合配置を比較</button>
+        <p id="space-selection" class="note">文字枠を使う配置で、用紙上の文字を選びます。</p>
+        <div id="space-edit" hidden>
+          <p id="space-measures" class="note"></p>
+          <p id="space-source" class="note"></p>
+          <div class="pair">
+            <label class="field">移動 X mm<input id="space-x" type="number" step="0.1" min="-12" max="12"></label>
+            <label class="field">移動 Y mm<input id="space-y" type="number" step="0.1" min="-12" max="12"></label>
+          </div>
+          <div class="edit-buttons"><button id="apply-space" class="primary" type="button">選択文字の配置を適用</button><button id="reset-space" type="button">元の配置に戻す</button></div>
+        </div>
       </section>
       <section class="settings editor-panel" id="editor-settings" hidden>
         <p id="editor-empty" class="note">用紙または品質警告で文字を選択してください。</p>

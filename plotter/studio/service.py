@@ -16,7 +16,7 @@ from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
 from . import export, ocr
-from .layout import FLOW_KEYS, Phase70, Phase80, Phase81, Phase312, paginate, translated
+from .layout import FLOW_KEYS, Phase70, Phase80, Phase81, Phase90, Phase312, paginate, translated
 from .parts import plan_transfer
 from .plotter_jobs import options_metadata, simulate
 from .project import GLYPH_ENGINES, PAPERS, SCHEMA, STYLES, TEMPLATES, project
@@ -125,6 +125,7 @@ class Service:
             self.shapers["phase70"] = Phase70(self.reference)
             self.shapers["phase80"] = Phase80(self.reference)
             self.shapers["phase81"] = Phase81(self.reference)
+            self.shapers["phase90"] = Phase90(self.reference)
         self.layout_cache = Cache(4)
         self.quality_cache = Cache(14)
         self.motion_cache = Cache(9)
@@ -142,20 +143,41 @@ class Service:
         return item
 
     def stamp(self, item):
-        engine = self.shapers[item["settings"]["glyph_engine"]]
+        cfg = item["settings"]
+        engine = self.shapers[cfg["glyph_engine"]]
         engines = {**self.engines, "shaping": engine.version}
-        if item["settings"]["glyph_engine"] == "phase80":
+        if cfg["glyph_engine"] == "phase80":
             engines.update(motion="phase8.0", film="phase8.0-contact")
-        if item["settings"]["glyph_engine"] == "phase81":
+        if cfg["glyph_engine"] in {"phase81", "phase90"}:
             engines.update(motion="phase8.1", film="phase8.1-rolling")
+        sources = [engine.provenance]
+        explicit_layout = cfg["layout_mode"]
+        if cfg["glyph_engine"] == "phase90" or explicit_layout not in {"auto", "bounds"}:
+            from ..phase90.spacing import learned
+
+            engines["space"] = "phase9.0/1"
+            if (
+                cfg["glyph_engine"] == "phase90" and explicit_layout == "auto"
+                or explicit_layout in {"learned", "integrated"}
+            ):
+                engines["layout_model_sha256"] = fingerprint(learned())
+        if cfg["glyph_engine"] == "phase90":
+            from ..phase90.glyphs import teachers
+
+            model = teachers()
+            engines["glyph_model_sha256"] = fingerprint(model)
+            sources.extend(value[1] for key, value in model["licenses"].items() if key != "reference")
         return {
             **item,
             "engine": engines,
-            "sources": [engine.provenance],
+            "sources": sources,
             "reproduction_sha256": fingerprint(item),
         }
 
     def metadata(self):
+        from ..phase90.glyphs import SOURCES
+        from ..phase90.spacing import MODES
+
         chosen = TEMPLATES[self.defaults["template"]]
         default = self.stamp(self.normalize({"text": chosen["text"]}))
         return {
@@ -164,6 +186,8 @@ class Service:
             "templates": TEMPLATES,
             "styles": STYLES,
             "glyph_engines": {key: GLYPH_ENGINES[key] for key in self.shapers},
+            "glyph_sources": SOURCES,
+            "layout_modes": {"auto": "エンジンの推奨", **MODES},
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
             "plotter": options_metadata(self.plotter_profile),
@@ -202,8 +226,10 @@ class Service:
             current = result["reproduction_sha256"]
             if prior and prior != current:
                 old_item = self.normalize(raw)
-                for key in {"glyph_engine", "lift", "shape_mode"} - raw.get("settings", {}).keys():
+                for key in {"glyph_engine", "lift", "shape_mode", "layout_mode", "glyph_source"} - raw.get("settings", {}).keys():
                     old_item["settings"].pop(key, None)
+                if "placements" not in raw:
+                    old_item.pop("placements", None)
                 current = fingerprint(old_item)
             if prior and prior != current:
                 notice += " 保存時の設定ハッシュと異なるため再計算します。"
@@ -276,14 +302,16 @@ class Service:
     def pages(self, item, check):
         engine = self.shapers[item["settings"]["glyph_engine"]]
         cfg = item["settings"]
-        modern = cfg["glyph_engine"] in {"phase80", "phase81"}
-        keys = FLOW_KEYS + (("sweep", "hook", "stop") if modern else ())
-        if cfg["glyph_engine"] == "phase81":
+        modern = cfg["glyph_engine"] in {"phase80", "phase81", "phase90"}
+        keys = FLOW_KEYS + ("layout_mode",) + (("sweep", "hook", "stop") if modern else ())
+        if cfg["glyph_engine"] in {"phase81", "phase90"}:
             keys += ("shape_mode",)
             if cfg["shape_mode"] == "dynamic":
                 keys += ("draw_speed",)
+        if cfg["glyph_engine"] == "phase90":
+            keys += ("glyph_source",)
         settings = subset(cfg, keys)
-        data = {key: item[key] for key in ("text", "library", "occurrences")}
+        data = {key: item[key] for key in ("text", "library", "occurrences", "placements")}
         key = fingerprint([engine.version, settings, data])
         return key, self.layout_cache.get(
             key, lambda: paginate(engine, item, check)
@@ -296,7 +324,7 @@ class Service:
         )
 
     def timed(self, doc, cfg, key, check):
-        modern = cfg["glyph_engine"] in {"phase80", "phase81"}
+        modern = cfg["glyph_engine"] in {"phase80", "phase81", "phase90"}
         motion_keys = tuple(subset(cfg, TIME_KEYS).values())
         if modern:
             motion_keys += (cfg["lift"],)
@@ -317,7 +345,7 @@ class Service:
                 from ..phase80.motion import motion as movement
 
                 policy = None
-                if cfg["glyph_engine"] == "phase81":
+                if cfg["glyph_engine"] in {"phase81", "phase90"}:
                     from ..phase81.motion import Policy
 
                     policy = Policy()
@@ -329,6 +357,8 @@ class Service:
 
     def deposited(self, track, cfg, check):
         variant = cfg["glyph_engine"] if cfg["glyph_engine"] in {"phase80", "phase81"} else "E"
+        if cfg["glyph_engine"] == "phase90":
+            variant = "phase81"
         key = (track["motion_sha256"], variant, *subset(cfg, INK_KEYS).values())
 
         def create():
@@ -352,21 +382,32 @@ class Service:
             lambda: export.print_page(item, track, layer, dpi, check),
         )
 
-    def comparison(self, item, page_index, update, check, *, by_speed=False):
+    def comparison(self, item, page_index, update, check, *, operation="compare"):
+        from ..phase90.spacing import MODES
+
         rows = []
-        if by_speed:
+        active = item["settings"]["glyph_engine"]
+        if operation == "compare-speed":
             if "phase81" not in self.shapers:
                 raise ValueError("この環境では筆記速度を比較できません。")
-            views = [("phase81", {"draw_speed": speed}, f"{label} {speed} mm/s")
+            engine = "phase90" if active == "phase90" else "phase81"
+            views = [(engine, {"draw_speed": speed}, f"{label} {speed} mm/s")
                      for label, speed in (("低速",28), ("通常",57), ("高速",93))]
-        elif item["settings"]["glyph_engine"] == "phase81":
+        elif operation == "compare-layout":
+            views = [(active, {"layout_mode": mode}, MODES[mode]) for mode in ("bounds", "fixed", "integrated")]
+        elif active == "phase90":
+            views = [("phase81", {"layout_mode": "bounds"}, GLYPH_ENGINES["phase81"]),
+                     ("phase90", {"layout_mode": "integrated"}, GLYPH_ENGINES["phase90"])]
+        elif active == "phase81":
             views = [(key, {}, GLYPH_ENGINES[key]) for key in ("phase80", "phase81")]
         else:
-            views = [(key, {}, GLYPH_ENGINES[key]) for key in self.shapers if key != "phase81"]
+            views = [(key, {}, GLYPH_ENGINES[key]) for key in self.shapers if key not in {"phase81", "phase90"}]
         for i, (key, overrides, label) in enumerate(views):
             engine = self.shapers[key]
             cfg = item["settings"] | {"glyph_engine": key} | overrides
             candidate = item | {"settings": cfg}
+            if operation == "compare-layout" or operation == "compare" and active == "phase90":
+                candidate["placements"] = {}
             update(8 + i * 87 // len(views), label + "を生成")
             layout_key, (pages, _) = self.pages(candidate, check)
             if page_index >= len(pages):
@@ -400,8 +441,8 @@ class Service:
         item = self.normalize(raw)
         cfg = item["settings"]
         engine = self.shapers[cfg["glyph_engine"]]
-        if operation in ("compare", "compare-speed"):
-            return self.comparison(item, page_index, update, check, by_speed=operation == "compare-speed")
+        if operation in ("compare", "compare-speed", "compare-layout"):
+            return self.comparison(item, page_index, update, check, operation=operation)
         if operation == "project":
             return (
                 json_bytes(self.stamp(item)),

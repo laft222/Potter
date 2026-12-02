@@ -1,0 +1,35 @@
+[study]
+studio = "phase50.toml"
+layout_corpus = "runs/paragraph-rhythm"
+paper_cases = "runs/phase3.3/cases"
+klee = "data/phase1.3/KleeOne-Regular.ttf"
+klee_sha256 = "bf4063f030cc2ae6adf0a11424a1888e5c0eb4438f1f6d02f52294af868e9b3a"
+video_traces = "runs/online-composition/video-traces.json"
+video_sha256 = "e61066336cd3a2dacf0f6f8653177e4a9c9151a2c2f1c28e6a8eeffc0e6c1b16"
+role_train_characters = "格根板材料枝松植横検植様様相機標机検械柳桜梓林森村想総積私棚語話読認計討訳詳説詞詩課詰記許誤河海流湖泳治沼浴温測洗法波泣況津油泉道近遠進通速送逃返達連逆退週遊過心思想情感性忙快怖悟恥悩懐部院陸険陽階限限降陣附国園囲間聞開関同周向回医区約素紙絵引張"
+paper_glyph_train = ["22", "34"]
+layout_test = ["61", "77"]
+focus = "ご一緒、一人、一緒に、三日間、川の近く。小さな山、し・く・へ・の、キャー（A12）。"
+source_focus = "春になると、人は木の下で手紙を書く。山と川の近くを歩きます。"
+components = "木林森村想語話読認計河海流湖泳道近遠進通心思想情感国園囲間聞"
+holdout = "職樹橋柔机校葉薬願紫"
+size_mm = 8
+width_mm = 0.34
+
+[documents.letter]
+text = "お手紙をありがとうございました。\n今度、ご一緒に川の近くを歩きましょう。\n花の咲く頃に、またお会いできるのを楽しみにしています。"
+
+[documents.memo]
+text = "三日間、駅の近くで仕事。\n午後一時に一人で出発。小さなノートを持つ。"
+
+[documents.long]
+text = "朝の光が窓から差し込み、庭の木の葉が少しずつ明るくなった。昼前には、手紙を一通書いて郵便局まで歩いた。\n昼食のあと、近くの図書館で歴史の本を読んだ。ページをめくるたびに、以前に見た町の風景が浮かんだ。\n夕方は遠回りして川のそばへ行った。橋を渡ると空が赤く染まっていた。また明日、同じ道を歩いてみよう。"
+
+[documents.vertical]
+text = "三日間、川の近くで過ごしました。\nご一緒できてうれしかったです。\nまた一緒に散歩しましょう。"
+direction = "vertical"
+
+[candidate]
+yomogi = "runs/phase9.0/sources/Yomogi-Regular.ttf"
+yomogi_sha256 = "ec280f473a03187292905618f24fdb08a6dcbf8620b52637e3b589fe745259b9"
+yomogi_url = "https://raw.githubusercontent.com/google/fonts/38f49ace70adb7c6cfa5953562eba3fd59a01cb7/ofl/yomogi/Yomogi-Regular.ttf"

@@ -29,6 +29,7 @@ OPERATIONS = {
     "preview",
     "compare",
     "compare-speed",
+    "compare-layout",
     "component",
     "project",
     "png",

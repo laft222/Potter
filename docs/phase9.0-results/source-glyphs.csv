@@ -1,0 +1,211 @@
+mode,character,index,source,requested,sample,sequence,fallback,adjusted_components
+A,春,0,role-conditioned + KanjiVG,phase81,,,,0
+A,に,1,authored,phase81,,,,0
+A,な,2,authored,phase81,,,,0
+A,る,3,authored,phase81,,,,0
+A,と,4,authored,phase81,,,,0
+A,、,5,authored punctuation,phase81,,,,0
+A,人,6,authored,phase81,,,,0
+A,は,7,authored,phase81,,,,0
+A,木,8,authored,phase81,,,,0
+A,の,9,authored,phase81,,,,0
+A,下,10,authored,phase81,,,,0
+A,で,11,authored kana with mark,phase81,,,,0
+A,手,12,authored,phase81,,,,0
+A,紙,13,authored,phase81,,,,0
+A,を,14,authored,phase81,,,,0
+A,書,15,role-conditioned + KanjiVG,phase81,,,,0
+A,く,16,authored,phase81,,,,0
+A,。,17,authored punctuation,phase81,,,,0
+A,山,18,authored,phase81,,,,0
+A,と,19,authored,phase81,,,,0
+A,川,20,authored,phase81,,,,0
+A,の,21,authored,phase81,,,,0
+A,近,22,authored,phase81,,,,0
+A,く,23,authored,phase81,,,,0
+A,を,24,authored,phase81,,,,0
+A,歩,25,learned motion + KanjiVG,phase81,,,,0
+A,き,26,authored,phase81,,,,0
+A,ま,27,authored,phase81,,,,0
+A,す,28,authored,phase81,,,,0
+A,。,29,authored punctuation,phase81,,,,0
+B,春,0,KanjiVG reference,reference,KanjiVG:06625,reference,,0
+B,に,1,KanjiVG reference,reference,KanjiVG:0306b,reference,,0
+B,な,2,KanjiVG reference,reference,KanjiVG:0306a,reference,,0
+B,る,3,KanjiVG reference,reference,KanjiVG:0308b,reference,,0
+B,と,4,KanjiVG reference,reference,KanjiVG:03068,reference,,0
+B,、,5,KanjiVG reference,reference,KanjiVG:03001,reference,,0
+B,人,6,KanjiVG reference,reference,KanjiVG:04eba,reference,,0
+B,は,7,KanjiVG reference,reference,KanjiVG:0306f,reference,,0
+B,木,8,KanjiVG reference,reference,KanjiVG:06728,reference,,0
+B,の,9,KanjiVG reference,reference,KanjiVG:0306e,reference,,0
+B,下,10,KanjiVG reference,reference,KanjiVG:04e0b,reference,,0
+B,で,11,KanjiVG reference,reference,KanjiVG:03067,reference,,0
+B,手,12,KanjiVG reference,reference,KanjiVG:0624b,reference,,0
+B,紙,13,KanjiVG reference,reference,KanjiVG:07d19,reference,,0
+B,を,14,KanjiVG reference,reference,KanjiVG:03092,reference,,0
+B,書,15,KanjiVG reference,reference,KanjiVG:066f8,reference,,0
+B,く,16,KanjiVG reference,reference,KanjiVG:0304f,reference,,0
+B,。,17,KanjiVG reference,reference,KanjiVG:03002,reference,,0
+B,山,18,KanjiVG reference,reference,KanjiVG:05c71,reference,,0
+B,と,19,KanjiVG reference,reference,KanjiVG:03068,reference,,0
+B,川,20,KanjiVG reference,reference,KanjiVG:05ddd,reference,,0
+B,の,21,KanjiVG reference,reference,KanjiVG:0306e,reference,,0
+B,近,22,KanjiVG reference,reference,KanjiVG:08fd1,reference,,0
+B,く,23,KanjiVG reference,reference,KanjiVG:0304f,reference,,0
+B,を,24,KanjiVG reference,reference,KanjiVG:03092,reference,,0
+B,歩,25,KanjiVG reference,reference,KanjiVG:06b69,reference,,0
+B,き,26,KanjiVG reference,reference,KanjiVG:0304d,reference,,0
+B,ま,27,KanjiVG reference,reference,KanjiVG:0307e,reference,,0
+B,す,28,KanjiVG reference,reference,KanjiVG:03059,reference,,0
+B,。,29,KanjiVG reference,reference,KanjiVG:03002,reference,,0
+C,春,0,role-conditioned + KanjiVG,klee,,,no-teacher-for-character,0
+C,に,1,Klee One inferred,klee,KleeOne:306b,template prior,,0
+C,な,2,Klee One inferred,klee,KleeOne:306a,template prior,,0
+C,る,3,Klee One inferred,klee,KleeOne:308b,template prior,,0
+C,と,4,Klee One inferred,klee,KleeOne:3068,template prior,,0
+C,、,5,authored punctuation,klee,,,no-teacher-for-character,0
+C,人,6,Klee One inferred,klee,KleeOne:4eba,template prior,,0
+C,は,7,Klee One inferred,klee,KleeOne:306f,template prior,,0
+C,木,8,Klee One inferred,klee,KleeOne:6728,template prior,,0
+C,の,9,Klee One inferred,klee,KleeOne:306e,template prior,,0
+C,下,10,authored,klee,,,no-teacher-for-character,0
+C,で,11,Klee One inferred,klee,KleeOne:3067,template prior,,0
+C,手,12,Klee One inferred,klee,KleeOne:624b,template prior,,0
+C,紙,13,authored,klee,,,no-teacher-for-character,0
+C,を,14,Klee One inferred,klee,KleeOne:3092,template prior,,0
+C,書,15,role-conditioned + KanjiVG,klee,,,no-teacher-for-character,0
+C,く,16,Klee One inferred,klee,KleeOne:304f,template prior,,0
+C,。,17,authored punctuation,klee,,,no-teacher-for-character,0
+C,山,18,Klee One inferred,klee,KleeOne:5c71,template prior,,0
+C,と,19,Klee One inferred,klee,KleeOne:3068,template prior,,0
+C,川,20,Klee One inferred,klee,KleeOne:5ddd,template prior,,0
+C,の,21,Klee One inferred,klee,KleeOne:306e,template prior,,0
+C,近,22,authored,klee,,,no-teacher-for-character,0
+C,く,23,Klee One inferred,klee,KleeOne:304f,template prior,,0
+C,を,24,Klee One inferred,klee,KleeOne:3092,template prior,,0
+C,歩,25,learned motion + KanjiVG,klee,,,no-teacher-for-character,0
+C,き,26,authored,klee,,,no-teacher-for-character,0
+C,ま,27,authored,klee,,,no-teacher-for-character,0
+C,す,28,Klee One inferred,klee,KleeOne:3059,template prior,,0
+C,。,29,authored punctuation,klee,,,no-teacher-for-character,0
+D,春,0,role-conditioned + KanjiVG,paper,,,no-teacher-for-character,0
+D,に,1,JaWildText inferred,paper,34-4-6,template prior,,0
+D,な,2,authored,paper,,,no-teacher-for-character,0
+D,る,3,JaWildText inferred,paper,22-4-18,template prior,,0
+D,と,4,JaWildText inferred,paper,34-2-9,template prior,,0
+D,、,5,authored punctuation,paper,,,no-teacher-for-character,0
+D,人,6,authored,paper,,,no-teacher-for-character,0
+D,は,7,JaWildText inferred,paper,22-4-2,template prior,,0
+D,木,8,authored,paper,,,no-teacher-for-character,0
+D,の,9,authored,paper,,,no-teacher-for-character,0
+D,下,10,authored,paper,,,no-teacher-for-character,0
+D,で,11,authored kana with mark,paper,,,no-teacher-for-character,0
+D,手,12,authored,paper,,,no-teacher-for-character,0
+D,紙,13,authored,paper,,,no-teacher-for-character,0
+D,を,14,authored,paper,,,no-teacher-for-character,0
+D,書,15,role-conditioned + KanjiVG,paper,,,no-teacher-for-character,0
+D,く,16,authored,paper,,,no-teacher-for-character,0
+D,。,17,authored punctuation,paper,,,no-teacher-for-character,0
+D,山,18,authored,paper,,,no-teacher-for-character,0
+D,と,19,JaWildText inferred,paper,34-2-9,template prior,,0
+D,川,20,authored,paper,,,no-teacher-for-character,0
+D,の,21,authored,paper,,,no-teacher-for-character,0
+D,近,22,authored,paper,,,no-teacher-for-character,0
+D,く,23,authored,paper,,,no-teacher-for-character,0
+D,を,24,authored,paper,,,no-teacher-for-character,0
+D,歩,25,learned motion + KanjiVG,paper,,,no-teacher-for-character,0
+D,き,26,authored,paper,,,no-teacher-for-character,0
+D,ま,27,authored,paper,,,no-teacher-for-character,0
+D,す,28,JaWildText inferred,paper,34-2-7,template prior,,0
+D,。,29,authored punctuation,paper,,,no-teacher-for-character,0
+E,春,0,role-conditioned + KanjiVG,online,,,no-teacher-for-character,0
+E,に,1,authored,online,,,no-teacher-for-character,0
+E,な,2,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/430,observed coordinates and pen order,,0
+E,る,3,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/76,observed coordinates and pen order,,0
+E,と,4,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/329,observed coordinates and pen order,,0
+E,、,5,authored punctuation,online,,,no-teacher-for-character,0
+E,人,6,authored,online,,,no-teacher-for-character,0
+E,は,7,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/178,observed coordinates and pen order,,0
+E,木,8,authored,online,,,no-teacher-for-character,0
+E,の,9,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/132,observed coordinates and pen order,,0
+E,下,10,authored,online,,,no-teacher-for-character,0
+E,で,11,authored kana with mark,online,,,no-teacher-for-character,0
+E,手,12,authored,online,,,no-teacher-for-character,0
+E,紙,13,authored,online,,,no-teacher-for-character,0
+E,を,14,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/351,observed coordinates and pen order,,0
+E,書,15,role-conditioned + KanjiVG,online,,,no-teacher-for-character,0
+E,く,16,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/402,observed coordinates and pen order,,0
+E,。,17,authored punctuation,online,,,no-teacher-for-character,0
+E,山,18,authored,online,,,no-teacher-for-character,0
+E,と,19,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/329,observed coordinates and pen order,,0
+E,川,20,authored,online,,,no-teacher-for-character,0
+E,の,21,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/132,observed coordinates and pen order,,0
+E,近,22,authored,online,,,no-teacher-for-character,0
+E,く,23,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/402,observed coordinates and pen order,,0
+E,を,24,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/351,observed coordinates and pen order,,0
+E,歩,25,learned motion + KanjiVG,online,,,no-teacher-for-character,0
+E,き,26,authored,online,,,count-mismatch,0
+E,ま,27,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/172,observed coordinates and pen order,,0
+E,す,28,Stroke LOD observed XY,online,https://handwritten-lod.jp/capture/204,observed coordinates and pen order,,0
+E,。,29,authored punctuation,online,,,no-teacher-for-character,0
+F,春,0,role-conditioned + KanjiVG,shared,,,,4
+F,に,1,authored,shared,,,single-component,0
+F,な,2,authored,shared,,,single-component,0
+F,る,3,authored,shared,,,single-component,0
+F,と,4,authored,shared,,,single-component,0
+F,、,5,authored punctuation,shared,,,single-component,0
+F,人,6,authored,shared,,,single-component,0
+F,は,7,authored,shared,,,single-component,0
+F,木,8,authored,shared,,,single-component,0
+F,の,9,authored,shared,,,single-component,0
+F,下,10,authored,shared,,,single-component,0
+F,で,11,authored kana with mark,shared,,,,1
+F,手,12,authored,shared,,,single-component,0
+F,紙,13,authored,shared,,,,2
+F,を,14,authored,shared,,,single-component,0
+F,書,15,role-conditioned + KanjiVG,shared,,,,4
+F,く,16,authored,shared,,,single-component,0
+F,。,17,authored punctuation,shared,,,single-component,0
+F,山,18,authored,shared,,,single-component,0
+F,と,19,authored,shared,,,single-component,0
+F,川,20,authored,shared,,,single-component,0
+F,の,21,authored,shared,,,single-component,0
+F,近,22,authored,shared,,,no-valid-role,0
+F,く,23,authored,shared,,,single-component,0
+F,を,24,authored,shared,,,single-component,0
+F,歩,25,learned motion + KanjiVG,shared,,,,6
+F,き,26,authored,shared,,,single-component,0
+F,ま,27,authored,shared,,,single-component,0
+F,す,28,authored,shared,,,single-component,0
+F,。,29,authored punctuation,shared,,,single-component,0
+G,春,0,role-conditioned + KanjiVG,integrated,,,,4
+G,に,1,authored,integrated,,,single-component,0
+G,な,2,authored,integrated,,,single-component,0
+G,る,3,authored,integrated,,,single-component,0
+G,と,4,authored,integrated,,,single-component,0
+G,、,5,authored punctuation,integrated,,,single-component,0
+G,人,6,authored,integrated,,,single-component,0
+G,は,7,authored,integrated,,,single-component,0
+G,木,8,authored,integrated,,,single-component,0
+G,の,9,authored,integrated,,,single-component,0
+G,下,10,authored,integrated,,,single-component,0
+G,で,11,authored kana with mark,integrated,,,,1
+G,手,12,authored,integrated,,,single-component,0
+G,紙,13,authored,integrated,,,,2
+G,を,14,authored,integrated,,,single-component,0
+G,書,15,role-conditioned + KanjiVG,integrated,,,,4
+G,く,16,authored,integrated,,,single-component,0
+G,。,17,authored punctuation,integrated,,,single-component,0
+G,山,18,authored,integrated,,,single-component,0
+G,と,19,authored,integrated,,,single-component,0
+G,川,20,authored,integrated,,,single-component,0
+G,の,21,authored,integrated,,,single-component,0
+G,近,22,authored,integrated,,,no-valid-role,0
+G,く,23,authored,integrated,,,single-component,0
+G,を,24,authored,integrated,,,single-component,0
+G,歩,25,learned motion + KanjiVG,integrated,,,,6
+G,き,26,authored,integrated,,,single-component,0
+G,ま,27,authored,integrated,,,single-component,0
+G,す,28,authored,integrated,,,single-component,0
+G,。,29,authored punctuation,integrated,,,single-component,0
