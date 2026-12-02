@@ -69,7 +69,7 @@ def png(image, dpi):
     return out.getvalue()
 
 
-def center_svg(document, settings, source):
+def center_svg(document, settings, source, imported=None):
     width, height = settings["width"], settings["height"]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}mm" height="{height}mm" viewBox="0 0 {width} {height}">',
@@ -77,6 +77,11 @@ def center_svg(document, settings, source):
         f"<desc>XY in mm; x right, y down. Centerlines only. {escape(source.get('attribution', ''))} {escape(source.get('license', ''))}</desc>",
         '<g fill="none" stroke="#242a29" stroke-width="0.12" stroke-linecap="round">',
     ]
+    if imported:
+        attribution = " ".join(
+            imported[key] for key in ("attribution", "license", "source", "usage") if imported.get(key)
+        )
+        out.insert(3, f"<metadata>{escape(attribution)}</metadata>")
     for glyph in document["glyphs"]:
         for stroke in glyph["strokes"]:
             c = np.asarray(stroke["cubics"], dtype=float) / 10

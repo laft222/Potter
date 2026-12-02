@@ -179,7 +179,6 @@ export function glyphEditor({ apply, save, compareTransfer, reviewMotion, draftC
   };
   $("join-stroke").onclick = () => {
     const current = draft[which], next = draft[which+1];
-    if (current.cubics.length + next.cubics.length >= 512) return;
     record();
     const end = current.cubics.at(-1)[3], start = next.cubics[0][0];
     if (Math.hypot(start[0]-end[0],start[1]-end[1]) > .0001) current.cubics.push(line(end,start));

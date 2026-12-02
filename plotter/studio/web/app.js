@@ -13,6 +13,8 @@ const presets = {
   fine: {pen:"gel",color:"#1e4168",width_mm:0.27,pressure:0.94},
 };
 
+const PRESET_KEY = "potter-studio-presets/1";
+let savedPresets = [];
 let info, project, result, selected = null, currentPage = 0;
 let job = null, abort = null, epoch = 0, alarm, mode = "ink", playing = false;
 let zoom = 1, fitWidth = 0, currentCursor = null;
@@ -143,7 +145,8 @@ async function run(operation="preview", options, onProgress) {
   message(preview ? "用紙を生成しています…" : "書き出しを準備しています…", false, 1);
   try {
     const payload = operation === "plotter" ? {document: project, plotter: options}
-      : operation === "component" ? {document: project, transfer: options} : project;
+      : operation === "component" ? {document: project, transfer: options}
+      : operation === "compare-preset" ? {document: project, preset: options} : project;
     const file = await getJobFile({project:payload,operation,page:currentPage},stamp,(status)=>{
       if (stamp !== epoch) return;
       onProgress?.(status);
@@ -160,7 +163,7 @@ async function run(operation="preview", options, onProgress) {
       if (stamp !== epoch) return;
       message("プロッターの計算が完了しました。",false,100);
       return plan;
-    } else if (["compare","compare-speed","compare-layout","component"].includes(operation)) {
+    } else if (["compare","compare-speed","compare-layout","compare-preset","compare-import","component"].includes(operation)) {
       const comparison = await file.json();
       if (stamp !== epoch) return;
       message(operation === "component" ? "部品転用候補を調べました。" : "比較を表示しました。",false,100);
@@ -231,6 +234,7 @@ function reflect() {
   }
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
+  $("compare-import").hidden = !project.imported_glyphs;
   $("text").value = project.text;
   $("text-count").textContent = `${normalizedText(project.text).length} / ${info.max_text} 文字`;
   syncLibrary();
@@ -339,15 +343,24 @@ function compareFigure(caption, visual) {
   return figure;
 }
 
-async function comparePages(operation) {
-  const comparison = await run(operation);
+async function comparePages(operation, options) {
+  const comparison = await run(operation, options);
   if (!comparison) return;
-  $("compare-title").textContent = operation === "compare-layout" ? "配置方式を比較" : operation === "compare-speed" ? "筆記速度を比較" : "字形エンジンを比較";
-  const label = operation === "compare-speed"
-    ? "文字サイズ・用紙は共通。値は筆記速度の要求値です。"
-    : operation === "compare-layout" || project.settings.glyph_engine === "phase90"
-      ? "自動配置で比較。用紙・文字サイズ・筆記設定は共通です。"
-      : "用紙・文字サイズ・筆記設定は共通です。";
+  const titles = {
+    "compare": "字形エンジンを比較",
+    "compare-layout": "配置方式を比較",
+    "compare-speed": "筆記速度を比較",
+    "compare-preset": "設定プリセットを比較",
+    "compare-import": "読み込んだ字形と現行生成を比較",
+  };
+  $("compare-title").textContent = titles[operation];
+  let label = "用紙・文字サイズ・筆記設定は共通です。";
+  if (operation === "compare-preset") label = "本文・用紙・文字サイズ・修正字形は共通です。";
+  else if (operation === "compare-import") label = "本文・用紙・筆記設定を揃え、字形の違いを比べます。";
+  else if (operation === "compare-speed") label = "文字サイズ・用紙は共通。値は筆記速度の要求値です。";
+  else if (operation === "compare-layout" || project.settings.glyph_engine === "phase90") {
+    label = "自動配置で比較。用紙・文字サイズ・筆記設定は共通です。";
+  }
   $("compare-page").textContent = `ページ ${comparison.page} · ${label}`;
   const figures = comparison.renders.map((row) => {
     const label = row.label || info.glyph_engines[row.engine];
@@ -365,6 +378,7 @@ async function comparePages(operation) {
 $("compare-engine").onclick = () => comparePages("compare");
 $("compare-speed").onclick = () => comparePages("compare-speed");
 $("compare-layout").onclick = () => comparePages("compare-layout");
+$("compare-import").onclick = () => comparePages("compare-import");
 
 function transferFigure(label, rows, component) {
   const drawing = svg("svg", {viewBox:"-10 -10 120 120",role:"img","aria-label":label});
@@ -732,7 +746,10 @@ $("new-project").onclick = () => {
   run();
   $("text").focus();
 };
-$("open-project").onclick = () => { closeMenus(); $("project-file").click(); };
+$("open-project").onclick = $("import-research").onclick = () => {
+  closeMenus();
+  $("project-file").click();
+};
 $("project-file").onchange = (e) => loadFile(e.target,false);
 $("library-file").onchange = (e) => loadFile(e.target,true);
 $("import-library").onclick = () => $("library-file").click();
@@ -754,6 +771,61 @@ $("template").onchange = (e) => {
 
   run();
 };
+function refreshPresets(name = "") {
+  const select = $("saved-preset");
+  select.replaceChildren(new Option("選択", ""), ...savedPresets.map(item => new Option(item.name, item.name)));
+  select.value = name;
+  for (const id of ["apply-preset", "compare-preset", "delete-preset"]) $(id).disabled = !select.value;
+}
+
+function currentPreset() {
+  return savedPresets.find(item => item.name === $("saved-preset").value);
+}
+
+function storePresets(items, selectedName, notice) {
+  localStorage.setItem(PRESET_KEY, JSON.stringify(items));
+  savedPresets = items;
+  refreshPresets(selectedName);
+  message(notice);
+}
+
+$("saved-preset").onchange = (event) => refreshPresets(event.target.value);
+$("save-preset").onclick = () => {
+  if (!project || !validSettings()) return;
+  const name = $("preset-name").value.trim();
+  try {
+    if (!name) throw Error("プリセット名を入力してください。");
+    if (savedPresets.some(item => item.name === name)) throw Error("同じ名前のプリセットがあります。別の名前を入力してください。");
+    if (savedPresets.length >= 32) throw Error("プリセットは32件まで保存できます。");
+    const {template, ...settings} = project.settings;
+    storePresets([...savedPresets, {name, settings}], name, "設定プリセットを保存しました。");
+  } catch (error) { message(error.message, true); }
+};
+$("apply-preset").onclick = async () => {
+  const item = currentPreset(), owner = project;
+  if (!item || !owner) return;
+  const previous = JSON.stringify(owner.settings);
+  try {
+    const candidate = {...owner, settings: {...owner.settings, ...item.settings, template:owner.settings.template}};
+    const output = await (await request("/api/load", candidate)).json();
+    if (project !== owner || JSON.stringify(owner.settings) !== previous) return;
+    owner.settings = output.project.settings;
+    reflect();
+    schedule(true);
+  } catch (error) { message(error.message, true); }
+};
+$("compare-preset").onclick = () => {
+  const item = currentPreset();
+  if (item) comparePages("compare-preset", item);
+};
+$("delete-preset").onclick = () => {
+  const item = currentPreset();
+  if (!item) return;
+  try {
+    storePresets(savedPresets.filter(other => other !== item), "", "設定プリセットを削除しました。");
+  } catch (error) { message(error.message, true); }
+};
+
 $("preset").onchange = (e) => {
   const key = e.target.value;
   if (key === "reset") {
@@ -855,6 +927,13 @@ async function boot() {
     reflect();
     $("generate").disabled = false;
     await run();
+    try {
+      const stored = JSON.parse(localStorage.getItem(PRESET_KEY) || "[]");
+      if (!Array.isArray(stored)) throw Error("保存済みプリセットの形式が不正です。");
+      savedPresets = stored.filter(item => item && typeof item.name === "string" && item.name.length <= 48
+        && item.settings && typeof item.settings === "object" && !Array.isArray(item.settings)).slice(0, 32);
+      refreshPresets();
+    } catch (error) { message(error.message, true); }
   } catch (error) { message(error.message,true,0); }
 }
 boot();

@@ -19,12 +19,13 @@ from . import export, ocr
 from .layout import FLOW_KEYS, Phase70, Phase80, Phase81, Phase90, Phase312, paginate, translated
 from .parts import plan_transfer
 from .plotter_jobs import options_metadata, simulate
-from .project import GLYPH_ENGINES, PAPERS, SCHEMA, STYLES, TEMPLATES, project
+from .project import GLYPH_ENGINES, IMPORT_SOURCE_KEYS, PAPERS, SCHEMA, STYLES, TEMPLATES, project
 from .quality import motion_quality, quality
 
 TIME_KEYS = ("pressure", "draw_speed", "air_speed", "sweep", "stop", "hook")
 INK_KEYS = ("pen", "color", "width_mm")
 PAPER_KEYS = ("ruling",)
+PRESET_PAGE_KEYS = {"paper", "width", "height", "direction", "top", "right", "bottom", "left", "size", "ruling", "template"}
 
 
 def json_bytes(data):
@@ -156,6 +157,8 @@ class Service:
         if cfg["glyph_engine"] in {"phase81", "phase90", "phase100"}:
             engines.update(motion="phase8.1", film="phase8.1-rolling")
         sources = [engine.provenance]
+        if "imported_glyphs" in item:
+            sources.append(item["imported_glyphs"])
         explicit_layout = cfg["layout_mode"]
         if cfg["glyph_engine"] in {"phase90", "phase100"} or explicit_layout not in {"auto", "bounds"}:
             from ..phase90.spacing import learned
@@ -245,7 +248,7 @@ class Service:
             if prior and prior != current:
                 notice += " 保存時の設定ハッシュと異なるため再計算します。"
             return {"project": result, "notice": notice}
-        # Phase 3.11–4.0 centerline documents, optionally wrapped by a CLI.
+        # Research Lab and earlier centerline documents can be wrapped by a CLI.
         old = raw.get("document", raw)
         if (
             not isinstance(old, dict)
@@ -261,18 +264,34 @@ class Service:
             raise ValueError(
                 "旧字形JSONの本文と筆画の文字数が一致しないか、512字を超えています。"
             )
+        coord = old.get("coordinate_system")
+        research = old.get("kind") == "mixed-script-stroke-document"
+        cell = coord.get("cell", 109) if research and isinstance(coord, dict) else 109
+        if research and (type(cell) not in (int, float) or not 1 <= cell <= 10_000):
+            raise ValueError("研究用字形JSONの文字枠寸法が不正です。")
         edits = {}
         for (index, char), glyph in zip(positions, old["glyphs"], strict=True):
             if (
                 not isinstance(glyph, dict)
-                or glyph.get("character") != char
+                or not isinstance(glyph.get("character"), str)
+                or translated(glyph["character"]) != char
                 or not isinstance(glyph.get("strokes"), list)
             ):
                 raise ValueError("旧字形JSONの文字順を確認してください。")
-            raw_curves = [
-                s.get("cubics") if isinstance(s, dict) else None
-                for s in glyph["strokes"]
-            ]
+            originals = glyph["strokes"]
+            if research and originals:
+                if not all(isinstance(s, dict) and type(s.get("stroke_order")) is int for s in originals):
+                    raise ValueError("研究用字形JSONの筆順が不正です。")
+                originals = sorted(originals, key=lambda stroke: stroke["stroke_order"])
+                if [s["stroke_order"] for s in originals] != list(range(1, len(originals) + 1)):
+                    raise ValueError("研究用字形JSONの筆順が不正です。")
+            raw_curves = []
+            for stroke in originals:
+                parameters = stroke.get("curve_parameters") if research else None
+                raw_curves.append(
+                    parameters.get("segments") if isinstance(parameters, dict)
+                    else stroke.get("cubics") if isinstance(stroke, dict) else None
+                )
             if not raw_curves:
                 continue
             paths = [np.asarray(c, dtype=float) for c in raw_curves]
@@ -286,25 +305,50 @@ class Service:
                 raise ValueError("旧字形JSONの曲線形式が不正です。")
             cloud = np.concatenate(paths).reshape(-1, 2)
             center = (cloud.min(0) + cloud.max(0)) * 0.5
-            strokes = [
-                {
-                    "cubics": (path - center + 50.0).round(5).tolist(),
-                    "component": original.get("component") or "",
-                    "part": j,
-                }
-                for j, (path, original) in enumerate(
-                    zip(paths, glyph["strokes"], strict=True)
-                )
-            ]
+            scale = 100 / cell if research else 1
+            parts = {}
+            group_map = old.get("component_groups")
+            groups = group_map.get(glyph["character"]) if isinstance(group_map, dict) else None
+            if research and isinstance(groups, list):
+                for part, group in enumerate(groups):
+                    if not isinstance(group, dict) or not isinstance(group.get("stroke_indexes"), list):
+                        continue
+                    name = group.get("element")
+                    if isinstance(name, str) and len(name) <= 24 and part <= 64:
+                        for index_in_glyph in group["stroke_indexes"]:
+                            if type(index_in_glyph) is int:
+                                parts[index_in_glyph] = (name, part)
+            strokes = []
+            for j, (path, original) in enumerate(zip(paths, originals, strict=True)):
+                name, part = parts.get(j, (original.get("component") or "", j))
+                strokes.append({
+                    "cubics": ((path - center) * scale + 50.0).round(5).tolist(),
+                    "component": name,
+                    "part": part,
+                })
             edits[str(index)] = {"character": char, "strokes": strokes}
+        direction = coord.get("writing_direction") if research and isinstance(coord, dict) else None
         cfg = {
-            "direction": old.get("direction", self.defaults["direction"]),
+            "direction": old.get("direction", direction or self.defaults["direction"]),
             "template": "blank",
             "ruling": "none",
         }
         if old.get("style") in STYLES:
             cfg["style"] = old["style"]
-        item = self.normalize({"text": text, "settings": cfg, "occurrences": edits})
+        data = {"text": text, "settings": cfg, "occurrences": edits}
+        if research:
+            source = old.get("source")
+            provenance = dict(source) if isinstance(source, dict) else {}
+            writer = old.get("writer_provenance")
+            if isinstance(writer, dict):
+                provenance.update(trajectory_origin=writer.get("kind"), usage=writer.get("usage"))
+            provenance["model_sha256"] = old.get("model_sha256")
+            data["imported_glyphs"] = {
+                "format": old["kind"],
+                "document_sha256": fingerprint(old),
+                **{key: provenance[key] for key in IMPORT_SOURCE_KEYS if isinstance(provenance.get(key), str)},
+            }
+        item = self.normalize(data)
         return {
             "project": self.stamp(item),
             "notice": "旧JSONから文字内の曲線と筆順を取り込みました。用紙座標と筆画間・文字間の接触はStudioで再構成します。",
@@ -398,12 +442,18 @@ class Service:
             lambda: export.print_page(item, track, layer, dpi, check),
         )
 
-    def comparison(self, item, page_index, update, check, *, operation="compare"):
+    def comparison(self, item, page_index, update, check, *, operation="compare", preset=None):
         from ..phase90.spacing import MODES
 
         rows = []
         active = item["settings"]["glyph_engine"]
-        if operation == "compare-speed":
+        if preset is not None:
+            overrides = preset["settings"]
+            views = [(active, {}, "現在の設定"),
+                     (overrides["glyph_engine"], overrides, preset["name"])]
+        elif operation == "compare-import":
+            views = [(active, {}, "読み込んだ字形と修正"), (active, {}, "現在のエンジンで生成")]
+        elif operation == "compare-speed":
             if "phase81" not in self.shapers:
                 raise ValueError("この環境では筆記速度を比較できません。")
             engine = "phase90" if active == "phase90" else "phase81"
@@ -429,6 +479,8 @@ class Service:
             engine = self.shapers[key]
             cfg = item["settings"] | {"glyph_engine": key} | overrides
             candidate = item | {"settings": cfg}
+            if operation == "compare-import" and i == 1:
+                candidate.update(occurrences={}, library={})
             if operation == "compare-layout" or operation == "compare" and active in {"phase90", "phase100"}:
                 candidate["placements"] = {}
             update(8 + i * 87 // len(views), label + "を生成")
@@ -438,7 +490,7 @@ class Service:
                 continue
             doc = pages[page_index]
             track, _ = self.timed(doc, cfg, (layout_key, page_index), check)
-            flat = active == "phase100" and operation == "compare" and cfg["phase100_ink"] == "uniform"
+            flat = key == "phase100" and operation in {"compare", "compare-preset", "compare-import"} and cfg["phase100_ink"] == "uniform"
             ink_key, (layer, _) = self.deposited(track, cfg, check, variant_override="uniform" if flat else None)
             dpi = self.config["preview_dpi"]
             image, _ = self.painted(candidate, track, layer, ink_key, dpi, check)
@@ -457,6 +509,18 @@ class Service:
     def run(self, raw, page_index, operation, update, check):
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
+        if operation == "compare-preset":
+            if not isinstance(raw, dict) or not isinstance(raw.get("preset"), dict):
+                raise ValueError("比較する設定プリセットを指定してください。")
+            item = self.normalize(raw.get("document"))
+            preset = raw["preset"]
+            name, settings = preset.get("name"), preset.get("settings")
+            if not isinstance(name, str) or not name.strip() or len(name) > 48 or not isinstance(settings, dict):
+                raise ValueError("設定プリセットの名前または設定が不正です。")
+            copied = {key: settings[key] for key in (item["settings"].keys() & settings.keys()) - PRESET_PAGE_KEYS}
+            candidate = self.normalize(item | {"settings": item["settings"] | copied})
+            return self.comparison(item, page_index, update, check, operation=operation,
+                                   preset={"name": name, "settings": candidate["settings"]})
         if operation == "component":
             if not isinstance(raw, dict):
                 raise TypeError("部品転用の設定を指定してください。")
@@ -468,7 +532,9 @@ class Service:
         item = self.normalize(raw)
         cfg = item["settings"]
         engine = self.shapers[cfg["glyph_engine"]]
-        if operation in ("compare", "compare-speed", "compare-layout"):
+        if operation == "compare-import" and "imported_glyphs" not in item:
+            raise ValueError("比較用のResearch Lab字形JSONを先に読み込んでください。")
+        if operation in ("compare", "compare-speed", "compare-layout", "compare-import"):
             return self.comparison(item, page_index, update, check, operation=operation)
         if operation == "project":
             return (
@@ -484,7 +550,7 @@ class Service:
         file = f"plotter-{page_index + 1:02d}"
         if operation == "svg":
             return (
-                export.center_svg(doc, cfg, engine.provenance),
+                export.center_svg(doc, cfg, engine.provenance, item.get("imported_glyphs")),
                 "image/svg+xml",
                 file + "-center.svg",
             )
@@ -494,6 +560,7 @@ class Service:
                     {
                         **doc,
                         "source": engine.provenance,
+                        **({"imported_glyphs": item["imported_glyphs"]} if "imported_glyphs" in item else {}),
                         "glyph_engine": engine.version,
                         "mm_per_unit": 0.1,
                         "pen_sequences": [

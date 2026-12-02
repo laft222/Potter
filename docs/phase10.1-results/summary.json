@@ -1,0 +1,15 @@
+{
+  "imported_glyphs": 10,
+  "largest_glyph_segments": 595,
+  "comparisons": [
+    "imported glyphs / current engine",
+    "current / saved preset"
+  ],
+  "checks": [
+    "original text retained",
+    "preset applied",
+    "preset survived reload",
+    "preset deleted"
+  ],
+  "page_errors": []
+}

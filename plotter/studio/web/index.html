@@ -18,6 +18,7 @@
       <button id="plotter-open" disabled>プロッター</button>
       <details class="menu" id="project-menu"><summary>プロジェクト <span aria-hidden="true">⌄</span></summary><div class="drop">
         <button id="new-project">新規作成</button><button id="open-project">ファイルを開く</button>
+        <button id="import-research">Research Labの字形JSONを開く</button>
         <button data-export="project">プロジェクトを保存</button>
       </div></details>
       <details class="menu export-menu"><summary class="primary">書き出し <span aria-hidden="true">↗</span></summary><div class="drop">
@@ -57,6 +58,7 @@
           <button id="show-heat" type="button" aria-pressed="false" hidden>速度マップ</button>
           <button id="show-cells" type="button" aria-pressed="false" hidden>文字枠</button>
           <button id="compare-engine" type="button" hidden>新旧比較</button>
+          <button id="compare-import" type="button" hidden>読み込み字形と比較</button>
         </div>
       </div>
       <div class="paper-info"><span class="paper-icon" aria-hidden="true">▤</span><span id="paper-info">A5 <span>·</span> 横書き</span></div>
@@ -146,6 +148,17 @@
         <label class="slider">線幅 <output data-value="width_mm"></output><input data-setting="width_mm" type="range" min="0.12" max="1.2" step="0.01"></label>
         <label class="slider">相対筆圧 <output data-value="pressure"></output><input data-setting="pressure" type="range" min="0.45" max="1.65" step="0.01"></label>
         <label class="slider">筆記速度 <output data-value="draw_speed"></output><input data-setting="draw_speed" type="range" min="12" max="110" step="1"></label>
+        <details class="advanced" id="user-presets"><summary>設定プリセット</summary>
+          <p class="note">書体・配置・筆記などの設定をこのブラウザに保存します。本文や修正字形はプロジェクトに保存できます。</p>
+          <label class="field">プリセット名<input id="preset-name" type="text" maxlength="48" autocomplete="off"></label>
+          <button id="save-preset" type="button" class="wide">現在の設定を保存</button>
+          <label class="field">保存済みプリセット<select id="saved-preset"></select></label>
+          <div class="pair">
+            <button id="apply-preset" type="button" disabled>適用</button>
+            <button id="compare-preset" type="button" disabled>用紙で比較</button>
+            <button id="delete-preset" type="button" disabled>削除</button>
+          </div>
+        </details>
         <details class="advanced"><summary>細かい設定</summary>
           <p class="note">傾きと丁寧さは字形に、払い・とめ・はねは運筆に適用します。</p>
           <div class="pair">

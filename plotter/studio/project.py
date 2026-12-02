@@ -12,6 +12,11 @@ from ..phase90.glyphs import SOURCES
 from ..phase90.spacing import MODES
 
 SCHEMA = "potter-studio-project/1"
+MAX_GLYPH_SEGMENTS = 2304  # Allow dense Research Lab curves without refitting.
+IMPORT_SOURCE_KEYS = (
+    "name", "attribution", "source", "license", "license_url",
+    "trajectory_origin", "usage", "model_sha256",
+)
 STYLES = ("neat", "fluent", "quick")
 GLYPH_ENGINES = {
     "phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）",
@@ -123,7 +128,7 @@ def glyph_edit(value):
         if not isinstance(curves, list) or not curves:
             raise ValueError("筆画にはBézier曲線が必要です。")
         total += len(curves)
-        if total > 512:
+        if total > MAX_GLYPH_SEGMENTS:
             raise ValueError("1文字の曲線数が上限を超えました。")
         out = []
         for curve in curves:
@@ -256,8 +261,22 @@ def project(raw, defaults, max_text, *, check_background=True):
     bg = raw.get("background")
     if bg is not None and check_background:
         background_image(bg)
+    imported = raw.get("imported_glyphs")
+    if imported is not None:
+        if (
+            not isinstance(imported, dict)
+            or imported.get("format") != "mixed-script-stroke-document"
+            or not isinstance(imported.get("document_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", imported["document_sha256"])
+            or any(not isinstance(imported[k], str) or len(imported[k]) > 1024
+                   or any(ord(ch) < 32 or 0xD800 <= ord(ch) <= 0xDFFF for ch in imported[k])
+                   for k in IMPORT_SOURCE_KEYS if k in imported)
+        ):
+            raise ValueError("読み込んだ字形の出典情報が不正です。")
+        imported = {k: imported[k] for k in ("format", "document_sha256", *IMPORT_SOURCE_KEYS) if k in imported}
     return {
         "schema": SCHEMA,
+        **({"imported_glyphs": imported} if imported is not None else {}),
         "text": text,
         "settings": settings,
         "background": bg,

@@ -30,6 +30,8 @@ OPERATIONS = {
     "compare",
     "compare-speed",
     "compare-layout",
+    "compare-preset",
+    "compare-import",
     "component",
     "project",
     "png",
