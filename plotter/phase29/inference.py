@@ -14,7 +14,8 @@ from ..phase28.inference import ComponentBank, Engine, integrity, recursive, sig
 from ..phase28.service import Documents as PreviousDocuments
 from ..phase28.tree import info
 from . import METHODS, POLICIES, layout
-from .parts import Bank
+from .assets import load_model
+from .parts import Bank, fill
 
 ANCHORS = {"d": 0.0, "e": 0.0, "f": 0.45}
 
@@ -29,18 +30,6 @@ class Control(Engine):
         self.structures = {r["character"]: structure(r["character"]) for r in records}
         self.library = ComponentBank(records, self.structures)
         self.predictions = {}
-
-
-def fill(points, box, preserve_aspect=False):
-    flat = points.reshape(-1, 2)
-    span = np.maximum(np.ptp(flat, axis=0), 0.025)
-    midpoint = (flat.min(0) + flat.max(0)) / 2
-    if preserve_aspect:
-        scale = np.ptp(box, axis=0) / span
-        # A geometrically flat stroke should be filled along its nonzero axis.
-        scale = min(scale[np.ptp(flat, axis=0) >= 0.025], default=0.0)
-        return (points - midpoint) * scale + box.mean(0)
-    return (points - midpoint) / span * np.ptp(box, axis=0) + box.mean(0)
 
 
 def isolated_repair(reference, control, candidate):
@@ -78,13 +67,6 @@ def isolated_repair(reference, control, candidate):
         if integrity(target, signature(mixed)) <= ceiling:
             return mixed, count, gain * (1.0 - count / len(candidate))
     return control, len(candidate), 0.0
-
-
-def load_model(root):
-    model = read_pack(root / "model.json.gz")
-    if any(digest(root / f) != checksum for f, checksum in model["sha256"].items()):
-        raise ValueError("The fitted sources changed, run phase29 train")
-    return model
 
 
 class Documents(PreviousDocuments):

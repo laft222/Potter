@@ -248,3 +248,12 @@ dialog::backdrop { background: #162c2770; }
 @media (min-width: 850px) {
   .compare-grid.three-engines { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+#writer-dialog { width: min(760px, 94vw); }
+#writer-dialog .dialog-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#writer-regions { display:block; width:100%; max-height:330px; border:1px solid #dde4df; background:#fff; }
+#writer-labels { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px; max-height:195px; overflow:auto; padding:8px 0; }
+#writer-labels label { display:flex; gap:4px; align-items:center; }
+#writer-labels input:not([type=checkbox]) { width:2.25rem; }
+#writer-list > div { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+#legacy-fields .pair { margin-block:8px; }

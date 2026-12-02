@@ -63,6 +63,16 @@ def quality(document, settings, options, check):
         study = glyph.get("source_study", {})
         if study.get("engine") == "phase10.0" and study.get("fallback") == "coverage-or-style":
             out.append(flag("phase100-fallback", "実測候補または学習済み字形がなく、Phase 9.0で補完しました。", glyph, "notice"))
+        if study.get("engine") == "phase10.2" and study.get("fallback"):
+            reason = {
+                "authored-stroke-count": "設計字形の筆画構成を保持しました。",
+                "hierarchy-missing": "階層変位の学習資産がなく、設計字形を基準にしました。",
+                "no-parts-data": "部品辞書・配置の学習資産を利用できません。",
+                "no-personal-profile": "筆跡プロフィールが未選択です。",
+                "selective-transfer": "部品を置き換えると接続が変わるため、筆跡変位を保持しました。",
+                "topology-guard": "接続・交差の変化を検出し、設計字形に戻しました。",
+            }.get(study["fallback"], study["fallback"])
+            out.append(flag("phase102-fallback", reason, glyph, "notice"))
         if glyph["alt"] != "hand":
             out.append(
                 flag(

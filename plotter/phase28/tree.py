@@ -288,3 +288,10 @@ def place(root, nodes, reference, innovation):
         )
         locations.append(np.stack((center - span / 2, center + span / 2)))
     return np.stack(locations)
+
+
+def maps(paths, old, new):
+    return [
+        (p - old.mean(0)) * dimensions(new) / dimensions(old) + new.mean(0)
+        for p in paths
+    ]

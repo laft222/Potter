@@ -12,6 +12,7 @@ from typing import ClassVar
 import numpy as np
 
 from ..data import Reference
+from ..phase102 import DEFAULTS as LEGACY_DEFAULTS, KNOBS, SELECTORS, normalize_rules
 from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
@@ -132,6 +133,14 @@ class Service:
                 from ..phase100.engine import Phase100
 
                 self.shapers["phase100"] = Phase100(self.reference, measured)
+            legacy = path.parent / "phase102.toml"
+            if legacy.is_file():
+                from ..phase102.engine import Phase102
+
+                with legacy.open("rb") as f:
+                    spec = tomllib.load(f)["legacy"]
+                self.shapers["phase102"] = Phase102(self.reference, legacy.parent, spec)
+        self.writer_cache = Cache(6)
         self.layout_cache = Cache(4)
         self.quality_cache = Cache(14)
         self.motion_cache = Cache(9)
@@ -146,6 +155,16 @@ class Service:
         item = project(raw, self.defaults, self.config["max_text"])
         if item["settings"]["glyph_engine"] not in self.shapers:
             raise ValueError("この環境では指定された字形エンジンを利用できません。")
+        profiles = raw.get("writer_profiles", [])
+        if not isinstance(profiles, list) or len(profiles) > 2:
+            raise ValueError("筆跡プロフィールは2人分まで保存できます。")
+        if profiles:
+            if "phase102" not in self.shapers:
+                raise ValueError("この環境では筆跡プロフィールを利用できません。")
+            item["writer_profiles"] = [self.shapers["phase102"].profile(value) for value in profiles]
+        rules = raw.get("writer_rules", {})
+        if rules:
+            item["writer_rules"] = normalize_rules(rules)
         return item
 
     def stamp(self, item):
@@ -157,6 +176,12 @@ class Service:
         if cfg["glyph_engine"] in {"phase81", "phase90", "phase100"}:
             engines.update(motion="phase8.1", film="phase8.1-rolling")
         sources = [engine.provenance]
+        if cfg["glyph_engine"] == "phase102":
+            engines["legacy_assets"] = engine.asset_ids
+            sources = [*engine.sources, *(p["source"] for p in item.get("writer_profiles", []))]
+            if "parts" in engine.asset_ids:
+                sources.append({"name": "Phase 2.9", "usage": "noncommercial research where IngCrowd is involved",
+                                "source": "https://github.com/laft222/Potter/blob/codex/handwriting-teacher-retraining/docs/phase2.9.md"})
         if "imported_glyphs" in item:
             sources.append(item["imported_glyphs"])
         explicit_layout = cfg["layout_mode"]
@@ -201,6 +226,7 @@ class Service:
             "styles": STYLES,
             "glyph_engines": {key: GLYPH_ENGINES[key] for key in self.shapers},
             "glyph_sources": SOURCES,
+            "legacy": self.shapers["phase102"].capabilities() if "phase102" in self.shapers else None,
             "layout_modes": {"auto": "エンジンの推奨", **MODES},
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
@@ -240,7 +266,7 @@ class Service:
             current = result["reproduction_sha256"]
             if prior and prior != current:
                 old_item = self.normalize(raw)
-                for key in {"glyph_engine", "lift", "shape_mode", "layout_mode", "glyph_source", "phase100_method", "phase100_writer", "phase100_variant", "phase100_ink"} - raw.get("settings", {}).keys():
+                for key in {"glyph_engine", "lift", "shape_mode", "layout_mode", "glyph_source", "phase100_method", "phase100_writer", "phase100_variant", "phase100_ink", *LEGACY_DEFAULTS} - raw.get("settings", {}).keys():
                     old_item["settings"].pop(key, None)
                 if "placements" not in raw:
                     old_item.pop("placements", None)
@@ -369,10 +395,29 @@ class Service:
             keys += ("phase100_method", "phase100_writer", "phase100_variant", "glyph_source")
         settings = subset(cfg, keys)
         data = {key: item[key] for key in ("text", "library", "occurrences", "placements")}
+        if cfg["glyph_engine"] == "phase102":
+            settings.update(subset(cfg, (*KNOBS, *SELECTORS)))
+            data.update(writer_profiles=item.get("writer_profiles", []), writer_rules=item.get("writer_rules", {}))
         key = fingerprint([engine.version, settings, data])
-        return key, self.layout_cache.get(
-            key, lambda: paginate(engine, item, check)
-        )
+
+        def place():
+            if cfg["glyph_engine"] != "phase102":
+                return paginate(engine, item, check)
+            profiles = [
+                self.writer_cache.get(
+                    (engine.model_hash, fingerprint(profile)), lambda: engine.fit_profile(profile)
+                )[0] for profile in data["writer_profiles"]
+            ]
+            updated = cfg | {"_writer_models": profiles, "_writer_rules": data["writer_rules"]}
+            if profiles and cfg["legacy_gap"]:
+                profile = profiles[min(int(cfg["legacy_space_writer"]), len(profiles) - 1)]
+                gap = profile["gap"]
+                if gap is not None:
+                    gain = cfg["legacy_gap"]
+                    updated["letter_gap"] = cfg["letter_gap"] * (1 - gain) + gain * float(np.clip(gap * cfg["size"], 0.3, 4.5))
+            return paginate(engine, item | {"settings": updated}, check)
+
+        return key, self.layout_cache.get(key, place)
 
     def inspection(self, item, doc, key, check):
         cfg = item["settings"]
@@ -461,6 +506,11 @@ class Service:
                      for label, speed in (("低速",28), ("通常",57), ("高速",93))]
         elif operation == "compare-layout":
             views = [(active, {"layout_mode": mode}, MODES[mode]) for mode in ("bounds", "fixed", "integrated")]
+        elif active == "phase102":
+            views = [
+                ("phase312", {"layout_mode": "fixed"}, GLYPH_ENGINES["phase312"]),
+                ("phase102", {"layout_mode": "fixed", "legacy_gap": 0}, GLYPH_ENGINES["phase102"]),
+            ]
         elif active == "phase100":
             views = [("phase90", {"layout_mode": "fixed"}, GLYPH_ENGINES["phase90"]),
                      ("phase100", {"layout_mode": "fixed", "phase100_method": "direct"}, "Phase 10.0 実測"),
@@ -474,11 +524,13 @@ class Service:
         elif active == "phase81":
             views = [(key, {}, GLYPH_ENGINES[key]) for key in ("phase80", "phase81")]
         else:
-            views = [(key, {}, GLYPH_ENGINES[key]) for key in self.shapers if key not in {"phase81", "phase90", "phase100"}]
+            views = [(key, {}, GLYPH_ENGINES[key]) for key in self.shapers if key not in {"phase81", "phase90", "phase100", "phase102"}]
         for i, (key, overrides, label) in enumerate(views):
             engine = self.shapers[key]
             cfg = item["settings"] | {"glyph_engine": key} | overrides
             candidate = item | {"settings": cfg}
+            if preset is not None and i == 1:
+                candidate.update(preset["writers"])
             if operation == "compare-import" and i == 1:
                 candidate.update(occurrences={}, library={})
             if operation == "compare-layout" or operation == "compare" and active in {"phase90", "phase100"}:
@@ -498,7 +550,7 @@ class Service:
                 "engine": key, "label": label, "version": engine.version, "page_count": len(pages),
                 "centerline_sha256": track["centerline_sha256"], "seconds": track_stats(track)["seconds"],
                 "fallbacks": sum(
-                    bool(g["source_study"].get("fallback")) if key == "phase100"
+                    bool(g.get("source_study", {}).get("fallback")) if key in {"phase100", "phase102"}
                     else "kanjivg" in g["source"].lower() for g in doc["glyphs"]
                 ),
                 "unsupported": sum(g["source"] == "unsupported" for g in doc["glyphs"]),
@@ -509,6 +561,19 @@ class Service:
     def run(self, raw, page_index, operation, update, check):
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
+        if operation in {"writer-ocr", "writer-learn"}:
+            from ..phase102.profiles import learn, read_image
+
+            engine = self.shapers.get("phase102")
+            if engine is None or not isinstance(raw, dict):
+                raise ValueError("この環境では筆跡を学習できません。")
+            if operation == "writer-ocr":
+                if not engine.capabilities()["ocr"]:
+                    raise ValueError("原稿OCRのモデルまたは実行依存がありません。")
+                update(10, "原稿を補正しOCRで文字領域を推定")
+                return read_image(raw, engine.ocr)
+            update(15, "原稿のインクと対応する筆画を推定")
+            return learn(raw, engine, check)
         if operation == "compare-preset":
             if not isinstance(raw, dict) or not isinstance(raw.get("preset"), dict):
                 raise ValueError("比較する設定プリセットを指定してください。")
@@ -518,9 +583,17 @@ class Service:
             if not isinstance(name, str) or not name.strip() or len(name) > 48 or not isinstance(settings, dict):
                 raise ValueError("設定プリセットの名前または設定が不正です。")
             copied = {key: settings[key] for key in (item["settings"].keys() & settings.keys()) - PRESET_PAGE_KEYS}
-            candidate = self.normalize(item | {"settings": item["settings"] | copied})
+            payload = item | {"settings": item["settings"] | copied}
+            if "writer_profiles" in preset:
+                payload["writer_profiles"] = preset["writer_profiles"]
+            if "writer_rules" in preset:
+                payload["writer_rules"] = preset["writer_rules"]
+            candidate = self.normalize(payload)
             return self.comparison(item, page_index, update, check, operation=operation,
-                                   preset={"name": name, "settings": candidate["settings"]})
+                                   preset={"name": name, "settings": candidate["settings"], "writers": {
+                                       "writer_profiles": candidate.get("writer_profiles", []),
+                                       "writer_rules": candidate.get("writer_rules", {}),
+                                   }})
         if operation == "component":
             if not isinstance(raw, dict):
                 raise TypeError("部品転用の設定を指定してください。")

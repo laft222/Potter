@@ -15,6 +15,7 @@
       <span>Plotter <b>Studio</b><small>手書き文書をつくる</small></span>
     </a>
     <div class="top-actions">
+      <button id="writer-open" type="button" hidden>筆跡学習</button>
       <button id="plotter-open" disabled>プロッター</button>
       <details class="menu" id="project-menu"><summary>プロジェクト <span aria-hidden="true">⌄</span></summary><div class="drop">
         <button id="new-project">新規作成</button><button id="open-project">ファイルを開く</button>
@@ -125,6 +126,26 @@
       <section class="settings" id="pen-settings">
         <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
         <label class="field" id="glyph-source-field" hidden>学習元<select data-setting="glyph_source"></select></label>
+        <div id="legacy-fields" hidden>
+          <label class="field">生成方式<select data-setting="legacy_method"></select></label>
+          <p id="legacy-assets" class="note"></p>
+          <div class="pair">
+            <label class="field">筆画の筆跡<select data-setting="legacy_shape_writer"></select></label>
+            <label class="field">配置の筆跡<select data-setting="legacy_space_writer"></select></label>
+            <label class="field">筆画形状<input data-setting="legacy_stroke" type="number" min="0" max="1" step=".05"></label>
+            <label class="field">部品配置<input data-setting="legacy_placement" type="number" min="0" max="1" step=".05"></label>
+            <label class="field">内部余白の学習反映<input data-setting="legacy_space" type="number" min="0" max="1" step=".05"></label>
+            <label class="field">構造補正<input data-setting="legacy_guard" type="number" min="0" max="1" step=".05"></label>
+            <label class="field">原稿の字間の反映<input data-setting="legacy_gap" type="number" min="0" max="1" step=".05"></label>
+          </div>
+          <details class="advanced">
+            <summary>選択文字・部品の方式</summary>
+            <p id="legacy-rule-target" class="note">用紙上で文字を選択してください。</p>
+            <label class="field">適用範囲<select id="legacy-rule-component"></select></label>
+            <label class="field">優先方式<select id="legacy-rule-method"></select></label>
+            <button id="legacy-rule-apply" type="button" disabled>適用</button>
+          </details>
+        </div>
         <div id="phase100-fields" hidden>
           <label class="field">筆跡の生成方式<select data-setting="phase100_method"><option value="direct">実測の折れ線</option><option value="vector">実測の曲線化</option><option value="content">文字条件付き</option><option value="neural">文字・書体条件付き</option></select></label>
           <label class="field" id="phase100-writer">書体の参照<select data-setting="phase100_writer"><option value="lod-1">Stroke LOD 1</option><option value="lod-2">Stroke LOD 2</option><option value="japanese-native1">Tegaki native1（実測のみ）</option><option value="japanese-learner1">Tegaki learner1（実測のみ）</option></select></label>
@@ -149,7 +170,7 @@
         <label class="slider">相対筆圧 <output data-value="pressure"></output><input data-setting="pressure" type="range" min="0.45" max="1.65" step="0.01"></label>
         <label class="slider">筆記速度 <output data-value="draw_speed"></output><input data-setting="draw_speed" type="range" min="12" max="110" step="1"></label>
         <details class="advanced" id="user-presets"><summary>設定プリセット</summary>
-          <p class="note">書体・配置・筆記などの設定をこのブラウザに保存します。本文や修正字形はプロジェクトに保存できます。</p>
+          <p class="note">書体・配置・筆記の設定をこのブラウザに保存します。Phase 10.2では筆跡プロフィールも含みます。本文と修正字形はプロジェクトに保存できます。</p>
           <label class="field">プリセット名<input id="preset-name" type="text" maxlength="48" autocomplete="off"></label>
           <button id="save-preset" type="button" class="wide">現在の設定を保存</button>
           <label class="field">保存済みプリセット<select id="saved-preset"></select></label>
@@ -320,6 +341,32 @@
         </div>
       </section>
     </div>
+  </dialog>
+  <dialog id="writer-dialog" class="compare-dialog" aria-labelledby="writer-title">
+    <header class="dialog-header"><h2 id="writer-title">原稿から筆跡を学習</h2>
+      <form method="dialog"><button>閉じる</button></form>
+    </header>
+    <p id="writer-capability" class="note"></p>
+    <div class="pair">
+      <label class="field">プロフィール名<input type="text" id="writer-name" maxlength="80" required></label>
+      <label class="field">原稿の利用条件<input type="text" id="writer-license" maxlength="200" placeholder="本人の許諾を取得" required></label>
+      <label class="field">手書き原稿<input type="file" id="writer-image" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="field">転記（任意）<input id="writer-transcript" maxlength="300"></label>
+    </div>
+    <p class="note">確認した画像から形状を推定します。筆圧や時刻は学習しません。</p>
+    <div class="editor-actions">
+      <button id="writer-ocr" type="button" class="primary">文字領域を検出</button>
+      <button id="writer-learn" type="button" disabled>確認した領域から学習</button>
+      <button id="writer-cancel" type="button">処理を中止</button>
+    </div>
+    <p id="writer-status" role="status" aria-live="polite"></p>
+    <section id="writer-audit" hidden>
+      <h3>文字領域の確認</h3>
+      <svg id="writer-regions" role="img" aria-label="補正した原稿と文字領域"></svg>
+      <div id="writer-labels" aria-label="推定ラベルの修正"></div>
+    </section>
+    <h3>このプロジェクトのプロフィール</h3>
+    <div id="writer-list"></div>
   </dialog>
   <input id="project-file" type="file" accept=".json,application/json" hidden>
   <input id="library-file" type="file" accept=".json,application/json" hidden>

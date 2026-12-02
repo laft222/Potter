@@ -1,0 +1,5 @@
+[legacy]
+hierarchy = "runs/phase10.2/hierarchy.json.gz"
+# Phase 2.9 includes a noncommercial research source. Runtime uses this pack only if present.
+parts = "runs/phase2.9"
+ocr = "runs/phase2.4/dependencies/ndlocr-lite-1f3adc7af311af1ce4cbbd4d9089f30781d01313"

@@ -1,0 +1,847 @@
+{
+  "corpus": "JaWildText / Apache-2.0",
+  "writer": "jawild_8",
+  "train_page": "50",
+  "holdout_page": "61",
+  "train_accepted": 17,
+  "train_total": 29,
+  "holdout_accepted": 19,
+  "holdout_total": 20,
+  "train_raw_edit_distance": 1,
+  "holdout_raw_edit_distance": 0,
+  "model": {
+    "hierarchy": "b924db7843ba162198894f101513e812994781771e496c9232f816a8f7de3c9d",
+    "parts": "a53bdf4bf9daee873d2e22111c002351a7cc961bee99cd57552308f5593090f7"
+  },
+  "methods": {
+    "baseline": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.9663,
+      "unseen_ink_distance": 5.5039,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 0,
+      "fallback_characters": {},
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 6.4921
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 5.0499
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 4.8176
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 7.0892
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 7.0936
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.7532
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.8066
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 4.7158
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 6.9753
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.4299
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.6503
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.924
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 5.0292
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 5.0421
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 6.9573
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 5.5391
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 4.4313
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 7.0123
+        }
+      ]
+    },
+    "hierarchical": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.3425,
+      "unseen_ink_distance": 5.4627,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 4,
+      "fallback_characters": {
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ],
+        "topology-guard": [
+          "湖"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 6.5683
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 5.0067
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 4.782
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 7.0296
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 7.0936
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.7657
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 6.0232
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 4.5982
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 5.4261
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.321
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.7827
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.924
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 5.0292
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 5.0421
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 7.259
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 5.287
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 4.1625
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 6.7599
+        }
+      ]
+    },
+    "parts": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.4617,
+      "unseen_ink_distance": 5.2153,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 12,
+      "fallback_characters": {
+        "topology-guard": [
+          "価",
+          "る",
+          "化",
+          "の",
+          "便",
+          "湖",
+          "の",
+          "花",
+          "咲"
+        ],
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 6.2756
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 5.0499
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 4.42
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 6.8594
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 6.657
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.6504
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.5504
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 3.9766
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 5.0032
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.289
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.8736
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.3536
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 4.4067
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 4.2316
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 7.9203
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 5.1562
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 4.2075
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 7.0123
+        }
+      ]
+    },
+    "transfer": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.0843,
+      "unseen_ink_distance": 5.0627,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 4,
+      "fallback_characters": {
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ],
+        "topology-guard": [
+          "湖"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.9846
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 4.3597
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 4.217
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 6.9186
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 6.5355
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.734
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.8138
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 4.0871
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 4.6998
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 4.7823
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.5712
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.341
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 5.0292
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 4.5737
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 7.4688
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 4.9181
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 3.4012
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 6.1086
+        }
+      ]
+    },
+    "hybrid": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.3843,
+      "unseen_ink_distance": 5.1643,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 12,
+      "fallback_characters": {
+        "topology-guard": [
+          "価",
+          "る",
+          "化",
+          "の",
+          "便",
+          "湖",
+          "の",
+          "花",
+          "咲"
+        ],
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 6.2109
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 5.0499
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 4.2302
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 6.8483
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 6.4508
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.6379
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.455
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 4.1679
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 4.7177
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.217
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.8202
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.2821
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 4.4067
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 4.1786
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 8.0509
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 5.0151
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 4.1192
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 7.0123
+        }
+      ]
+    },
+    "hybrid-selective": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.0466,
+      "unseen_ink_distance": 4.7057,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 0,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 10,
+      "fallback_characters": {
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ],
+        "selective-transfer": [
+          "る",
+          "の",
+          "の",
+          "そ",
+          "ピ",
+          "び",
+          "ぴ"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 5.1979
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 3.8418
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 3.9434
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 6.5991
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 6.3539
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.6351
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.455
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 3.6255
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 3.9355
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 4.3611
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.7989
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.0249
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 4.131
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 4.172
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 8.1576
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 4.9001
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 3.1222
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 5.1449
+        }
+      ]
+    },
+    "hybrid-unguarded": {
+      "seen_count": 2,
+      "unseen_count": 17,
+      "seen_ink_distance": 6.6038,
+      "unseen_ink_distance": 4.6832,
+      "marks_with_clearance": 26,
+      "glyphs_with_changed_crossings_or_lost_contacts": 21,
+      "max_origin_diff_mm": 0.0,
+      "fallback_count": 3,
+      "fallback_characters": {
+        "authored-stroke-count": [
+          "さ",
+          "春",
+          "り"
+        ]
+      },
+      "per_glyph": [
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 4.7549
+        },
+        {
+          "character": "価",
+          "seen": false,
+          "distance": 3.2812
+        },
+        {
+          "character": "結",
+          "seen": false,
+          "distance": 3.68
+        },
+        {
+          "character": "合",
+          "seen": false,
+          "distance": 5.6501
+        },
+        {
+          "character": "は",
+          "seen": false,
+          "distance": 6.1433
+        },
+        {
+          "character": "電",
+          "seen": false,
+          "distance": 3.4597
+        },
+        {
+          "character": "子",
+          "seen": false,
+          "distance": 5.455
+        },
+        {
+          "character": "対",
+          "seen": false,
+          "distance": 3.7399
+        },
+        {
+          "character": "が",
+          "seen": true,
+          "distance": 4.468
+        },
+        {
+          "character": "共",
+          "seen": false,
+          "distance": 4.607
+        },
+        {
+          "character": "有",
+          "seen": false,
+          "distance": 5.98
+        },
+        {
+          "character": "さ",
+          "seen": false,
+          "distance": 6.6905
+        },
+        {
+          "character": "れ",
+          "seen": false,
+          "distance": 3.657
+        },
+        {
+          "character": "こ",
+          "seen": false,
+          "distance": 3.8803
+        },
+        {
+          "character": "と",
+          "seen": false,
+          "distance": 5.7528
+        },
+        {
+          "character": "で",
+          "seen": true,
+          "distance": 8.7395
+        },
+        {
+          "character": "安",
+          "seen": false,
+          "distance": 4.9801
+        },
+        {
+          "character": "定",
+          "seen": false,
+          "distance": 2.9922
+        },
+        {
+          "character": "化",
+          "seen": false,
+          "distance": 4.9107
+        }
+      ]
+    }
+  }
+}

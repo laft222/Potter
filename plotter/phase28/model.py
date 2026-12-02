@@ -12,11 +12,8 @@ from ..phase24.model import StyleEngine
 from ..phase25.common import bounds, cloud
 from .corpus import read_sources
 from .graph import SAMPLES, graph_edges, train_graph
+from .quality import acceptable, paths_of
 from .tree import component_key, dimensions, info, placements, shape_boxes
-
-
-def paths_of(row, field="image_curves"):
-    return [np.asarray(p) for p in row[field]]
 
 
 def vector(points, box):
@@ -41,21 +38,6 @@ def stats(points):
         "path_density": float(length / np.prod(extent)),
         "separated_stroke_gap": float(np.median(d)) if d else None,
     }
-
-
-def acceptable(row):
-    truth = np.asarray(row["ink_skeleton"])
-    paths = paths_of(row, "curves")
-    points = cloud(paths, 20)
-    distance = cdist(points, truth)
-    precision = float((distance.min(1) < 5.0).mean())
-    recall = float((distance.min(0) < 5.0).mean())
-    stroke_support = (distance.min(1).reshape(len(paths), 20) < 5.5).mean(1)
-    return (
-        precision >= 0.66
-        and recall >= 0.56
-        and np.quantile(stroke_support, 0.15) >= 0.44
-    )
 
 
 def complexity(n):

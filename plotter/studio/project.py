@@ -8,6 +8,7 @@ from io import BytesIO
 
 from PIL import Image
 
+from ..phase102 import DEFAULTS as LEGACY_DEFAULTS, KNOBS, MODES as LEGACY_METHODS
 from ..phase90.glyphs import SOURCES
 from ..phase90.spacing import MODES
 
@@ -24,6 +25,7 @@ GLYPH_ENGINES = {
     "phase81": "Phase 8.1（非等速・試験）",
     "phase100": "Phase 10.0（実測・ニューラル試験）",
     "phase90": "Phase 9.0（空間構成・試験）",
+    "phase102": "Phase 10.2（筆跡統合）",
 }
 PAPERS = {
     "A4": (210, 297),
@@ -64,6 +66,9 @@ OPTIONS = {
     "phase100_writer": ("lod-1", "lod-2", "japanese-native1", "japanese-learner1"),
     "phase100_variant": ("0", "1", "2"),
     "phase100_ink": ("uniform", "motion"),
+    "legacy_method": tuple(LEGACY_METHODS),
+    "legacy_shape_writer": ("0", "1"),
+    "legacy_space_writer": ("0", "1"),
     "ruling": ("none", "lines", "grid"),
     "parser": ("light", "off", "ginza"),
     "pen": ("oil", "gel"),
@@ -94,6 +99,7 @@ LIMITS = {
     "stop": (0.45, 1.7),
     "hook": (0.45, 1.7),
     "lift": (0.55, 1.55),
+    **dict.fromkeys(KNOBS, (0, 1)),
 }
 PATTERN = re.compile(r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)")
 HEX = re.compile(r"#[\da-fA-F]{6}")
@@ -235,7 +241,7 @@ def project(raw, defaults, max_text, *, check_background=True):
     base = {"glyph_engine": "phase312", "lift": 1.0, "shape_mode": "dynamic",
             "layout_mode": "auto", "glyph_source": "integrated",
             "phase100_method": "direct", "phase100_writer": "lod-1",
-            "phase100_variant": "0", "phase100_ink": "uniform", **defaults}
+            "phase100_variant": "0", "phase100_ink": "uniform", **LEGACY_DEFAULTS, **defaults}
     settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:

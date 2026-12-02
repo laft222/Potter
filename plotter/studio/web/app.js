@@ -1,3 +1,4 @@
+import { writerPanel } from "./writer.js";
 import { glyphEditor } from "./editor.js";
 import { streamFile } from "./job-stream.js";
 import { plotterPanel } from "./plotter.js";
@@ -136,7 +137,8 @@ async function getJobFile(payload, stamp, progress) {
 }
 
 async function run(operation="preview", options, onProgress) {
-  if (!project || !validSettings()) return;
+  const writerJob = ["writer-ocr","writer-learn"].includes(operation);
+  if (!project || (!writerJob && !validSettings())) return;
   cancel(true);
   const stamp = epoch;
   const preview = operation === "preview";
@@ -146,7 +148,8 @@ async function run(operation="preview", options, onProgress) {
   try {
     const payload = operation === "plotter" ? {document: project, plotter: options}
       : operation === "component" ? {document: project, transfer: options}
-      : operation === "compare-preset" ? {document: project, preset: options} : project;
+      : operation === "compare-preset" ? {document: project, preset: options}
+      : writerJob ? options : project;
     const file = await getJobFile({project:payload,operation,page:currentPage},stamp,(status)=>{
       if (stamp !== epoch) return;
       onProgress?.(status);
@@ -158,6 +161,11 @@ async function run(operation="preview", options, onProgress) {
       if (stamp !== epoch) return;
       render(next);
       message(`${next.count}ページ · 生成完了`,false,100);
+    } else if (writerJob) {
+      const value = await file.json();
+      if (stamp !== epoch) return;
+      message("原稿処理が完了しました。", false, 100);
+      return value;
     } else if (operation === "plotter") {
       const plan = await file.json();
       if (stamp !== epoch) return;
@@ -185,7 +193,7 @@ async function run(operation="preview", options, onProgress) {
   } catch (error) {
     if (stamp === epoch) {
       message(error.message,true,0);
-      if (operation === "plotter") throw error;
+      if (operation === "plotter" || writerJob) throw error;
     }
   } finally {
     if (stamp === epoch) {
@@ -227,6 +235,15 @@ function reflect() {
   $("phase81-fields").hidden = !["phase81","phase90"].includes(cfg.glyph_engine);
   $("glyph-source-field").hidden = cfg.glyph_engine !== "phase90";
   $("phase100-fields").hidden = cfg.glyph_engine !== "phase100";
+  $("legacy-fields").hidden = cfg.glyph_engine !== "phase102";
+  const profiles = project.writer_profiles || [];
+  for (const key of ["legacy_shape_writer", "legacy_space_writer"]) {
+    const node = field(key);
+    node.replaceChildren(...(profiles.length ? profiles.map((p,i) => new Option(p.source.name,String(i))) : [new Option("原稿プロフィールなし","0")]));
+    node.value = cfg[key];
+    if (!node.value) node.value = "0";
+    node.disabled = profiles.length < 2;
+  }
   $("phase100-variant").hidden = !["direct","vector"].includes(cfg.phase100_method);
   $("phase100-writer").hidden = cfg.phase100_method === "content";
   for (const option of field("phase100_writer").options) {
@@ -362,6 +379,9 @@ async function comparePages(operation, options) {
     label = "自動配置で比較。用紙・文字サイズ・筆記設定は共通です。";
   }
   $("compare-page").textContent = `ページ ${comparison.page} · ${label}`;
+  if (operation === "compare" && project.settings.glyph_engine === "phase102") {
+    $("compare-page").textContent = `ページ ${comparison.page} · 固定文字枠・用紙・運筆・余白は共通です。`;
+  }
   const figures = comparison.renders.map((row) => {
     const label = row.label || info.glyph_engines[row.engine];
     if (!row.image) return compareFigure(label, element("p", "このページはありません。"));
@@ -489,6 +509,7 @@ function selectGlyph(index, edit=$("space-settings").hidden) {
   const changed = selected !== index;
   selected = index;
   editor.select(glyph, changed);
+  reflectLegacyRule(glyph);
   synchronizeSpace(glyph);
   if (edit) openTab("editor-settings");
   overlay();
@@ -684,6 +705,7 @@ function render(next) {
     const glyph = next.document.glyphs.find((g)=>g.index === selected);
     if (glyph) { editor.select(glyph, reloadEditor); synchronizeSpace(glyph); }
     else { selected = null; editor.select(null); synchronizeSpace(null); }
+    reflectLegacyRule(glyph);
   }
   reloadEditor = false;
   player.set(next);
@@ -727,6 +749,7 @@ function useProject(data) {
   currentPage = 0;
   selected = null;
   editor.select(null);
+  reflectLegacyRule(null);
   synchronizeSpace(null);
   reflect();
 }
@@ -798,7 +821,9 @@ $("save-preset").onclick = () => {
     if (savedPresets.some(item => item.name === name)) throw Error("同じ名前のプリセットがあります。別の名前を入力してください。");
     if (savedPresets.length >= 32) throw Error("プリセットは32件まで保存できます。");
     const {template, ...settings} = project.settings;
-    storePresets([...savedPresets, {name, settings}], name, "設定プリセットを保存しました。");
+    const writers = settings.glyph_engine === "phase102"
+      ? {writer_profiles: project.writer_profiles || [], writer_rules: project.writer_rules || {}} : {};
+    storePresets([...savedPresets, {name, settings, ...writers}], name, "設定プリセットを保存しました。");
   } catch (error) { message(error.message, true); }
 };
 $("apply-preset").onclick = async () => {
@@ -807,9 +832,12 @@ $("apply-preset").onclick = async () => {
   const previous = JSON.stringify(owner.settings);
   try {
     const candidate = {...owner, settings: {...owner.settings, ...item.settings, template:owner.settings.template}};
+    for (const key of ["writer_profiles", "writer_rules"]) if (Object.hasOwn(item, key)) candidate[key] = item[key];
     const output = await (await request("/api/load", candidate)).json();
     if (project !== owner || JSON.stringify(owner.settings) !== previous) return;
     owner.settings = output.project.settings;
+    owner.writer_profiles = output.project.writer_profiles;
+    owner.writer_rules = output.project.writer_rules;
     reflect();
     schedule(true);
   } catch (error) { message(error.message, true); }
@@ -893,6 +921,51 @@ const plotter = plotterPanel({
   } : null,
 });
 
+const chosenGlyph = () => result?.document.glyphs.find(g => g.index === selected);
+
+function reflectLegacyRule(glyph) {
+  const target = $("legacy-rule-component");
+  const previous = target.value;
+  const parts = Object.entries(glyph?.source_study?.components || {});
+  target.replaceChildren(new Option("文字全体",""), ...parts.map(([id,name]) => new Option(`${name} (${id.split("-").at(-1)})`,id)));
+  if ([...target.options].some(item => item.value === previous)) target.value = previous;
+  $("legacy-rule-target").textContent = glyph ? `「${glyph.character}」のすべての出現` : "用紙上で文字を選択してください。";
+  $("legacy-rule-apply").disabled = !glyph;
+  const rule = glyph && project?.writer_rules?.[glyph.character];
+  $("legacy-rule-method").value = (target.value ? rule?.parts?.[target.value] : rule?.method) || "";
+}
+$("legacy-rule-component").onchange = () => reflectLegacyRule(chosenGlyph());
+$("legacy-rule-apply").onclick = () => {
+  const glyph = chosenGlyph();
+  if (!glyph || dirty) return;
+  const part = $("legacy-rule-component").value, mode = $("legacy-rule-method").value;
+  project.writer_rules ||= {};
+  const rule = project.writer_rules[glyph.character] ||= {parts:{}};
+  if (part && mode) rule.parts[part] = mode;
+  else if (part) delete rule.parts[part];
+  else if (mode) rule.method = mode;
+  else delete rule.method;
+  if (!rule.method && !Object.keys(rule.parts).length) delete project.writer_rules[glyph.character];
+  run();
+};
+
+const writer = writerPanel({
+  invoke: (operation, data, onStatus) => run(operation, data, state => onStatus(state.stage)),
+  cancel: () => cancel(),
+  current: () => project?.writer_profiles || [],
+  replace: profiles => {
+    project.writer_profiles = profiles;
+    if (profiles.length) project.settings.glyph_engine = "phase102";
+    if (profiles.length < 2) {
+      project.settings.legacy_shape_writer = "0";
+      project.settings.legacy_space_writer = "0";
+    }
+    reflect();
+    writer.refresh();
+    schedule(true);
+  },
+});
+
 async function boot() {
   $("generate").disabled = true;
   try {
@@ -910,6 +983,14 @@ async function boot() {
       field(key).replaceChildren(...Object.entries(options).map(([value,label]) => new Option(label,value)));
     }
     plotter.setup(info.plotter);
+    writer.setup(info.legacy);
+    const methods = Object.entries(info.legacy?.methods || {});
+    for (const node of [field("legacy_method"), $("legacy-rule-method")]) {
+      node.replaceChildren(...methods.map(([id,label]) => new Option(label,id)));
+    }
+    $("legacy-rule-method").prepend(new Option("既定の方式",""));
+    if (info.legacy) $("legacy-assets").textContent =
+      `階層変位 ${info.legacy.hierarchy ? "利用可" : "資産なし"} · Phase 2.9部品 ${info.legacy.parts ? "利用可（研究用途）" : "資産なし"}`;
     const template = $("template");
     for (const [id, spec] of Object.entries(info.templates)) {
       const option = element("option",spec.name);

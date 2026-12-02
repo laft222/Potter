@@ -18,6 +18,7 @@ from .tree import (
     connections,
     dimensions,
     info,
+    maps,
     place,
     placements,
     shape_boxes,
@@ -26,13 +27,6 @@ from .tree import (
 
 def local_samples(parts, box):
     return np.stack([vector(arc_samples(p, SAMPLES), box) for p in parts])
-
-
-def maps(paths, old, new):
-    return [
-        (p - old.mean(0)) * dimensions(new) / dimensions(old) + new.mean(0)
-        for p in paths
-    ]
 
 
 def data_points(x, box):

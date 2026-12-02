@@ -5,7 +5,7 @@ from collections import defaultdict
 import numpy as np
 
 from ..geometry import arc_samples
-from ..phase28.model import paths_of
+from ..phase28.quality import paths_of
 from ..phase28.tree import shape_boxes
 from .layout import CANVAS, context, key, pose
 
@@ -180,3 +180,15 @@ class Bank:
             "neighbor_count": len(candidates),
             "policy": policy,
         }
+
+
+def fill(points, box, preserve_aspect=False):
+    flat = points.reshape(-1, 2)
+    span = np.maximum(np.ptp(flat, axis=0), 0.025)
+    midpoint = (flat.min(0) + flat.max(0)) / 2
+    if preserve_aspect:
+        scale = np.ptp(box, axis=0) / span
+        # A geometrically flat stroke should be filled along its nonzero axis.
+        scale = min(scale[np.ptp(flat, axis=0) >= 0.025], default=0.0)
+        return (points - midpoint) * scale + box.mean(0)
+    return (points - midpoint) / span * np.ptp(box, axis=0) + box.mean(0)
