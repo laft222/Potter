@@ -6,7 +6,7 @@ from itertools import pairwise
 import numpy as np
 from PIL import Image
 
-MODES = ("B", "C", "D", "E", "F", "G", "negative", "phase80", "phase81")
+MODES = ("B", "C", "D", "E", "F", "G", "negative", "phase80", "phase81", "uniform")
 
 
 @dataclass(frozen=True)
@@ -85,6 +85,8 @@ def profile(event, pen, variant, absorption, calibration=None):
         np.asarray(samples[k])
         for k in ("pressure_rel", "speed_mm_s", "t_s", "tilt_from_normal_deg")
     ]
+    if variant == "uniform":
+        return np.full(len(p), pen.diameter_mm), np.full(len(p), 2.62), 1.0, 0.0
     s = sample_distance(xy)
     ratio = s / max(s[-1], 1e-9)
     load = np.clip((p + 0.14) / 0.70, 0.11, 1.7)

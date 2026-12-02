@@ -315,6 +315,10 @@ def separated(strokes):
 
 
 def local_shape(slot, settings):
+    source = slot.get("source_study", {})
+    if source.get("engine") == "phase10.0" and "fallback" not in source:
+        settings = settings | {"slant": 0, "neatness": 1, "variation": 0,
+                               "kanji_scale": 1, "kana_scale": 1}
     char = slot["character"]
     axis = int(settings["direction"] == "vertical")
     angle = settings["slant"]
@@ -369,7 +373,7 @@ def paginate(engine, project, check):
     occurrences, library = project["occurrences"], project["library"]
     mode = cfg.get("layout_mode", "auto")
     if mode == "auto":
-        mode = "integrated" if cfg["glyph_engine"] == "phase90" else "bounds"
+        mode = "integrated" if cfg["glyph_engine"] in {"phase90", "phase100"} else "bounds"
     axis = int(cfg["direction"] == "vertical")
     em = cfg["size"]
     starts = np.array([cfg["left"], cfg["top"]])

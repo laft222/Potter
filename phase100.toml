@@ -1,0 +1,24 @@
+[study]
+lod = "runs/phase10.0/sources/lod"
+tegaki = "runs/observed-hand/sources/tegaki.tar.gz"
+withheld = "けそぬへ"
+calibration = "あいうえお"
+epochs = 135
+seed = 100
+
+[documents.letter]
+text = "こんにちは。\nいつもありがとう。\nまたあいましょう。"
+
+[documents.memo]
+text = "あしたのあさ、\nみちのむこうであいましょう。"
+
+[documents.long]
+text = "あさ、まどをあけました。\nひかりが、ゆっくりとへやにはいります。\nあたたかいおちゃをのみながら、\nきょうのことをかんがえました。"
+
+[documents.vertical]
+text = "いつもありがとう。\nまたあいましょう。"
+direction = "vertical"
+
+[documents.kanji]
+text = "北の駅で、水を一杯。\n旅を始めよう。"
+writer = "japanese-native1"

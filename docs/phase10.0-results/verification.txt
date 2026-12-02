@@ -1,0 +1,65 @@
+D8 {'parameters': 137582, 'best_epoch': 134, 'seconds': 4.586732548999862, 'loss': 0.024384019896388054, 'rss_kib': 342356, 'inference_seconds': 0.04142555500038725, 'sha256': '449178592545c7b2a7e3eb4bde84d3f34d07a9f0a0b0e34fc15cd0ab49c197f9'}
+D32 {'parameters': 145286, 'best_epoch': 130, 'seconds': 4.592137632000231, 'loss': 0.0180496983230114, 'rss_kib': 346548, 'inference_seconds': 0.046006100000340666, 'sha256': '30ab60f126bc696acb655c573e0dc57aa964d4197a3b2c97c56b70f122b9dee2'}
+E {'parameters': 97558, 'best_epoch': 119, 'seconds': 3.8362239829993996, 'loss': 0.03135491535067558, 'rss_kib': 347460, 'inference_seconds': 0.03034044099968014, 'sha256': '3bd4998eb79189c6d0b6365e1089b485044ce3237fad8f5569dba1f6da657ddd'}
+F {'parameters': 98838, 'best_epoch': 121, 'seconds': 4.095200640000257, 'loss': 0.031075531616806984, 'rss_kib': 348740, 'inference_seconds': 0.031179044000055, 'sha256': '20988aa492d1a84c6feacae3d1d6bdaeb0d785f2d4ca328933dc54c5f135bb57'}
+G {'parameters': 70166, 'best_epoch': 130, 'seconds': 14.36213597599999, 'loss': 0.03982286527752876, 'rss_kib': 354832, 'inference_seconds': 0.03412903299977188, 'sha256': '872b03532d14bb4139668da42a60ad78770f2667e9583ccab6ffc47c44e7100c'}
+F-reg {'parameters': 98838, 'best_epoch': 106, 'seconds': 3.516362826000659, 'loss': 0.031305864453315735, 'rss_kib': 355472, 'inference_seconds': 0.026305489000151283, 'sha256': '309e8cb8634939e59ecae7ed18945e225d425dd7c9c256244e4f701508dcef19'}
+
+Python regression
+test_missing_observations_and_uniform_geometry (test_phase100.DataTests.test_missing_observations_and_uniform_geometry) ... ok
+test_source_provenance_fallback_and_machine_lock (test_phase100.StudioTests.test_source_provenance_fallback_and_machine_lock) ... ok
+test_all_layout_modes_keep_order_and_reflow (test_phase90.SpaceStudioTests.test_all_layout_modes_keep_order_and_reflow) ... ok
+test_final_contact_recheck_rejects_known_compound_failures (test_phase90.SpaceStudioTests.test_final_contact_recheck_rejects_known_compound_failures) ... ok
+test_fullwidth_brackets_and_math_symbols_have_strokes (test_phase90.SpaceStudioTests.test_fullwidth_brackets_and_math_symbols_have_strokes) ... ok
+test_old_project_still_reproduces_and_plotter_remains_locked (test_phase90.SpaceStudioTests.test_old_project_still_reproduces_and_plotter_remains_locked) ... ok
+test_placements_roundtrip_and_do_not_edit_shapes (test_phase90.SpaceStudioTests.test_placements_roundtrip_and_do_not_edit_shapes) ... ok
+test_teacher_fallback_clear_and_source_does_not_change_ink_engine (test_phase90.SpaceStudioTests.test_teacher_fallback_clear_and_source_does_not_change_ink_engine) ... ok
+test_vertical_short_ink_keeps_cell_while_clearance_exceeds_baseline (test_phase90.SpaceStudioTests.test_vertical_short_ink_keeps_cell_while_clearance_exceeds_baseline) ... ok
+test_constant_speed_control_matches_supplied_arc_mean (test_phase81.MotionTests.test_constant_speed_control_matches_supplied_arc_mean) ... ok
+test_ink_at_zero_load_and_studio_machine_lock (test_phase81.RhythmStudioTests.test_ink_at_zero_load_and_studio_machine_lock) ... ok
+test_speed_changes_geometry_only_in_dynamic_mode (test_phase81.RhythmStudioTests.test_speed_changes_geometry_only_in_dynamic_mode) ... ok
+test_speed_constraint_and_contact_boundary_observability (test_phase81.RhythmStudioTests.test_speed_constraint_and_contact_boundary_observability) ... ok
+test_cancel_background_job_and_consume_result_once (test_studio.JobsTests.test_cancel_background_job_and_consume_result_once) ... ok
+test_blank_and_invalid_configuration (test_studio.PageTests.test_blank_and_invalid_configuration) ... ok
+test_cache_reuses_motion_when_only_the_pen_or_paper_changes (test_studio.PageTests.test_cache_reuses_motion_when_only_the_pen_or_paper_changes) ... ok
+test_flow_pagination_vertical_numeric_seed_and_conditioned_spacing (test_studio.PageTests.test_flow_pagination_vertical_numeric_seed_and_conditioned_spacing) ... ok
+test_nonempty_warning_can_be_repaired_and_review_is_ranked (test_studio.PageTests.test_nonempty_warning_can_be_repaired_and_review_is_ranked) ... ok
+test_optional_ocr_is_separate (test_studio.PageTests.test_optional_ocr_is_separate) ... ok
+test_phase312_shape_geometry_is_preserved_at_neutral_settings (test_studio.PageTests.test_phase312_shape_geometry_is_preserved_at_neutral_settings) ... ok
+test_roundtrip_projects_exports_paper_background_and_legacy (test_studio.PageTests.test_roundtrip_projects_exports_paper_background_and_legacy) ... ok
+test_alignment_tip_offset_and_inverse (test_phase60.MachineTests.test_alignment_tip_offset_and_inverse) ... ok
+test_check_ranges_feeds_clearance_and_stroke_order (test_phase60.MachineTests.test_check_ranges_feeds_clearance_and_stroke_order) ... ok
+test_cli_machine_mode_cannot_create_files (test_phase60.MachineTests.test_cli_machine_mode_cannot_create_files) ... ok
+test_geometry_order_round_trip_and_no_executable_commands (test_phase60.MachineTests.test_geometry_order_round_trip_and_no_executable_commands) ... ok
+test_measured_fixture_registry_and_lock (test_phase60.MachineTests.test_measured_fixture_registry_and_lock) ... ok
+test_patterns_and_all_pressure_modes (test_phase60.MachineTests.test_patterns_and_all_pressure_modes) ... ok
+test_phase5_both_inputs_and_multiple_page_manifest (test_phase60.MachineTests.test_phase5_both_inputs_and_multiple_page_manifest) ... ok
+test_reparsed_geometry_blocks_a_valid_but_shifted_toolpath (test_phase60.MachineTests.test_reparsed_geometry_blocks_a_valid_but_shifted_toolpath) ... ok
+test_unsafe_dialect_and_status_rejected (test_phase60.MachineTests.test_unsafe_dialect_and_status_rejected) ... ok
+test_guard_catches_false_contact (test_phase70.Phase70Tests.test_guard_catches_false_contact) ... ok
+test_medoid_motion_held_characters_and_unchanged_engine (test_phase70.Phase70Tests.test_medoid_motion_held_characters_and_unchanged_engine) ... ok
+test_repeated_roles_and_order_remain_distinct (test_phase70.Phase70Tests.test_repeated_roles_and_order_remain_distinct) ... ok
+test_reported_provenance_and_legacy_project (test_phase70.Phase70Tests.test_reported_provenance_and_legacy_project) ... ok
+test_roof_dot_keeps_contact_on_previously_flagged_hosts (test_phase70.Phase70Tests.test_roof_dot_keeps_contact_on_previously_flagged_hosts) ... ok
+test_transfer_is_explicit_and_respects_roles (test_phase70.Phase70Tests.test_transfer_is_explicit_and_respects_roles) ... ok
+test_authored_continuous_contact_has_a_light_transition (test_phase80.MotionTests.test_authored_continuous_contact_has_a_light_transition) ... ok
+test_zero_load_and_air_produce_no_width_or_ink (test_phase80.MotionTests.test_zero_load_and_air_produce_no_width_or_ink) ... ok
+test_compatible_target_and_old_project_hash (test_phase80.StudioMotionTests.test_compatible_target_and_old_project_hash) ... ok
+test_controls_update_the_appropriate_output (test_phase80.StudioMotionTests.test_controls_update_the_appropriate_output) ... ok
+test_moving_exit_is_continuous_with_flight (test_phase80.StudioMotionTests.test_moving_exit_is_continuous_with_flight) ... ok
+test_paint_layer_rejects_another_motion_with_the_same_centerline (test_phase40.InkTests.test_paint_layer_rejects_another_motion_with_the_same_centerline) ... ok
+test_same_motion_produces_different_pens_and_matches_mean_width (test_phase40.InkTests.test_same_motion_produces_different_pens_and_matches_mean_width) ... ok
+test_speed_and_pressure_ablation_have_independent_inputs (test_phase40.InkTests.test_speed_and_pressure_ablation_have_independent_inputs) ... ok
+test_stationary_dot_uses_dwell_with_ink_and_no_false_velocity (test_phase40.InkTests.test_stationary_dot_uses_dwell_with_ink_and_no_false_velocity) ... ok
+test_authored_link_is_a_single_light_contact (test_phase40.MotionTests.test_authored_link_is_a_single_light_contact) ... ok
+test_corner_slows_down_in_contact (test_phase40.MotionTests.test_corner_slows_down_in_contact) ... ok
+test_invalid_contact_order_and_jump_are_rejected (test_phase40.MotionTests.test_invalid_contact_order_and_jump_are_rejected) ... ok
+test_path_ends_order_and_timed_contact_boundaries (test_phase40.MotionTests.test_path_ends_order_and_timed_contact_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 50.392s
+
+OK
+
+Browser integration
+PASS Studio direct variants, learned output, marked fallback and three-way comparison

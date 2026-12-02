@@ -17,6 +17,7 @@ GLYPH_ENGINES = {
     "phase312": "Phase 3.12（従来）", "phase70": "Phase 7.0（熟練・試験）",
     "phase80": "Phase 8.0（運筆・試験）",
     "phase81": "Phase 8.1（非等速・試験）",
+    "phase100": "Phase 10.0（実測・ニューラル試験）",
     "phase90": "Phase 9.0（空間構成・試験）",
 }
 PAPERS = {
@@ -54,6 +55,10 @@ OPTIONS = {
     "shape_mode": ("dynamic", "fixed"),
     "layout_mode": ("auto", *MODES),
     "glyph_source": tuple(SOURCES),
+    "phase100_method": ("direct", "vector", "content", "neural"),
+    "phase100_writer": ("lod-1", "lod-2", "japanese-native1", "japanese-learner1"),
+    "phase100_variant": ("0", "1", "2"),
+    "phase100_ink": ("uniform", "motion"),
     "ruling": ("none", "lines", "grid"),
     "parser": ("light", "off", "ginza"),
     "pen": ("oil", "gel"),
@@ -223,7 +228,9 @@ def project(raw, defaults, max_text, *, check_background=True):
     if not isinstance(source, dict):
         raise TypeError("設定が不正です。")
     base = {"glyph_engine": "phase312", "lift": 1.0, "shape_mode": "dynamic",
-            "layout_mode": "auto", "glyph_source": "integrated", **defaults}
+            "layout_mode": "auto", "glyph_source": "integrated",
+            "phase100_method": "direct", "phase100_writer": "lod-1",
+            "phase100_variant": "0", "phase100_ink": "uniform", **defaults}
     settings = base | {key: source[key] for key in base.keys() & source.keys()}
     for key, values in OPTIONS.items():
         if settings[key] not in values:

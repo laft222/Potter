@@ -60,6 +60,9 @@ def quality(document, settings, options, check):
                     "notice",
                 )
             )
+        study = glyph.get("source_study", {})
+        if study.get("engine") == "phase10.0" and study.get("fallback") == "coverage-or-style":
+            out.append(flag("phase100-fallback", "実測候補または学習済み字形がなく、Phase 9.0で補完しました。", glyph, "notice"))
         if glyph["alt"] != "hand":
             out.append(
                 flag(

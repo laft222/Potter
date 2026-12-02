@@ -223,6 +223,12 @@ function reflect() {
   $("lift-setting").hidden = $("phase80-note").hidden;
   $("phase81-fields").hidden = !["phase81","phase90"].includes(cfg.glyph_engine);
   $("glyph-source-field").hidden = cfg.glyph_engine !== "phase90";
+  $("phase100-fields").hidden = cfg.glyph_engine !== "phase100";
+  $("phase100-variant").hidden = !["direct","vector"].includes(cfg.phase100_method);
+  $("phase100-writer").hidden = cfg.phase100_method === "content";
+  for (const option of field("phase100_writer").options) {
+    option.disabled = cfg.phase100_method === "neural" && option.value.startsWith("japanese-");
+  }
   $("custom-size").hidden = cfg.paper !== "custom";
   $("clear-background").disabled = !project.background;
   $("text").value = project.text;
@@ -240,7 +246,10 @@ function updateSetting(event, done) {
     const size = info.papers[node.value];
     if (size) [project.settings.width,project.settings.height] = size;
   }
-  if (key === "paper" || key === "glyph_engine") reflect();
+  if (key === "phase100_method" && node.value === "neural" && project.settings.phase100_writer.startsWith("japanese-")) {
+    project.settings.phase100_writer = "lod-1";
+  }
+  if (["paper","glyph_engine","phase100_method"].includes(key)) reflect();
   if (done) schedule(["paper","width","height","direction"].includes(key));
 }
 
@@ -451,9 +460,11 @@ function synchronizeSpace(glyph) {
     "single-component":"単一部品のため補正なし", "no-valid-role":"適用可能な部品補正なし",
     "no-teacher-for-character":"未収録のため従来字形", "count-mismatch":"画数が異なるため従来字形",
     "final-contact-recheck":"接触関係の検査で従来字形に戻した",
+    "coverage-or-style":"Phase 9.0で補完",
   })[study?.fallback] || study?.fallback;
+  const training = study?.engine === "phase10.0" ? (study.trained_label ? "学習済み文字" : "学習範囲外") : "";
   const adjusted = study?.component_space?.filter(part => part.accepted).length || 0;
-  $("space-source").textContent = [source, study?.sample, reason, adjusted && `補正 ${adjusted} 部品`].filter(Boolean).join(" · ");
+  $("space-source").textContent = [source, training, study?.sample, reason, adjusted && `補正 ${adjusted} 部品`].filter(Boolean).join(" · ");
   [$("space-x").value, $("space-y").value] = data.offset_mm;
 }
 

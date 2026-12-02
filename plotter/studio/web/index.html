@@ -123,6 +123,12 @@
       <section class="settings" id="pen-settings">
         <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
         <label class="field" id="glyph-source-field" hidden>学習元<select data-setting="glyph_source"></select></label>
+        <div id="phase100-fields" hidden>
+          <label class="field">筆跡の生成方式<select data-setting="phase100_method"><option value="direct">実測の折れ線</option><option value="vector">実測の曲線化</option><option value="content">文字条件付き</option><option value="neural">文字・書体条件付き</option></select></label>
+          <label class="field" id="phase100-writer">書体の参照<select data-setting="phase100_writer"><option value="lod-1">Stroke LOD 1</option><option value="lod-2">Stroke LOD 2</option><option value="japanese-native1">Tegaki native1（実測のみ）</option><option value="japanese-learner1">Tegaki learner1（実測のみ）</option></select></label>
+          <label class="field" id="phase100-variant">実測候補<select data-setting="phase100_variant"><option value="0">候補1</option><option value="1">候補2</option><option value="2">候補3</option></select></label>
+          <label class="field">描画<select data-setting="phase100_ink"><option value="uniform">忠実度比較（均一線）</option><option value="motion">Phase 8.1のインク</option></select></label>
+        </div>
         <div id="phase81-fields" hidden>
           <label class="field">速度と字形<select data-setting="shape_mode"><option value="dynamic">速度に応じて変更</option><option value="fixed">中心軌跡を固定</option></select></label>
           <button id="compare-speed" class="wide" type="button">低速・通常・高速を比較</button>
