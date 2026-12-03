@@ -236,6 +236,7 @@ function reflect() {
   $("glyph-source-field").hidden = cfg.glyph_engine !== "phase90";
   $("phase100-fields").hidden = cfg.glyph_engine !== "phase100";
   $("legacy-fields").hidden = cfg.glyph_engine !== "phase102";
+  $("polished-layout-note").hidden = cfg.legacy_objective !== "polished";
   const profiles = project.writer_profiles || [];
   for (const key of ["legacy_shape_writer", "legacy_space_writer"]) {
     const node = field(key);
@@ -270,7 +271,7 @@ function updateSetting(event, done) {
   if (key === "phase100_method" && node.value === "neural" && project.settings.phase100_writer.startsWith("japanese-")) {
     project.settings.phase100_writer = "lod-1";
   }
-  if (["paper","glyph_engine","phase100_method"].includes(key)) reflect();
+  if (["paper","glyph_engine","phase100_method","legacy_objective"].includes(key)) reflect();
   if (done) schedule(["paper","width","height","direction"].includes(key));
 }
 
@@ -380,6 +381,7 @@ async function comparePages(operation, options) {
   }
   $("compare-page").textContent = `ページ ${comparison.page} · ${label}`;
   if (operation === "compare" && project.settings.glyph_engine === "phase102") {
+    if (project.settings.legacy_objective !== "legacy") $("compare-title").textContent = "仕上げの優先項目を比較";
     $("compare-page").textContent = `ページ ${comparison.page} · 固定文字枠・用紙・運筆・余白は共通です。`;
   }
   const figures = comparison.renders.map((row) => {
@@ -989,6 +991,9 @@ async function boot() {
       node.replaceChildren(...methods.map(([id,label]) => new Option(label,id)));
     }
     $("legacy-rule-method").prepend(new Option("既定の方式",""));
+    field("legacy_objective").replaceChildren(
+      ...Object.entries(info.legacy?.objectives || {}).map(([key, label]) => new Option(label,key)),
+    );
     if (info.legacy) $("legacy-assets").textContent =
       `階層変位 ${info.legacy.hierarchy ? "利用可" : "資産なし"} · Phase 2.9部品 ${info.legacy.parts ? "利用可（研究用途）" : "資産なし"}`;
     const template = $("template");

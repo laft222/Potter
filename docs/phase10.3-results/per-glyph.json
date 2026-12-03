@@ -1,0 +1,7426 @@
+[
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 0,
+    "character": "共",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.984614134541353,
+    "other": [
+      6.02592833229672,
+      6.208407276504387
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 1,
+    "character": "価",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.359731022581016,
+    "other": [
+      4.914967136313459,
+      4.9093088530467055
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 2,
+    "character": "結",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.217032652061536,
+    "other": [
+      4.2291448265267135,
+      4.366211958801572
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 3,
+    "character": "合",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.9185782545352055,
+    "other": [
+      6.802013422379359,
+      6.964208371226471
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 4,
+    "character": "は",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.535473441738336,
+    "other": [
+      6.520784238397939,
+      6.592599613489469
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 5,
+    "character": "電",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.733962719045328,
+    "other": [
+      3.8134134800532467,
+      3.7343853509463805
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 6,
+    "character": "子",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.813773244144549,
+    "other": [
+      5.85219072653788,
+      5.900683376180167
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 7,
+    "character": "対",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.0870898967158595,
+    "other": [
+      4.274881335606795,
+      4.085278241998742
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 8,
+    "character": "が",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.699796995986138,
+    "other": [
+      4.767307861485735,
+      4.500007784172251
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 9,
+    "character": "共",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.782340564768135,
+    "other": [
+      4.85741300399505,
+      5.040248539010817
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 10,
+    "character": "有",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.571179429726654,
+    "other": [
+      5.608483568888223,
+      5.778628333167857
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 11,
+    "character": "さ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.6905134320282444,
+    "other": [
+      6.6905134320282444,
+      6.6905134320282444
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 12,
+    "character": "れ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.3410357552242074,
+    "other": [
+      3.4191559782747794,
+      3.4588220992576533
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 14,
+    "character": "こ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.029212862021597,
+    "other": [
+      5.029212862021597,
+      5.029212862021597
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.573668946987288,
+    "other": [
+      4.789411709892828,
+      4.8158159857617875
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 16,
+    "character": "で",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.46879688226095,
+    "other": [
+      7.276933120245404,
+      7.684103459194642
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 17,
+    "character": "安",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.918066855448599,
+    "other": [
+      4.961224313185232,
+      4.758601980052763
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 18,
+    "character": "定",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.40116128411338,
+    "other": [
+      3.5468174937299035,
+      3.446603202676412
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 19,
+    "character": "化",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.108564425590534,
+    "other": [
+      6.665548497238589,
+      6.505245245868614
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 0,
+    "character": "共",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.02967952294779,
+    "other": [
+      5.990707245700484,
+      6.214527365727652
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 1,
+    "character": "価",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.392687103020634,
+    "other": [
+      4.800738566986548,
+      4.914467807681537
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 2,
+    "character": "結",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.312875642534338,
+    "other": [
+      4.186825885335049,
+      4.374027121821113
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 3,
+    "character": "合",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.617027870162277,
+    "other": [
+      6.71687625113857,
+      6.99557559855316
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 4,
+    "character": "は",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.618648783648265,
+    "other": [
+      6.495070947767003,
+      6.659335822398029
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 5,
+    "character": "電",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6108921483974417,
+    "other": [
+      3.756674947035374,
+      3.7346804040276242
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 6,
+    "character": "子",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.648846692168344,
+    "other": [
+      5.760149992491174,
+      5.904950442969314
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 7,
+    "character": "対",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.160171693504074,
+    "other": [
+      4.220786087200744,
+      4.092391619952451
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 8,
+    "character": "が",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.782670699450773,
+    "other": [
+      4.698317067350034,
+      4.531012357877851
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 9,
+    "character": "共",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.90484696838298,
+    "other": [
+      4.865311443732265,
+      5.019150464381348
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 10,
+    "character": "有",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.643862161880573,
+    "other": [
+      5.581088825867747,
+      5.726791847221685
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 11,
+    "character": "さ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.6905134320282444,
+    "other": [
+      6.6905134320282444,
+      6.6905134320282444
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 12,
+    "character": "れ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.3555295554287374,
+    "other": [
+      3.403952460392788,
+      3.4307574190440233
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 14,
+    "character": "こ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.543195069195867,
+    "other": [
+      5.029212862021597,
+      4.992458602940857
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.566543391349972,
+    "other": [
+      4.717059335139872,
+      4.748659388640271
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 16,
+    "character": "で",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.450868559399575,
+    "other": [
+      7.299021498308454,
+      7.6793808236608125
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 17,
+    "character": "安",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.893916397567359,
+    "other": [
+      4.914120200094749,
+      4.774184050665349
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 18,
+    "character": "定",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.5128665459410375,
+    "other": [
+      3.459728361407677,
+      3.446827826288704
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 19,
+    "character": "化",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.215882814134773,
+    "other": [
+      6.564796336016595,
+      6.5190276366913595
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 0,
+    "character": "共",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.029121178697279,
+    "other": [
+      5.990707245700484,
+      6.214527365727652
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 1,
+    "character": "価",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.392387662197714,
+    "other": [
+      4.534559388429204,
+      4.668932901308337
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 2,
+    "character": "結",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.312422677753699,
+    "other": [
+      4.186825885335049,
+      4.374027121821113
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 3,
+    "character": "合",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.61706787782323,
+    "other": [
+      6.71687625113857,
+      6.855375655316912
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 4,
+    "character": "は",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.618621424413096,
+    "other": [
+      6.495070947767003,
+      6.659335822398029
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 5,
+    "character": "電",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6110622156240124,
+    "other": [
+      3.756674947035374,
+      3.795999719680403
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 6,
+    "character": "子",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.649108044065578,
+    "other": [
+      5.760149992491174,
+      5.904950442969314
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 7,
+    "character": "対",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.16006465299693,
+    "other": [
+      4.220786087200744,
+      4.092391619952451
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 8,
+    "character": "が",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.934184219694609,
+    "other": [
+      5.946937414448882,
+      5.974845749495035
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 9,
+    "character": "共",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.904105298569461,
+    "other": [
+      4.865311443732265,
+      5.019150464381348
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 10,
+    "character": "有",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.643510896147769,
+    "other": [
+      5.581088825867747,
+      5.726791847221685
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 11,
+    "character": "さ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.6905134320282444,
+    "other": [
+      6.6905134320282444,
+      6.6905134320282444
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 12,
+    "character": "れ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.3553910011047,
+    "other": [
+      3.403952460392788,
+      3.4307574190440233
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 14,
+    "character": "こ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.542817053296834,
+    "other": [
+      4.878159955980969,
+      4.793619459473534
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.5667148256701795,
+    "other": [
+      4.717059335139872,
+      4.748659388640271
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 16,
+    "character": "で",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.1195416690205935,
+    "other": [
+      6.159434058564076,
+      6.390436867443166
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 17,
+    "character": "安",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.894175725882622,
+    "other": [
+      4.914120200094749,
+      4.774184050665349
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 18,
+    "character": "定",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.5127048263732314,
+    "other": [
+      3.459728361407677,
+      3.446827826288704
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 19,
+    "character": "化",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.215266000957911,
+    "other": [
+      6.356952864074861,
+      6.161084647649464
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 0,
+    "character": "共",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.2850082201527915,
+    "other": [
+      6.263016260990634,
+      6.364316604523756
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 1,
+    "character": "価",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.758785903670737,
+    "other": [
+      4.85227265120449,
+      4.947990725101724
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 2,
+    "character": "結",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.591728204507045,
+    "other": [
+      4.542774016626365,
+      4.620638563501659
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 3,
+    "character": "合",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.87311718638182,
+    "other": [
+      6.928697032414744,
+      6.975411619792263
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 4,
+    "character": "は",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.867690807193884,
+    "other": [
+      6.8141333833083895,
+      6.898713342158025
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 5,
+    "character": "電",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6685916659951334,
+    "other": [
+      3.720507943007614,
+      3.747178146122747
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 6,
+    "character": "子",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.722381745686285,
+    "other": [
+      5.765024485887825,
+      5.82277659716787
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 7,
+    "character": "対",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.450963094240389,
+    "other": [
+      4.472892569865854,
+      4.431402117951559
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 8,
+    "character": "が",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.501704112064645,
+    "other": [
+      6.515197060094858,
+      6.521275960625079
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 9,
+    "character": "共",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.168169579043462,
+    "other": [
+      5.16101798442824,
+      5.21544248157025
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 10,
+    "character": "有",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.644943909173487,
+    "other": [
+      5.618798687690424,
+      5.683460160197566
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 11,
+    "character": "さ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.6905134320282444,
+    "other": [
+      6.6905134320282444,
+      6.6905134320282444
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 12,
+    "character": "れ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.6539832008945927,
+    "other": [
+      3.630213900046269,
+      3.660715613012477
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 14,
+    "character": "こ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.807172593876036,
+    "other": [
+      5.021156003450944,
+      4.996379387968266
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.815884154509881,
+    "other": [
+      4.890120721054126,
+      4.895703181927492
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 16,
+    "character": "で",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.589740152041651,
+    "other": [
+      6.615799879859637,
+      6.692032738170183
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 17,
+    "character": "安",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.213030123746159,
+    "other": [
+      5.215139441796222,
+      5.149172284823988
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 18,
+    "character": "定",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.01607337665337,
+    "other": [
+      3.992626130467268,
+      3.9748603516228713
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 0,
+    "index": 19,
+    "character": "化",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.620238441882853,
+    "other": [
+      6.643173658517846,
+      6.659328593808237
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 0,
+    "character": "イ",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.131123054727419,
+    "other": [
+      5.791562609618402,
+      6.02574597809112
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 1,
+    "character": "オ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.7739798071008055,
+    "other": [
+      2.9698383185909405,
+      2.907111642097367
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 2,
+    "character": "ン",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.573823609880995,
+    "other": [
+      4.805612976369085,
+      4.143149295421431
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 3,
+    "character": "結",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.3366703493180845,
+    "other": [
+      4.325378385708224,
+      4.398522507767016
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 5,
+    "character": "は",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.520842875905059,
+    "other": [
+      6.5510356764110025,
+      6.596576170804191
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 6,
+    "character": "電",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.4108714825040254,
+    "other": [
+      3.3723693942273476,
+      3.703437211231197
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 7,
+    "character": "荷",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.047387013724924,
+    "other": [
+      4.047387013724924,
+      4.047387013724924
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 8,
+    "character": "の",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.182126194385855,
+    "other": [
+      4.07192009180868,
+      4.307178461805789
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 9,
+    "character": "引",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.528183599824379,
+    "other": [
+      5.578224449101794,
+      5.549008703458868
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 10,
+    "character": "き",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.770639155916189,
+    "other": [
+      5.808699317709342,
+      5.970588679030101
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 11,
+    "character": "合",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.3224040758639894,
+    "other": [
+      6.353745265930218,
+      6.357381036071281
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 12,
+    "character": "い",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.876875185210034,
+    "other": [
+      6.053167074555004,
+      6.083058009602142
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 13,
+    "character": "で",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.693729949004725,
+    "other": [
+      5.591143272124619,
+      6.04067793792161
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 14,
+    "character": "結",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.378732536097287,
+    "other": [
+      3.4462624336394994,
+      3.5488320590291185
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 16,
+    "character": "つ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.6261026796879605,
+    "other": [
+      3.7036246132916375,
+      3.6533861572732027
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 17,
+    "character": "く",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 9.244887202300205,
+    "other": [
+      9.371761902585842,
+      9.261183919859853
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 0,
+    "character": "イ",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.823042970371255,
+    "other": [
+      5.812603680642306,
+      6.0987695324999045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 1,
+    "character": "オ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.8924727832706116,
+    "other": [
+      2.9253195079723824,
+      2.873457445804905
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 2,
+    "character": "ン",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.465634159667934,
+    "other": [
+      4.7561755182569,
+      4.206675960943912
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 3,
+    "character": "結",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.434883108178507,
+    "other": [
+      4.298869310807229,
+      4.420619604893629
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 5,
+    "character": "は",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.65846877411761,
+    "other": [
+      6.523568305032233,
+      6.688947998348549
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 6,
+    "character": "電",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.264914744846895,
+    "other": [
+      3.311055346210229,
+      3.707570401362908
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 7,
+    "character": "荷",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.047387013724924,
+    "other": [
+      4.047387013724924,
+      4.047387013724924
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 8,
+    "character": "の",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.996252908067666,
+    "other": [
+      4.071505974058089,
+      4.283481391648933
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 9,
+    "character": "引",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.468950813495671,
+    "other": [
+      5.959502638872971,
+      5.915495753457224
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 10,
+    "character": "き",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.66901731381789,
+    "other": [
+      5.744071706189944,
+      5.95012714366049
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 11,
+    "character": "合",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.119929588763936,
+    "other": [
+      6.2772141181147525,
+      6.353314003196197
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 12,
+    "character": "い",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.150499235093601,
+    "other": [
+      5.987526694865883,
+      6.220883459263609
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 13,
+    "character": "で",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.84921770410512,
+    "other": [
+      5.720969755731347,
+      6.044999120698771
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 14,
+    "character": "結",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.449943445087275,
+    "other": [
+      3.4022893550951174,
+      3.5112402592484613
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 16,
+    "character": "つ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.8221787766354343,
+    "other": [
+      3.732295080231051,
+      3.6640554057149917
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 17,
+    "character": "く",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.874478021167782,
+    "other": [
+      9.309314729874465,
+      9.174500810540582
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 0,
+    "character": "イ",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.823517586963524,
+    "other": [
+      5.812603680642306,
+      6.0987695324999045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 1,
+    "character": "オ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.892028991404958,
+    "other": [
+      2.9253195079723824,
+      2.873457445804905
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 2,
+    "character": "ン",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.466257547517237,
+    "other": [
+      4.7561755182569,
+      4.206675960943912
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 3,
+    "character": "結",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.4346799897147005,
+    "other": [
+      4.298869310807229,
+      4.420619604893629
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 5,
+    "character": "は",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.658113203868231,
+    "other": [
+      6.523568305032233,
+      6.688947998348549
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 6,
+    "character": "電",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.26456055838495,
+    "other": [
+      3.311055346210229,
+      3.43007012312506
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 7,
+    "character": "荷",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.787980364170558,
+    "other": [
+      3.824203332622365,
+      3.9305840823263485
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 8,
+    "character": "の",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.9965711105872423,
+    "other": [
+      4.071505974058089,
+      4.283481391648933
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 9,
+    "character": "引",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.894883863543828,
+    "other": [
+      5.162529383677628,
+      5.417883610100784
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 10,
+    "character": "き",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.668831194920369,
+    "other": [
+      5.744071706189944,
+      5.95012714366049
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 11,
+    "character": "合",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.120142695948924,
+    "other": [
+      6.2772141181147525,
+      6.352092767818029
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 12,
+    "character": "い",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.149518189354109,
+    "other": [
+      5.987526694865883,
+      6.220883459263609
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 13,
+    "character": "で",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.532679925536902,
+    "other": [
+      6.671626743361413,
+      6.639533784551094
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 14,
+    "character": "結",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.4495434206070974,
+    "other": [
+      3.4022893550951174,
+      3.5112402592484613
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 16,
+    "character": "つ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.8220693265870676,
+    "other": [
+      3.732295080231051,
+      3.6640554057149917
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 17,
+    "character": "く",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.875809793997993,
+    "other": [
+      9.309314729874465,
+      9.174500810540582
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 0,
+    "character": "イ",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.662422933303196,
+    "other": [
+      5.6564269592351275,
+      5.78519203664226
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 1,
+    "character": "オ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.1244723988918253,
+    "other": [
+      3.138614279234326,
+      3.135787368863623
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 2,
+    "character": "ン",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.566761278028396,
+    "other": [
+      4.692973357800776,
+      4.451848373104417
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 3,
+    "character": "結",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.601888673090572,
+    "other": [
+      4.571064231721145,
+      4.61934845667062
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 5,
+    "character": "は",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.939379039164849,
+    "other": [
+      6.891223669926612,
+      6.9679999826844305
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 6,
+    "character": "電",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.531754397224832,
+    "other": [
+      3.555716487509972,
+      3.713908900937145
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 7,
+    "character": "荷",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.047387013724924,
+    "other": [
+      4.047387013724924,
+      4.047387013724924
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 8,
+    "character": "の",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.9875223740710464,
+    "other": [
+      4.002677070261259,
+      4.128064113904072
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 9,
+    "character": "引",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.462183355150261,
+    "other": [
+      5.6927739829112465,
+      5.550266698733564
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 10,
+    "character": "き",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.753625113864968,
+    "other": [
+      5.7863031824669084,
+      5.884938102734662
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 11,
+    "character": "合",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.279930930532156,
+    "other": [
+      6.3510877478660595,
+      6.369752316035217
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 12,
+    "character": "い",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.43492798035108,
+    "other": [
+      6.360833608218046,
+      6.478800501834724
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 13,
+    "character": "で",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.126133606695456,
+    "other": [
+      7.163080259698036,
+      7.170662079098779
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 14,
+    "character": "結",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6544086977411583,
+    "other": [
+      3.626005357694399,
+      3.675812071181117
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 16,
+    "character": "つ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.105477904990654,
+    "other": [
+      4.069895201245199,
+      4.050422461390587
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "61",
+    "line": 1,
+    "index": 17,
+    "character": "く",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 9.027724834871439,
+    "other": [
+      9.227775255787314,
+      9.150160313163436
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 0,
+    "character": "熱",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.9803950573275677,
+    "other": [
+      3.9272631794477775,
+      4.086908263530342
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 1,
+    "character": "伝",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.3341355607734675,
+    "other": [
+      4.2659643221209524,
+      4.239482733332792
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 2,
+    "character": "導",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.017306403856155,
+    "other": [
+      5.017306403856155,
+      5.017306403856155
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 3,
+    "character": "解",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.036654625953184,
+    "other": [
+      3.330291885777137,
+      3.3309883050795923
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 4,
+    "character": "析",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.302764856754173,
+    "other": [
+      4.302764856754173,
+      4.302764856754173
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 5,
+    "character": "で",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.203306172733569,
+    "other": [
+      7.094309417664764,
+      6.76135012993328
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 6,
+    "character": "対",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.185526864101569,
+    "other": [
+      4.3181744009697445,
+      4.387189080856059
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 7,
+    "character": "流",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.9389286170648035,
+    "other": [
+      6.039478485456073,
+      6.083711339532066
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 8,
+    "character": "係",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.653123278304688,
+    "other": [
+      4.685469840595134,
+      4.716428168806457
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 9,
+    "character": "数",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.277151139403423,
+    "other": [
+      4.2596648309838185,
+      4.144611398637889
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 10,
+    "character": "を",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.202700741312572,
+    "other": [
+      5.115552222236471,
+      5.33747140961297
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 11,
+    "character": "壁",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.182044565198204,
+    "other": [
+      4.194749153212282,
+      4.252146582086658
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 12,
+    "character": "面",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.131429883898096,
+    "other": [
+      4.146651254201976,
+      4.221882757763073
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 13,
+    "character": "ご",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.729932042679614,
+    "other": [
+      5.729932042679614,
+      5.729932042679614
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 15,
+    "character": "に",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.720471322547729,
+    "other": [
+      4.802470257444419,
+      4.8288232330741
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 16,
+    "character": "設",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.33094103284985,
+    "other": [
+      5.33094103284985,
+      5.33094103284985
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 17,
+    "character": "定",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.773998303271178,
+    "other": [
+      4.859938362532408,
+      4.635579793667272
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 18,
+    "character": "す",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.181699836801702,
+    "other": [
+      5.004997436665272,
+      5.371446944506211
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 20,
+    "character": "際",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.88546009436069,
+    "other": [
+      5.480753835420857,
+      5.480753835420857
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 22,
+    "character": "実",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.633283653952708,
+    "other": [
+      4.580668396751152,
+      4.580006948120861
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 23,
+    "character": "測",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.7462161450684635,
+    "other": [
+      4.7462161450684635,
+      4.115683264088052
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 24,
+    "character": "風",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.914037633230415,
+    "other": [
+      2.945411039143707,
+      2.7548389756168645
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 25,
+    "character": "速",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.473031737808384,
+    "other": [
+      5.473031737808384,
+      5.473031737808384
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 26,
+    "character": "が",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 3.279861784097156,
+    "other": [
+      3.3282162357602862,
+      3.582471374049539
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 0,
+    "character": "熱",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.775774241424526,
+    "other": [
+      3.776616919033712,
+      4.086908263530342
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 1,
+    "character": "伝",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.2688141171804395,
+    "other": [
+      4.250887337631932,
+      4.256369635467781
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 2,
+    "character": "導",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.017306403856155,
+    "other": [
+      5.017306403856155,
+      5.017306403856155
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 3,
+    "character": "解",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.088584463530876,
+    "other": [
+      3.094271295584715,
+      3.329646397717031
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 4,
+    "character": "析",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.302764856754173,
+    "other": [
+      4.302764856754173,
+      4.302764856754173
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 5,
+    "character": "で",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.9032094301185785,
+    "other": [
+      6.9943744345660654,
+      6.719840671017692
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 6,
+    "character": "対",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.365771496934856,
+    "other": [
+      4.318767379930703,
+      4.399917722129948
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 7,
+    "character": "流",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.079216812989076,
+    "other": [
+      6.039241622621871,
+      6.136793622330927
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 8,
+    "character": "係",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.630694954137251,
+    "other": [
+      4.662502433025166,
+      4.725172372762106
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 9,
+    "character": "数",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.252050373019958,
+    "other": [
+      4.256570944601186,
+      4.108147117794838
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 10,
+    "character": "を",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.113898742832201,
+    "other": [
+      5.122029796381027,
+      5.28201501876538
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 11,
+    "character": "壁",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.051348983901375,
+    "other": [
+      4.208503824382017,
+      4.252146582086658
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 12,
+    "character": "面",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.13488060285499,
+    "other": [
+      4.173266529095864,
+      4.226041699328469
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 13,
+    "character": "ご",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.3177160890321105,
+    "other": [
+      5.729932042679614,
+      5.679962540847942
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 15,
+    "character": "に",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.5574048102423905,
+    "other": [
+      4.727948089538376,
+      4.808218815888242
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 16,
+    "character": "設",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.33094103284985,
+    "other": [
+      5.33094103284985,
+      5.33094103284985
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 17,
+    "character": "定",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.817948711514392,
+    "other": [
+      4.795996102531179,
+      4.661662000235774
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 18,
+    "character": "す",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.021809393138925,
+    "other": [
+      5.074022790502224,
+      5.380202848994125
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 20,
+    "character": "際",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.3951740232030545,
+    "other": [
+      5.449886176952706,
+      5.4153344672642785
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 22,
+    "character": "実",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.737158529016562,
+    "other": [
+      4.5857935654868385,
+      4.585877696079908
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 23,
+    "character": "測",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.686179973756927,
+    "other": [
+      4.7462161450684635,
+      4.165940046467375
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 24,
+    "character": "風",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.9405783875704823,
+    "other": [
+      2.941540288512039,
+      2.720409942275106
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 25,
+    "character": "速",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.473031737808384,
+    "other": [
+      5.473031737808384,
+      5.473031737808384
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 26,
+    "character": "が",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 3.4597645269978674,
+    "other": [
+      3.3795988704363027,
+      3.590589629377037
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 0,
+    "character": "熱",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.7227146198271486,
+    "other": [
+      3.7271231703838072,
+      3.966172604174192
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 1,
+    "character": "伝",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.26928878914792,
+    "other": [
+      4.295382006016653,
+      4.2957284300639715
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 2,
+    "character": "導",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.017306403856155,
+    "other": [
+      5.017306403856155,
+      5.017306403856155
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 3,
+    "character": "解",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.9228558107507263,
+    "other": [
+      2.907102214786039,
+      3.159570120122104
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 4,
+    "character": "析",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.9222554334844233,
+    "other": [
+      3.8925361917171077,
+      4.078083760934859
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 5,
+    "character": "で",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.670944994946009,
+    "other": [
+      7.6551843905801835,
+      7.825711789090004
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 6,
+    "character": "対",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.364941332912593,
+    "other": [
+      4.318767379930703,
+      4.399917722129948
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 7,
+    "character": "流",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.07849258251928,
+    "other": [
+      6.039241622621871,
+      6.136793622330927
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 8,
+    "character": "係",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.630657326015006,
+    "other": [
+      4.596408340119102,
+      4.668341119882541
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 9,
+    "character": "数",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.155169821901166,
+    "other": [
+      4.207809359798663,
+      4.108147117794838
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 10,
+    "character": "を",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.114489099619301,
+    "other": [
+      5.122029796381027,
+      5.28201501876538
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 11,
+    "character": "壁",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.7966507652090504,
+    "other": [
+      4.017874077252909,
+      4.055462718033983
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 12,
+    "character": "面",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.134630464788829,
+    "other": [
+      4.173266529095864,
+      4.226041699328469
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 13,
+    "character": "ご",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.494250613376202,
+    "other": [
+      6.663674192609141,
+      7.02933056543841
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 15,
+    "character": "に",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.55757684872389,
+    "other": [
+      4.727948089538376,
+      4.808218815888242
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 16,
+    "character": "設",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.33094103284985,
+    "other": [
+      5.33094103284985,
+      5.33094103284985
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 17,
+    "character": "定",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.818113799242701,
+    "other": [
+      4.795996102531179,
+      4.661662000235774
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 18,
+    "character": "す",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.0220976527806105,
+    "other": [
+      5.074022790502224,
+      5.380202848994125
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 20,
+    "character": "際",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.044178065158469,
+    "other": [
+      5.154818927312876,
+      5.141331716841755
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 22,
+    "character": "実",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.7370484974497415,
+    "other": [
+      4.5857935654868385,
+      4.585877696079908
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 23,
+    "character": "測",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.215333978568543,
+    "other": [
+      4.325013568261311,
+      4.165940046467375
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 24,
+    "character": "風",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.6941556825545288,
+    "other": [
+      2.706881728794599,
+      2.720409942275106
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 25,
+    "character": "速",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.473031737808384,
+    "other": [
+      5.473031737808384,
+      5.473031737808384
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 26,
+    "character": "が",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 3.5821473109693813,
+    "other": [
+      3.513279969233496,
+      3.7074043934149135
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 0,
+    "character": "熱",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.9017705963667275,
+    "other": [
+      3.902878422927131,
+      4.076423931863024
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 1,
+    "character": "伝",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.144611994614827,
+    "other": [
+      4.17242147924726,
+      4.133638214595955
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 2,
+    "character": "導",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.017306403856155,
+    "other": [
+      5.017306403856155,
+      5.017306403856155
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 3,
+    "character": "解",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.3730399797050996,
+    "other": [
+      3.092977585967296,
+      3.3730399797050996
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 4,
+    "character": "析",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.302764856754173,
+    "other": [
+      4.302764856754173,
+      4.302764856754173
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 5,
+    "character": "で",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.09332594077841,
+    "other": [
+      8.093368363088787,
+      8.151984492928538
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 6,
+    "character": "対",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.74943556495974,
+    "other": [
+      4.7228029914665495,
+      4.747274356396531
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 7,
+    "character": "流",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.450948648452755,
+    "other": [
+      6.434686396155174,
+      6.476001984951145
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 8,
+    "character": "係",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.654126052678797,
+    "other": [
+      4.649693614694263,
+      4.691687287695837
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 9,
+    "character": "数",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.243373802167077,
+    "other": [
+      4.2573184121963425,
+      4.226565609603638
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 10,
+    "character": "を",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.085806583201454,
+    "other": [
+      5.091916599483266,
+      5.161691971860571
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 11,
+    "character": "壁",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.18972665569406,
+    "other": [
+      4.16610825005177,
+      4.2269712824843015
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 12,
+    "character": "面",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.265370953966409,
+    "other": [
+      4.277068522289683,
+      4.299672429526791
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 13,
+    "character": "ご",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.7914447797628466,
+    "other": [
+      6.870773596934313,
+      6.894599289713454
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 15,
+    "character": "に",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.855185213465164,
+    "other": [
+      4.9087543312056034,
+      4.943026334807223
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 16,
+    "character": "設",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.33094103284985,
+    "other": [
+      5.33094103284985,
+      5.33094103284985
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 17,
+    "character": "定",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.277748630654803,
+    "other": [
+      5.282023350624792,
+      5.222050232783588
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 18,
+    "character": "す",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.966753608431987,
+    "other": [
+      4.989764314636509,
+      5.129454155021679
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 20,
+    "character": "際",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.253044030248454,
+    "other": [
+      5.443710327356472,
+      5.391866632471613
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 22,
+    "character": "実",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.016752861917984,
+    "other": [
+      4.950429696391979,
+      4.955544606527831
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 23,
+    "character": "測",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.628964990805158,
+    "other": [
+      4.7462161450684635,
+      4.483738745228004
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 24,
+    "character": "風",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 2.895110568267495,
+    "other": [
+      2.8983654157353533,
+      2.9125416745810107
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 25,
+    "character": "速",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.473031737808384,
+    "other": [
+      5.473031737808384,
+      5.473031737808384
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 0,
+    "index": 26,
+    "character": "が",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 3.9065625740596475,
+    "other": [
+      3.8637366478189845,
+      3.9457486398710664
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 0,
+    "character": "2",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.1910159508502876,
+    "other": [
+      6.693115632139711,
+      6.05603295152765
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 2,
+    "character": "3",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.929081584226772,
+    "other": [
+      7.057580913662328,
+      6.7624998678447135
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 6,
+    "character": "程",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.26664151214118,
+    "other": [
+      6.539633750816161,
+      6.532045689716366
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 7,
+    "character": "度",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.471974700859249,
+    "other": [
+      6.471974700859249,
+      6.471974700859249
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 8,
+    "character": "な",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.952703854511836,
+    "other": [
+      5.025457215388121,
+      5.121314968793416
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 10,
+    "character": "外",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.51927202895542,
+    "other": [
+      6.687110620184315,
+      6.892934013182375
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 11,
+    "character": "部",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.05795138265376,
+    "other": [
+      5.8673269663984815,
+      6.115044054852579
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 12,
+    "character": "流",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.317351382683121,
+    "other": [
+      8.481388975161785,
+      8.429603089209442
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 13,
+    "character": "れ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.394305607507967,
+    "other": [
+      8.559448809143053,
+      8.830481881938775
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 15,
+    "character": "乱",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.568682103674414,
+    "other": [
+      6.106328614839239,
+      5.780801105352236
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 16,
+    "character": "流",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.413623839068624,
+    "other": [
+      5.5702202193482915,
+      5.716422016595825
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 19,
+    "character": "な",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.713860903290105,
+    "other": [
+      7.771679593547061,
+      7.86152498493059
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 20,
+    "character": "せ",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.600720308008113,
+    "other": [
+      7.64671866234953,
+      7.894137637099864
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 23,
+    "character": "経",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.379305144456688,
+    "other": [
+      5.424683319601439,
+      5.460545968966578
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 24,
+    "character": "験",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.126031962485463,
+    "other": [
+      8.09184980952524,
+      8.100390260634484
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 25,
+    "character": "式",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.006166390767717,
+    "other": [
+      5.316942940737506,
+      5.233761088852619
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 34,
+    "character": "u",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 11.665163953035723,
+    "other": [
+      11.766192244457837,
+      11.578471366545024
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 39,
+    "character": "u",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.64205830729942,
+    "other": [
+      7.847583902283333,
+      7.885139281177011
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 40,
+    "character": "で",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.989942281251691,
+    "other": [
+      7.77424039458909,
+      7.347663842349098
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 0,
+    "character": "2",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.144523103247033,
+    "other": [
+      6.242854446970662,
+      6.103424356928901
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 2,
+    "character": "3",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.878697926734722,
+    "other": [
+      6.984304491751966,
+      7.151359036286088
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 6,
+    "character": "程",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.368633228412778,
+    "other": [
+      6.361817925305891,
+      6.5512115177393175
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 7,
+    "character": "度",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.471974700859249,
+    "other": [
+      6.238982801772875,
+      6.471974700859249
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 8,
+    "character": "な",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.9336455922476805,
+    "other": [
+      4.987065489592505,
+      5.146475292004362
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 10,
+    "character": "外",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.573963364929824,
+    "other": [
+      6.649246997428426,
+      6.87997233115218
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 11,
+    "character": "部",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.949034634663086,
+    "other": [
+      6.077970516608492,
+      6.17019439301815
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 12,
+    "character": "流",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.349948343456752,
+    "other": [
+      8.41106042786229,
+      8.485749557184704
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 13,
+    "character": "れ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.630771811450733,
+    "other": [
+      8.489578745151269,
+      8.842842422977002
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 15,
+    "character": "乱",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.696235079779138,
+    "other": [
+      5.714811512145753,
+      5.779505333813477
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 16,
+    "character": "流",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.556681850972639,
+    "other": [
+      5.544472110565289,
+      5.73744704893726
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 19,
+    "character": "な",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.739730253090514,
+    "other": [
+      7.741953273045082,
+      7.915152986508379
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 20,
+    "character": "せ",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.531241982857447,
+    "other": [
+      7.601360488797225,
+      7.90532162489499
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 23,
+    "character": "経",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.384169958350925,
+    "other": [
+      5.3970873791675755,
+      5.461263227127227
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 24,
+    "character": "験",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.045072822291342,
+    "other": [
+      8.085549455491247,
+      8.100284992000017
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 25,
+    "character": "式",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.207741301109003,
+    "other": [
+      5.223090582748534,
+      5.239086190874319
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 34,
+    "character": "u",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 11.658727519107643,
+    "other": [
+      11.719111827398933,
+      11.602081761444223
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 39,
+    "character": "u",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.762435640061714,
+    "other": [
+      7.712353711586745,
+      7.957169491600996
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 40,
+    "character": "で",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.432150729670978,
+    "other": [
+      7.598600192709696,
+      7.292145158047386
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 0,
+    "character": "2",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.144728288252178,
+    "other": [
+      6.242854446970662,
+      6.103424356928901
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 2,
+    "character": "3",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.87904661293069,
+    "other": [
+      6.984304491751966,
+      7.161496460560583
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 6,
+    "character": "程",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.367963109295724,
+    "other": [
+      6.361817925305891,
+      6.5512115177393175
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 7,
+    "character": "度",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.146448057344584,
+    "other": [
+      6.208193586124748,
+      6.366444957243797
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 8,
+    "character": "な",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.933249333597459,
+    "other": [
+      4.987065489592505,
+      5.146475292004362
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 10,
+    "character": "外",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.573136475923278,
+    "other": [
+      6.649246997428426,
+      6.87997233115218
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 11,
+    "character": "部",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.872899926865056,
+    "other": [
+      6.032191879301011,
+      5.929312250737492
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 12,
+    "character": "流",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.349420951746799,
+    "other": [
+      8.41106042786229,
+      8.485749557184704
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 13,
+    "character": "れ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.629251421075317,
+    "other": [
+      8.489578745151269,
+      8.842842422977002
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 15,
+    "character": "乱",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.695535213543762,
+    "other": [
+      5.714811512145753,
+      5.779505333813477
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 16,
+    "character": "流",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.555994990084644,
+    "other": [
+      5.544472110565289,
+      5.73744704893726
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 19,
+    "character": "な",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 7.739333394060594,
+    "other": [
+      7.741953273045082,
+      7.915152986508379
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 20,
+    "character": "せ",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.530694082551079,
+    "other": [
+      7.601360488797225,
+      7.90532162489499
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 23,
+    "character": "経",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.169187185537334,
+    "other": [
+      5.170881389278521,
+      5.275001413832088
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 24,
+    "character": "験",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.7238865940483254,
+    "other": [
+      7.891808856597642,
+      7.842864766433937
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 25,
+    "character": "式",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.959802260733284,
+    "other": [
+      5.1949250762823596,
+      5.040185473693285
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 34,
+    "character": "u",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 11.659009932283029,
+    "other": [
+      11.719111827398933,
+      11.602081761444223
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 39,
+    "character": "u",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.7620030220468355,
+    "other": [
+      7.712353711586745,
+      7.957169491600996
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 40,
+    "character": "で",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.042096617698121,
+    "other": [
+      7.888978360524709,
+      8.452788540562103
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 0,
+    "character": "2",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.831555655762586,
+    "other": [
+      6.879000802008615,
+      6.810474172025492
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 2,
+    "character": "3",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.418406420152568,
+    "other": [
+      7.464835671231818,
+      7.386686954232055
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 6,
+    "character": "程",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.669582215940677,
+    "other": [
+      6.6695202785519525,
+      6.751789940691108
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 7,
+    "character": "度",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.27309829720956,
+    "other": [
+      6.26244688871035,
+      6.374905785935317
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 8,
+    "character": "な",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.226629126563306,
+    "other": [
+      5.252732870357402,
+      5.321374573729842
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 10,
+    "character": "外",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.752561831720721,
+    "other": [
+      6.776040360977837,
+      6.883242898609636
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 11,
+    "character": "部",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.036053771794862,
+    "other": [
+      6.049357770737837,
+      6.144999777217648
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 12,
+    "character": "流",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.82076810610693,
+    "other": [
+      8.845306768724017,
+      8.903307702309796
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 13,
+    "character": "れ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.071090923262563,
+    "other": [
+      9.010092656993885,
+      9.168619698698635
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 15,
+    "character": "乱",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 6.061851991969518,
+    "other": [
+      6.073545303443439,
+      6.096224815952423
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 16,
+    "character": "流",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.968220917634172,
+    "other": [
+      5.9593084845914985,
+      6.048353022178226
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 19,
+    "character": "な",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.04294462866735,
+    "other": [
+      8.040437515931062,
+      8.109042201507275
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 20,
+    "character": "せ",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.620742655223381,
+    "other": [
+      7.655179042187078,
+      7.782818017673634
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 23,
+    "character": "経",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.438231024851071,
+    "other": [
+      5.444040737610186,
+      5.4528734877243155
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 24,
+    "character": "験",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.017594200968064,
+    "other": [
+      8.10722618409098,
+      8.092390464624849
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 25,
+    "character": "式",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.173446550322149,
+    "other": [
+      5.270913464245176,
+      5.205813299511201
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 34,
+    "character": "u",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 11.986957748098654,
+    "other": [
+      12.009715805831473,
+      11.968551014757745
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 39,
+    "character": "u",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.373650200331621,
+    "other": [
+      8.351008928443074,
+      8.45890030746969
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_8",
+    "page": "36",
+    "line": 1,
+    "index": 40,
+    "character": "で",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 8.394762654362967,
+    "other": [
+      8.33453281000514,
+      8.57180254085918
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 0,
+    "character": "理",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.794754331681782,
+    "other": [
+      4.890265171548361,
+      4.725839459650876
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 1,
+    "character": "想",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.8256557110945835,
+    "other": [
+      3.780705382009513,
+      3.94867257265607
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 2,
+    "character": "気",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.403477468546569,
+    "other": [
+      5.847668302265549,
+      5.339673749725291
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 3,
+    "character": "体",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.914213419672161,
+    "other": [
+      3.79560734294005,
+      3.9118811307781223
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 5,
+    "character": "状",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.310017341236829,
+    "other": [
+      4.336649140339351,
+      4.265019378653111
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 6,
+    "character": "態",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.4899373581727464,
+    "other": [
+      3.2161702542303914,
+      3.3088955637594726
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 7,
+    "character": "方",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.127597605853466,
+    "other": [
+      5.127597605853466,
+      4.964963140367349
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 8,
+    "character": "程",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.402208803936688,
+    "other": [
+      4.244668032008786,
+      4.248841272076129
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 9,
+    "character": "式",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.943902431474001,
+    "other": [
+      4.720113626878057,
+      4.932769770158682
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 10,
+    "character": "P",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 17.14624590153343,
+    "other": [
+      16.838432540639655,
+      16.88378535932557
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 11,
+    "character": "V",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 11.769532130219321,
+    "other": [
+      11.697617762745496,
+      12.177622397327443
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 14,
+    "character": "R",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 8.132171991396575,
+    "other": [
+      7.810022570925032,
+      8.011167521265897
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 16,
+    "character": "を",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.331594855463786,
+    "other": [
+      7.36984847754519,
+      7.640545400038089
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 17,
+    "character": "使",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.654016273898935,
+    "other": [
+      5.671630357556893,
+      5.658839268876703
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 0,
+    "character": "理",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.762034823843446,
+    "other": [
+      4.794175518080708,
+      4.759129542647052
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 1,
+    "character": "想",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.7861434435729433,
+    "other": [
+      3.7627293409115294,
+      3.936068226190993
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 2,
+    "character": "気",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.847668302265549,
+    "other": [
+      5.847668302265549,
+      5.405273017793543
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 3,
+    "character": "体",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.7154928311637487,
+    "other": [
+      3.710527147685323,
+      3.90926838038654
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 5,
+    "character": "状",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.311799304815377,
+    "other": [
+      4.295346576565134,
+      4.391515969889509
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 6,
+    "character": "態",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.4362544932621972,
+    "other": [
+      3.2476774148236185,
+      3.4459871234728503
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 7,
+    "character": "方",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.127597605853466,
+    "other": [
+      5.085479195749228,
+      4.987249007320296
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 8,
+    "character": "程",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.2660920429898574,
+    "other": [
+      4.334932754510664,
+      4.276396778276229
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 9,
+    "character": "式",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.823994169184143,
+    "other": [
+      4.946151085775742,
+      4.9503907475635405
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 10,
+    "character": "P",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 17.120200290987146,
+    "other": [
+      17.002045801228736,
+      16.933196728546545
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 11,
+    "character": "V",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 11.68522448378833,
+    "other": [
+      11.850446677640294,
+      12.23910058280171
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 14,
+    "character": "R",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 8.076378232308029,
+    "other": [
+      7.968367694568697,
+      8.014947249420713
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 16,
+    "character": "を",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.332851715070191,
+    "other": [
+      7.33481240570168,
+      7.609000944600849
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 17,
+    "character": "使",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.659047786723813,
+    "other": [
+      5.640389350001774,
+      5.653077032801077
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 0,
+    "character": "理",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.762034823843446,
+    "other": [
+      4.793847440752398,
+      4.759129542647052
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 1,
+    "character": "想",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.7861434435729433,
+    "other": [
+      3.7624301291586937,
+      3.936068226190993
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 2,
+    "character": "気",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.399851156466221,
+    "other": [
+      5.3881133550101765,
+      5.405273017793543
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 3,
+    "character": "体",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.7154928311637487,
+    "other": [
+      3.7104456053810386,
+      3.90926838038654
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 5,
+    "character": "状",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.311799304815377,
+    "other": [
+      4.295732531320583,
+      4.2517870508420685
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 6,
+    "character": "態",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.384098476234641,
+    "other": [
+      3.2475036718731563,
+      3.3837804719898097
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 7,
+    "character": "方",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.885844284655439,
+    "other": [
+      4.931154380296545,
+      4.987249007320296
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 8,
+    "character": "程",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.2660920429898574,
+    "other": [
+      4.334752535045473,
+      4.276396778276229
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 9,
+    "character": "式",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.771949292471069,
+    "other": [
+      4.746609349374113,
+      4.747151014527239
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 10,
+    "character": "P",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 17.120200290987146,
+    "other": [
+      17.00172179867106,
+      16.933196728546545
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 11,
+    "character": "V",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 11.68522448378833,
+    "other": [
+      11.849882579469849,
+      12.23910058280171
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 14,
+    "character": "R",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 8.076378232308029,
+    "other": [
+      7.967831688092739,
+      8.014947249420713
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 16,
+    "character": "を",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.332851715070191,
+    "other": [
+      7.334425894591487,
+      7.609000944600849
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 17,
+    "character": "使",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.602534017106977,
+    "other": [
+      5.626820906380866,
+      5.714631522289714
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 0,
+    "character": "理",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.16442844044594,
+    "other": [
+      5.167942271795441,
+      5.165993432397989
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 1,
+    "character": "想",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.040094289219415,
+    "other": [
+      4.032931821720577,
+      4.091651879534091
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 2,
+    "character": "気",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.705797502207904,
+    "other": [
+      5.733939336157345,
+      5.767821635741228
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 3,
+    "character": "体",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.783159712224447,
+    "other": [
+      3.7952477977566534,
+      3.88018809527138
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 5,
+    "character": "状",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.362314510962438,
+    "other": [
+      4.396918945024022,
+      4.401108227442889
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 6,
+    "character": "態",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.5613328888603037,
+    "other": [
+      3.54207654442048,
+      3.559703165586418
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 7,
+    "character": "方",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.006154472057598,
+    "other": [
+      4.998853751682094,
+      4.9965748002124935
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 8,
+    "character": "程",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 4.552537949635294,
+    "other": [
+      4.582481386385375,
+      4.583632397804227
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 9,
+    "character": "式",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.017687057977,
+    "other": [
+      5.035723386036198,
+      5.035966526233045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 10,
+    "character": "P",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 17.586505010544535,
+    "other": [
+      17.53504678729887,
+      17.501968321041883
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 11,
+    "character": "V",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 12.157202103280781,
+    "other": [
+      12.230373799590733,
+      12.406765790327405
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 14,
+    "character": "R",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 8.479033461115595,
+    "other": [
+      8.429556513918069,
+      8.461352678399486
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 16,
+    "character": "を",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.42844376798147,
+    "other": [
+      7.424960722487169,
+      7.546470350544569
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 0,
+    "index": 17,
+    "character": "使",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.614175625224748,
+    "other": [
+      5.602194666774029,
+      5.607787953979392
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 0,
+    "character": "n",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.103926328839437,
+    "other": [
+      8.460671438872087,
+      8.838750516332656
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 9,
+    "character": "R",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.83196255839528,
+    "other": [
+      10.551051305670725,
+      10.558054297027482
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 15,
+    "character": "4",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.353051506901835,
+    "other": [
+      9.3593773246234,
+      9.559307440064632
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 19,
+    "character": "m",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 12.59472644829336,
+    "other": [
+      12.33795982765339,
+      12.6763305347924
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 23,
+    "character": "K",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.606071290795656,
+    "other": [
+      6.471955087302849,
+      6.374587158260198
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 0,
+    "character": "n",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.476967915243566,
+    "other": [
+      9.49026989078051,
+      9.25105726100045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 9,
+    "character": "R",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.745430024562424,
+    "other": [
+      10.480902599640459,
+      10.524284225282283
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 15,
+    "character": "4",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.314550522387794,
+    "other": [
+      9.474650026269213,
+      9.601971729907532
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 19,
+    "character": "m",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 12.711346687849277,
+    "other": [
+      12.726301515241868,
+      12.789762154969575
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 23,
+    "character": "K",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.560422510890311,
+    "other": [
+      6.675235953161765,
+      6.407692469052609
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 0,
+    "character": "n",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.174814628794062,
+    "other": [
+      9.029629884956035,
+      9.209038241520656
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 9,
+    "character": "R",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.745430024562424,
+    "other": [
+      10.481273632105651,
+      10.524284225282283
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 15,
+    "character": "4",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.314550522387794,
+    "other": [
+      9.47415300320026,
+      9.601971729907532
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 19,
+    "character": "m",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 12.599351660858668,
+    "other": [
+      12.707757641225943,
+      12.857612292258858
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 23,
+    "character": "K",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.560422510890311,
+    "other": [
+      6.674812723294236,
+      6.407692469052609
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 0,
+    "character": "n",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.547353818948768,
+    "other": [
+      9.375718526074666,
+      9.485514981430189
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 9,
+    "character": "R",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.793424972847948,
+    "other": [
+      10.675941252985263,
+      10.69385111310293
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 15,
+    "character": "4",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 9.62657006090223,
+    "other": [
+      9.697725614288965,
+      9.752096298484535
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 19,
+    "character": "m",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 12.722051322786122,
+    "other": [
+      12.735328673640616,
+      12.769288367084812
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_7",
+    "page": "34",
+    "line": 1,
+    "index": 23,
+    "character": "K",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.891441797848204,
+    "other": [
+      6.912855715043925,
+      6.830070047663251
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 0,
+    "character": "応",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.21495952290471,
+    "other": [
+      6.645662269477713,
+      6.721258251256539
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 1,
+    "character": "力",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.5361959839897725,
+    "other": [
+      6.214601414284875,
+      6.364383087332255
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 4,
+    "character": "E",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.202157577410751,
+    "other": [
+      6.754752094442551,
+      7.278379162738856
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 6,
+    "character": "の",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.93051152571259,
+    "other": [
+      5.816651478222175,
+      5.7020659040558295
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 7,
+    "character": "線",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.725001422010612,
+    "other": [
+      4.88325072570541,
+      4.726565700682777
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 8,
+    "character": "形",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.3033100841619,
+    "other": [
+      5.3033100841619,
+      5.3033100841619
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 9,
+    "character": "領",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.695742075826564,
+    "other": [
+      6.59775605016435,
+      6.65533360496507
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 10,
+    "character": "域",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.582158386768844,
+    "other": [
+      5.538302192038374,
+      5.500721936240732
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 11,
+    "character": "を",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.513836095980832,
+    "other": [
+      4.273769904305729,
+      4.304805659907409
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 12,
+    "character": "超",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.403980793207024,
+    "other": [
+      4.110540784859109,
+      4.178474037844397
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 13,
+    "character": "え",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.125908084307206,
+    "other": [
+      10.233436403272517,
+      10.363013662653763
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "legacy-single",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.853914071662702,
+    "other": [
+      5.718780350609043,
+      5.812622822961732
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 0,
+    "character": "応",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.269417872516986,
+    "other": [
+      6.423829637902177,
+      6.697678740954216
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 1,
+    "character": "力",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.550488985375965,
+    "other": [
+      6.267013812171528,
+      6.32692372101044
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 4,
+    "character": "E",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.280382441041539,
+    "other": [
+      6.888690846395333,
+      7.416309429687172
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 6,
+    "character": "の",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.911272926782708,
+    "other": [
+      5.571964129938333,
+      5.693098213627724
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 7,
+    "character": "線",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.891844039062438,
+    "other": [
+      4.906127348139337,
+      4.862984390768947
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 8,
+    "character": "形",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.3033100841619,
+    "other": [
+      5.3033100841619,
+      5.3033100841619
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 9,
+    "character": "領",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.695742075826564,
+    "other": [
+      6.695742075826564,
+      6.645494191535258
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 10,
+    "character": "域",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.59669208780396,
+    "other": [
+      5.528196503987001,
+      5.511598461360698
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 11,
+    "character": "を",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.497552182713097,
+    "other": [
+      4.2677129695881835,
+      4.272637485832403
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 12,
+    "character": "超",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.412618352584918,
+    "other": [
+      4.229457729689395,
+      4.172637125241116
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 13,
+    "character": "え",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.143957332746604,
+    "other": [
+      10.497982880736512,
+      10.395880797714703
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "legacy-multi",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.797149927704598,
+    "other": [
+      5.5444622711409615,
+      5.707937139438876
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 0,
+    "character": "応",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.269417872516986,
+    "other": [
+      6.3517747547917445,
+      6.357597444262183
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 1,
+    "character": "力",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.550488985375965,
+    "other": [
+      6.266820967573192,
+      6.32692372101044
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 4,
+    "character": "E",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.998292473704977,
+    "other": [
+      6.888164295524055,
+      7.319236107484642
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 6,
+    "character": "の",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.911272926782708,
+    "other": [
+      5.572278004717175,
+      5.693098213627724
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 7,
+    "character": "線",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.819444091075129,
+    "other": [
+      4.8415386973895105,
+      4.775091818248927
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 8,
+    "character": "形",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.3033100841619,
+    "other": [
+      5.3033100841619,
+      5.3033100841619
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 9,
+    "character": "領",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.511291652152914,
+    "other": [
+      6.502876050938184,
+      6.572299953202357
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 10,
+    "character": "域",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.665245337757856,
+    "other": [
+      5.528015858018882,
+      5.511598461360698
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 11,
+    "character": "を",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.497552182713097,
+    "other": [
+      4.267287753166956,
+      4.272637485832403
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 12,
+    "character": "超",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.2774748899482535,
+    "other": [
+      4.229286254922164,
+      4.172637125241116
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 13,
+    "character": "え",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.143957332746604,
+    "other": [
+      10.49786679621808,
+      10.395880797714703
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "personal",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.797149927704598,
+    "other": [
+      5.545122959566326,
+      5.707937139438876
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 0,
+    "character": "応",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.803215470355877,
+    "other": [
+      6.748841741308327,
+      6.764898552034523
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 1,
+    "character": "力",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 6.8227487918341705,
+    "other": [
+      6.69923794226561,
+      6.715142663453049
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 4,
+    "character": "E",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.5496093931592245,
+    "other": [
+      7.543256461189809,
+      7.64035748450725
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 6,
+    "character": "の",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.626506924838882,
+    "other": [
+      5.4667916471178115,
+      5.506396720812647
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 7,
+    "character": "線",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.039332514659365,
+    "other": [
+      5.041679310776544,
+      5.019112801188453
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 8,
+    "character": "形",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 5.3033100841619,
+    "other": [
+      5.3033100841619,
+      5.3033100841619
+    ],
+    "fallback": "authored-stroke-count"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 9,
+    "character": "領",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 6.695742075826564,
+    "other": [
+      6.687077741147453,
+      6.645386162155702
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 10,
+    "character": "域",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.52019424457977,
+    "other": [
+      5.479660364783056,
+      5.47422366338907
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 11,
+    "character": "を",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.53906567315855,
+    "other": [
+      4.450674022611261,
+      4.444691067577994
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 12,
+    "character": "超",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 4.45360829608219,
+    "other": [
+      4.496050353075847,
+      4.477422712218016
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 13,
+    "character": "え",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 10.340981701074199,
+    "other": [
+      10.496417188881193,
+      10.454696056897061
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 0,
+    "index": 15,
+    "character": "と",
+    "method": "polished",
+    "seen_own": true,
+    "unseen_all": false,
+    "own": 5.8296448585006315,
+    "other": [
+      5.724131731134759,
+      5.794163068639946
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 0,
+    "character": "塑",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.684459259667565,
+    "other": [
+      3.6057330188376744,
+      3.6186222118790026
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 1,
+    "character": "性",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.16932991583765,
+    "other": [
+      4.180479703270206,
+      4.25820553663625
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 2,
+    "character": "則",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.2381460349418156,
+    "other": [
+      3.3745764823948043,
+      3.3059874080070015
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 12,
+    "character": "n",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 7.895263109669417,
+    "other": [
+      7.392342089964418,
+      7.998731451915496
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 13,
+    "character": "を",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6321634552063102,
+    "other": [
+      3.5629743942384353,
+      3.5318744710733823
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 14,
+    "character": "用",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.123669492589608,
+    "other": [
+      5.213275222886525,
+      5.158066384255986
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 15,
+    "character": "い",
+    "method": "legacy-single",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.034582358588006,
+    "other": [
+      6.895694060228225,
+      7.047149488319257
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 0,
+    "character": "塑",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.684459259667565,
+    "other": [
+      3.4804241624052947,
+      3.61124176205863
+    ],
+    "fallback": "topology-guard"
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 1,
+    "character": "性",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.1653484460947485,
+    "other": [
+      4.232543901472168,
+      4.249902017834518
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 2,
+    "character": "則",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.255613320579493,
+    "other": [
+      3.405552368037377,
+      3.2485362367484587
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 12,
+    "character": "n",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.231035185189912,
+    "other": [
+      8.383765274429118,
+      8.367424499051948
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 13,
+    "character": "を",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6092001977709227,
+    "other": [
+      3.466698894653222,
+      3.5093775010396944
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 14,
+    "character": "用",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.1679903781659755,
+    "other": [
+      5.239153535524441,
+      5.143734700931045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 15,
+    "character": "い",
+    "method": "legacy-multi",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.153966936324519,
+    "other": [
+      6.915616914705177,
+      6.897986860496861
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 0,
+    "character": "塑",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.4918392172016266,
+    "other": [
+      3.306823747315206,
+      3.262299205885629
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 1,
+    "character": "性",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.1653484460947485,
+    "other": [
+      4.232594619245598,
+      4.249902017834518
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 2,
+    "character": "則",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.255613320579493,
+    "other": [
+      3.3818467022609777,
+      3.2485362367484587
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 12,
+    "character": "n",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.327832150959052,
+    "other": [
+      8.064211068473686,
+      8.230043424672445
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 13,
+    "character": "を",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.6092001977709227,
+    "other": [
+      3.4668676268712986,
+      3.5093775010396944
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 14,
+    "character": "用",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.1679903781659755,
+    "other": [
+      5.239181520357082,
+      5.143734700931045
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 15,
+    "character": "い",
+    "method": "personal",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.153966936324519,
+    "other": [
+      6.91505456141692,
+      6.897986860496861
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 0,
+    "character": "塑",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 3.673831749457734,
+    "other": [
+      3.6468025424699926,
+      3.586164197604008
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 1,
+    "character": "性",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 4.44387532390241,
+    "other": [
+      4.471745925877523,
+      4.470903593237904
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 2,
+    "character": "則",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.619363729018443,
+    "other": [
+      3.602793924356777,
+      3.6027581502555415
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 12,
+    "character": "n",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 8.433752838020222,
+    "other": [
+      8.271158104671267,
+      8.437024240048359
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 13,
+    "character": "を",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 3.60651867743004,
+    "other": [
+      3.5457259091094526,
+      3.559590783150424
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 14,
+    "character": "用",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": true,
+    "own": 5.275544226108872,
+    "other": [
+      5.317290487117395,
+      5.285400983485666
+    ],
+    "fallback": null
+  },
+  {
+    "writer": "jawild_3",
+    "page": "55",
+    "line": 1,
+    "index": 15,
+    "character": "い",
+    "method": "polished",
+    "seen_own": false,
+    "unseen_all": false,
+    "own": 7.655400947897691,
+    "other": [
+      7.578824480234877,
+      7.547019417378872
+    ],
+    "fallback": null
+  }
+]

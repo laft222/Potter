@@ -1,5 +1,6 @@
 """Derive portable writer profiles from the existing image audit pipeline."""
 
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -18,6 +19,7 @@ from ..phase28.quality import acceptable
 
 PROFILE = "potter-writer-observations/1"
 MAX_SAMPLES = 90
+MAX_DOCUMENTS = 6
 
 
 def checked_label(value, limit, title):
@@ -48,9 +50,18 @@ def normalize_profile(raw, glyphs):
            for key in ("image_sha256", "reference_sha256")):
         raise ValueError("原稿または基準のハッシュが不正です。")
     provenance["trajectory_origin"] = "estimated_from_static_image"
+    documents = raw.get("documents")
+    if documents is not None:
+        if not isinstance(documents, list) or not 2 <= len(documents) <= MAX_DOCUMENTS:
+            raise ValueError("同じ筆記者の原稿は6件まで結合できます。")
+        documents = [document_source(value) for value in documents]
+        hashes = [value["image_sha256"] for value in documents]
+        if len(set(hashes)) != len(hashes) or provenance["image_sha256"] != document_digest(hashes):
+            raise ValueError("原稿が重複しているか、出典のハッシュが一致しません。")
+    limit = MAX_SAMPLES * (len(documents) if documents else 1)
     samples = raw.get("samples")
-    if not isinstance(samples, list) or not 3 <= len(samples) <= MAX_SAMPLES:
-        raise ValueError(f"筆跡プロフィールには3〜{MAX_SAMPLES}件の見本が必要です。")
+    if not isinstance(samples, list) or not 3 <= len(samples) <= limit:
+        raise ValueError(f"筆跡プロフィールには3〜{limit}件の見本が必要です。")
     result = []
     for row in samples:
         if not isinstance(row, dict):
@@ -61,17 +72,72 @@ def normalize_profile(raw, glyphs):
         confidence = float(row.get("confidence", 0))
         if not 0.27 <= confidence <= 1:
             raise ValueError("見本の信頼度が不正です。")
-        result.append({
+        sample = {
             "character": c, "confidence": confidence,
             "global": field(row.get("global"), (6,), 120),
             "local": field(row.get("local"), (len(glyphs[c].strokes), 12), 120),
-        })
+        }
+        if documents:
+            index = row.get("document")
+            if type(index) is not int or not 0 <= index < len(documents):
+                raise ValueError("見本の原稿番号が不正です。")
+            sample["document"] = index
+        result.append(sample)
     gap = raw.get("gap")
     if gap is not None:
         gap = float(gap)
         if not -1 <= gap <= 2:
             raise ValueError("原稿の字間が不正です。")
-    return {"schema": PROFILE, "source": provenance, "samples": result, "gap": gap}
+    output = {"schema": PROFILE, "source": provenance, "samples": result, "gap": gap}
+    if documents:
+        for index in range(len(documents)):
+            if not 3 <= sum(row["document"] == index for row in result) <= MAX_SAMPLES:
+                raise ValueError("原稿ごとの領域数を確認してください。")
+        output["documents"] = documents
+    return output
+
+
+def document_source(value):
+    if not isinstance(value, dict):
+        raise ValueError("原稿の出典が不正です。")
+    result = {key: checked_label(value.get(key), limit, key) for key, limit in (
+        ("name", 80), ("license", 200), ("image_sha256", 64), ("labels", 32),
+    )}
+    checksum = result["image_sha256"]
+    if len(checksum) != 64 or set(checksum) - set("0123456789abcdef"):
+        raise ValueError("原稿のハッシュが不正です。")
+    gap = value.get("gap")
+    if gap is not None and (type(gap) not in (float, int) or not -1 <= gap <= 2):
+        raise ValueError("原稿の字間が不正です。")
+    return result | {"gap": gap}
+
+
+def document_digest(hashes):
+    return sha256("".join(sorted(hashes)).encode("ascii")).hexdigest()
+
+
+def merge_profiles(profiles, engine):
+    if not 2 <= len(profiles) <= MAX_DOCUMENTS:
+        raise ValueError("結合する原稿数を確認してください。")
+    profiles = [engine.profile(p) for p in profiles]
+    documents, samples = [], []
+    for profile in profiles:
+        folders = profile.get("documents") or [document_source(profile["source"] | {"gap": profile["gap"]})]
+        for row in profile["samples"]:
+            samples.append(row | {"document": len(documents) + row.get("document", 0)})
+        documents.extend(folders)
+    hashes = [row["image_sha256"] for row in documents]
+    if len(set(hashes)) != len(hashes):
+        raise ValueError("この原稿はプロフィールに登録済みです。")
+    gaps = [row["gap"] for row in documents if row["gap"] is not None]
+    source = profiles[0]["source"] | {
+        "image_sha256": document_digest(hashes),
+        "labels": "merged",
+    }
+    if len({row["license"] for row in documents}) > 1:
+        source["license"] = "原稿別の利用条件を参照"
+    return engine.profile({"schema": PROFILE, "source": source, "documents": documents,
+                           "samples": samples, "gap": float(np.median(gaps)) if gaps else None})
 
 
 def read_image(payload, detector):

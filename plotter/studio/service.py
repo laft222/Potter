@@ -13,6 +13,7 @@ import numpy as np
 
 from ..data import Reference
 from ..phase102 import DEFAULTS as LEGACY_DEFAULTS, KNOBS, SELECTORS, normalize_rules
+from ..phase103 import OBJECTIVES
 from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
 from ..phase60.profile import default_profile, read_profile
@@ -178,20 +179,26 @@ class Service:
         sources = [engine.provenance]
         if cfg["glyph_engine"] == "phase102":
             engines["legacy_assets"] = engine.asset_ids
-            sources = [*engine.sources, *(p["source"] for p in item.get("writer_profiles", []))]
+            if cfg["legacy_objective"] != "legacy":
+                engines["writer_objective"] = "phase10.3/1"
+            sources = list(engine.sources)
+            for profile in item.get("writer_profiles", []):
+                sources.append(profile["source"])
+                sources.extend(profile.get("documents", []))
             if "parts" in engine.asset_ids:
                 sources.append({"name": "Phase 2.9", "usage": "noncommercial research where IngCrowd is involved",
                                 "source": "https://github.com/laft222/Potter/blob/codex/handwriting-teacher-retraining/docs/phase2.9.md"})
         if "imported_glyphs" in item:
             sources.append(item["imported_glyphs"])
         explicit_layout = cfg["layout_mode"]
-        if cfg["glyph_engine"] in {"phase90", "phase100"} or explicit_layout not in {"auto", "bounds"}:
+        polished_auto = cfg["glyph_engine"] == "phase102" and cfg["legacy_objective"] == "polished" and explicit_layout == "auto"
+        if cfg["glyph_engine"] in {"phase90", "phase100"} or explicit_layout not in {"auto", "bounds"} or polished_auto:
             from ..phase90.spacing import learned
 
             engines["space"] = "phase9.0/1"
             if (
                 cfg["glyph_engine"] in {"phase90", "phase100"} and explicit_layout == "auto"
-                or explicit_layout in {"learned", "integrated"}
+                or explicit_layout in {"learned", "integrated"} or polished_auto
             ):
                 engines["layout_model_sha256"] = fingerprint(learned())
         if cfg["glyph_engine"] == "phase90":
@@ -403,12 +410,19 @@ class Service:
         def place():
             if cfg["glyph_engine"] != "phase102":
                 return paginate(engine, item, check)
+            objective = cfg["legacy_objective"]
+            robust = objective != "legacy"
             profiles = [
                 self.writer_cache.get(
-                    (engine.model_hash, fingerprint(profile)), lambda: engine.fit_profile(profile)
+                    (engine.model_hash, fingerprint(profile), robust),
+                    lambda: engine.fit_profile(profile, robust=robust),
                 )[0] for profile in data["writer_profiles"]
             ]
             updated = cfg | {"_writer_models": profiles, "_writer_rules": data["writer_rules"]}
+            if objective == "polished" and cfg["layout_mode"] == "auto":
+                updated["layout_mode"] = "integrated"
+                updated["_balance_short_tail"] = True
+                updated["line_gap"] = max(cfg["line_gap"], 0.46 * cfg["size"])
             if profiles and cfg["legacy_gap"]:
                 profile = profiles[min(int(cfg["legacy_space_writer"]), len(profiles) - 1)]
                 gap = profile["gap"]
@@ -506,6 +520,9 @@ class Service:
                      for label, speed in (("低速",28), ("通常",57), ("高速",93))]
         elif operation == "compare-layout":
             views = [(active, {"layout_mode": mode}, MODES[mode]) for mode in ("bounds", "fixed", "integrated")]
+        elif active == "phase102" and item["settings"]["legacy_objective"] != "legacy":
+            views = [(active, {"layout_mode": "fixed", "legacy_gap": 0, "legacy_objective": key}, label)
+                     for key, label in OBJECTIVES.items()]
         elif active == "phase102":
             views = [
                 ("phase312", {"layout_mode": "fixed"}, GLYPH_ENGINES["phase312"]),
@@ -562,7 +579,7 @@ class Service:
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
         if operation in {"writer-ocr", "writer-learn"}:
-            from ..phase102.profiles import learn, read_image
+            from ..phase102.profiles import learn, merge_profiles, read_image
 
             engine = self.shapers.get("phase102")
             if engine is None or not isinstance(raw, dict):
@@ -573,7 +590,11 @@ class Service:
                 update(10, "原稿を補正しOCRで文字領域を推定")
                 return read_image(raw, engine.ocr)
             update(15, "原稿のインクと対応する筆画を推定")
-            return learn(raw, engine, check)
+            learned = learn(raw, engine, check)
+            if raw.get("append_to") is not None:
+                learned["added"] = len(learned["profile"]["samples"])
+                learned["profile"] = merge_profiles([raw["append_to"], learned["profile"]], engine)
+            return learned
         if operation == "compare-preset":
             if not isinstance(raw, dict) or not isinstance(raw.get("preset"), dict):
                 raise ValueError("比較する設定プリセットを指定してください。")

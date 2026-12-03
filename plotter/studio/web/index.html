@@ -127,6 +127,8 @@
         <label class="field" id="glyph-engine-field" hidden>字形エンジン<select id="glyph-engine" data-setting="glyph_engine"></select></label>
         <label class="field" id="glyph-source-field" hidden>学習元<select data-setting="glyph_source"></select></label>
         <div id="legacy-fields" hidden>
+          <label class="field">仕上げの優先項目<select data-setting="legacy_objective"></select></label>
+          <p id="polished-layout-note" class="note" hidden>配置が自動の場合は、隣接する字形を見て余白を調整します。</p>
           <label class="field">生成方式<select data-setting="legacy_method"></select></label>
           <p id="legacy-assets" class="note"></p>
           <div class="pair">
@@ -354,6 +356,7 @@
       <label class="field">転記（任意）<input id="writer-transcript" maxlength="300"></label>
     </div>
     <p class="note">確認した画像から形状を推定します。筆圧や時刻は学習しません。</p>
+    <label class="field">学習先<select id="writer-target"><option value="">新しいプロフィール</option></select></label>
     <div class="editor-actions">
       <button id="writer-ocr" type="button" class="primary">文字領域を検出</button>
       <button id="writer-learn" type="button" disabled>確認した領域から学習</button>

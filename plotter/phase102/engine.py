@@ -19,6 +19,8 @@ from ..phase25.shape import Mixer, SHAPE_GROUPS, decompose
 from ..phase28.tree import info, maps, shape_boxes
 from ..phase29 import layout, parts
 from ..phase29.assets import load_model
+from ..phase103 import OBJECTIVES
+from ..phase103.adaptation import mark_delta, mark_profiles, robust_rows
 from ..studio.layout import Phase312, separated
 from .profiles import normalize_profile
 
@@ -82,6 +84,7 @@ class Phase102(Phase312):
             and any((self.ocr / "src/model").glob("*.onnx"))
             and all(find_spec(name) is not None for name in ("onnxruntime", "cv2", "tqdm")),
             "methods": MODES,
+            "objectives": OBJECTIVES,
         }
 
     def canonical(self, char):
@@ -114,19 +117,22 @@ class Phase102(Phase312):
             raise ValueError("筆跡プロフィールの基準字形が一致しません。")
         return result
 
-    def fit_profile(self, raw):
+    def fit_profile(self, raw, *, robust=False):
         label = raw["source"]["image_sha256"]
         rows = [{
-            **row, "page": 0, "box": [], "original_polygon": [],
+            **row, "page": row.get("document", 0), "box": [], "original_polygon": [],
             "sample": f"{label[:12]}/{i}", "writer": label, "license": raw["source"]["license"],
-            "source_page": label,
+            "source_page": label if "documents" not in raw else raw["documents"][row["document"]]["image_sha256"],
             "image_curves": warp_glyph(self.glyphs[row["character"]], row["global"], row["local"]),
         } for i, row in enumerate(raw["samples"])]
+        if robust:
+            rows = robust_rows(rows)
         fitted = self.styler.train(rows, [], raw["source"], include_native=False)
         observed = list(parts.observations(rows, self))
         pose = layout.fit(observed)
         return {"label": label, "fitted": fitted, "pose": pose, "bank": parts.Bank(observed),
-                "gap": raw["gap"], "seen": set(fitted["trained_characters"])}
+                "gap": raw["gap"], "seen": set(fitted["trained_characters"]),
+                "marks": mark_profiles(rows, self.glyphs) if robust else {}}
 
     def structure(self, char):
         return self.tree(char)
@@ -161,6 +167,9 @@ class Phase102(Phase312):
         tag = variant_of(char, self.glyphs)
         route = {"engine": "phase10.2", "mode": mode, "coverage": {},
                  "writer_seen": bool(shape_profile and char in shape_profile["seen"])}
+        objective = settings.get("legacy_objective", "legacy")
+        if objective != "legacy":
+            route["objective"] = objective
         route["components"] = {n.key: n.element for n in tree["nodes"] if n.kind == "component" and n.element}
         if not compatible:
             return slot | {"source_study": route | {"fallback": "authored-stroke-count"}}
@@ -170,6 +179,8 @@ class Phase102(Phase312):
         hierarchy = authored
         fields = self.hierarchy_fields(char)
         scales = {"whole": pose, "stroke": stroke, "component": pose, "space": inner}
+        if objective == "polished":
+            scales = {name: value * 0.45 for name, value in scales.items()}
         if fields is not None:
             hierarchy, _ = self.mixer.apply(
                 authored, char, {key: [(fields, ratio)] for key, ratio in scales.items()}, 1.0, 0,
@@ -185,7 +196,7 @@ class Phase102(Phase312):
                 for group in SHAPE_GROUPS
                 for source in [spacing if group in {"space", "component"} else main]
             }
-            transfer, amount = self.mixer.apply(hierarchy, char, grouped, 1.0, guard)
+            transfer, amount = self.mixer.apply(hierarchy, char, grouped, 1.0, 0 if objective == "personal" else guard)
             route["transfer_gain"] = amount
         variants = {"baseline": authored, "hierarchical": hierarchy, "transfer": transfer}
         wanted = {mode, *overrides.values()}
@@ -194,7 +205,8 @@ class Phase102(Phase312):
                 continue
             base = transfer if name == "hybrid" else hierarchy
             paths, coverage, corrections = self.combine_parts(
-                char, tree, base, shape_profile, space_profile, stroke, pose, inner, tag,
+                char, tree, base, shape_profile, space_profile,
+                scales["stroke"], scales["component"], scales["space"], tag,
             )
             variants[name] = paths
             route["coverage"][name] = coverage
@@ -219,7 +231,12 @@ class Phase102(Phase312):
         if guard:
             signature = quality_signature(authored)
             if not valid_variant(signature, quality_signature(proposed)):
-                if mode == "hybrid-selective" and not overrides:
+                if objective == "personal" and mode in {"transfer", "hybrid", "hybrid-selective"} and not overrides:
+                    safe, safe_gain = guarded_mix(authored, proposed, signature, guard)
+                    proposed, accepted = replace_by_part(tree, safe, proposed, signature, guard)
+                    amount = max(safe_gain, accepted / len(authored))
+                    route["selective_strokes"] = accepted
+                elif mode == "hybrid-selective" and not overrides:
                     safe_transfer, _ = guarded_mix(authored, transfer, signature, guard)
                     proposed, accepted = replace_by_part(tree, safe_transfer, proposed, signature, guard)
                     amount = accepted / len(authored)
@@ -228,16 +245,23 @@ class Phase102(Phase312):
                     proposed, amount = guarded_mix(authored, proposed, signature, guard)
         if tag and (mode != "baseline" or overrides):
             count = tag[2]
-            marked = apply_marks(proposed, ref, tag, None, 0, False)
+            delta = mark_delta(shape_profile, char, tag[1]) if objective == "personal" else None
+            if objective != "legacy" and delta is None and marks_clear(proposed, count) and mark_topology(authored, proposed, count):
+                marked = proposed
+            else:
+                marked = apply_marks(proposed, ref, tag, delta, stroke if delta is not None else 0, False)
             safe = separate_marks(marked, tag, proposed[count:])
-            if marks_clear(safe, count) and mark_topology(proposed, safe, count):
+            if marks_clear(safe, count) and mark_topology(authored if objective != "legacy" else proposed, safe, count):
                 proposed = safe
                 route["marks"] = tag[1]
+                if objective != "legacy":
+                    route["mark_source"] = "writer" if delta is not None else "retained-or-repaired"
             else:
                 route["marks"] = "unchanged-guard"
         route["retained"] = round(amount, 3)
         if not amount:
-            route["fallback"] = "selective-transfer" if "selective_strokes" in route else "topology-guard"
+            retains_transfer = objective != "personal" and "selective_strokes" in route
+            route["fallback"] = "selective-transfer" if retains_transfer else "topology-guard"
         strokes, split = separated([
             {**row, "cubics": c.round(5).tolist()} for row, c in zip(slot["strokes"], proposed, strict=True)
         ])

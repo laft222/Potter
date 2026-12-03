@@ -270,7 +270,7 @@ def write_line(
 
     prior = -1
     previous_char = ""
-    for slot, position, phrase in staged:
+    for index, (slot, position, phrase) in enumerate(staged):
         check()
         char = slot["character"]
         override = placements.get(str(slot["index"]), {})
@@ -298,6 +298,12 @@ def write_line(
                 cut -= 1
                 head = buffer[cut].slot["character"]
                 tail = buffer[cut - 1].slot["character"]
+            tail_count = len(staged) - index + len(buffer) - cut
+            if cfg.get("_balance_short_tail") and tail_count <= 2 and cut >= 7:
+                cut -= 4 - tail_count
+                while cut > 1 and (buffer[cut].slot["character"] in LEAD
+                                   or buffer[cut - 1].slot["character"] in OPEN):
+                    cut -= 1
             follow = buffer[cut:]
             flush(buffer[:cut])
             next_row()

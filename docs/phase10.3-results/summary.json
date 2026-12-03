@@ -1,0 +1,416 @@
+{
+  "split": {
+    "jawild_8": [
+      [
+        "50",
+        "43"
+      ],
+      [
+        "61",
+        "36"
+      ]
+    ],
+    "jawild_7": [
+      [
+        "22"
+      ],
+      [
+        "34"
+      ]
+    ],
+    "jawild_3": [
+      [
+        "63"
+      ],
+      [
+        "55"
+      ]
+    ]
+  },
+  "train_regions": {
+    "jawild_8": 64,
+    "jawild_7": 33,
+    "jawild_3": 24
+  },
+  "train_distinct": {
+    "jawild_8": 55,
+    "jawild_7": 27,
+    "jawild_3": 20
+  },
+  "metrics": {
+    "legacy-single": {
+      "all": {
+        "all": {
+          "count": 116,
+          "own_mean": 5.7808,
+          "wins_with_half_credit_for_ties": 0.6034,
+          "fallbacks": 11
+        },
+        "unseen_own": {
+          "count": 88,
+          "own_mean": 5.7857,
+          "wins_with_half_credit_for_ties": 0.6108,
+          "fallbacks": 10
+        },
+        "unseen_all": {
+          "count": 63,
+          "own_mean": 5.6362,
+          "wins_with_half_credit_for_ties": 0.631,
+          "fallbacks": 9
+        }
+      },
+      "jawild_8": {
+        "all": {
+          "count": 78,
+          "own_mean": 5.4356,
+          "wins_with_half_credit_for_ties": 0.7147,
+          "fallbacks": 8
+        },
+        "unseen_own": {
+          "count": 54,
+          "own_mean": 5.2382,
+          "wins_with_half_credit_for_ties": 0.7361,
+          "fallbacks": 7
+        },
+        "unseen_all": {
+          "count": 43,
+          "own_mean": 5.3062,
+          "wins_with_half_credit_for_ties": 0.7151,
+          "fallbacks": 7
+        }
+      },
+      "jawild_7": {
+        "all": {
+          "count": 19,
+          "own_mean": 7.3018,
+          "wins_with_half_credit_for_ties": 0.3289,
+          "fallbacks": 0
+        },
+        "unseen_own": {
+          "count": 16,
+          "own_mean": 7.7663,
+          "wins_with_half_credit_for_ties": 0.375,
+          "fallbacks": 0
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 6.9687,
+          "wins_with_half_credit_for_ties": 0.4,
+          "fallbacks": 0
+        }
+      },
+      "jawild_3": {
+        "all": {
+          "count": 19,
+          "own_mean": 5.6771,
+          "wins_with_half_credit_for_ties": 0.4211,
+          "fallbacks": 3
+        },
+        "unseen_own": {
+          "count": 18,
+          "own_mean": 5.6673,
+          "wins_with_half_credit_for_ties": 0.4444,
+          "fallbacks": 3
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 5.7223,
+          "wins_with_half_credit_for_ties": 0.5,
+          "fallbacks": 2
+        }
+      }
+    },
+    "legacy-multi": {
+      "all": {
+        "all": {
+          "count": 116,
+          "own_mean": 5.7789,
+          "wins_with_half_credit_for_ties": 0.597,
+          "fallbacks": 9
+        },
+        "unseen_own": {
+          "count": 88,
+          "own_mean": 5.7963,
+          "wins_with_half_credit_for_ties": 0.5852,
+          "fallbacks": 8
+        },
+        "unseen_all": {
+          "count": 63,
+          "own_mean": 5.6463,
+          "wins_with_half_credit_for_ties": 0.6111,
+          "fallbacks": 7
+        }
+      },
+      "jawild_8": {
+        "all": {
+          "count": 78,
+          "own_mean": 5.4228,
+          "wins_with_half_credit_for_ties": 0.6763,
+          "fallbacks": 6
+        },
+        "unseen_own": {
+          "count": 54,
+          "own_mean": 5.2355,
+          "wins_with_half_credit_for_ties": 0.6852,
+          "fallbacks": 5
+        },
+        "unseen_all": {
+          "count": 43,
+          "own_mean": 5.2919,
+          "wins_with_half_credit_for_ties": 0.686,
+          "fallbacks": 5
+        }
+      },
+      "jawild_7": {
+        "all": {
+          "count": 19,
+          "own_mean": 7.3031,
+          "wins_with_half_credit_for_ties": 0.5132,
+          "fallbacks": 0
+        },
+        "unseen_own": {
+          "count": 16,
+          "own_mean": 7.7839,
+          "wins_with_half_credit_for_ties": 0.4844,
+          "fallbacks": 0
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 7.0275,
+          "wins_with_half_credit_for_ties": 0.425,
+          "fallbacks": 0
+        }
+      },
+      "jawild_3": {
+        "all": {
+          "count": 19,
+          "own_mean": 5.7167,
+          "wins_with_half_credit_for_ties": 0.3553,
+          "fallbacks": 3
+        },
+        "unseen_own": {
+          "count": 18,
+          "own_mean": 5.7123,
+          "wins_with_half_credit_for_ties": 0.375,
+          "fallbacks": 3
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 5.7894,
+          "wins_with_half_credit_for_ties": 0.475,
+          "fallbacks": 2
+        }
+      }
+    },
+    "personal": {
+      "all": {
+        "all": {
+          "count": 116,
+          "own_mean": 5.7459,
+          "wins_with_half_credit_for_ties": 0.6207,
+          "fallbacks": 5
+        },
+        "unseen_own": {
+          "count": 88,
+          "own_mean": 5.7382,
+          "wins_with_half_credit_for_ties": 0.5852,
+          "fallbacks": 4
+        },
+        "unseen_all": {
+          "count": 63,
+          "own_mean": 5.573,
+          "wins_with_half_credit_for_ties": 0.619,
+          "fallbacks": 3
+        }
+      },
+      "jawild_8": {
+        "all": {
+          "count": 78,
+          "own_mean": 5.3988,
+          "wins_with_half_credit_for_ties": 0.7179,
+          "fallbacks": 4
+        },
+        "unseen_own": {
+          "count": 54,
+          "own_mean": 5.1716,
+          "wins_with_half_credit_for_ties": 0.6944,
+          "fallbacks": 3
+        },
+        "unseen_all": {
+          "count": 43,
+          "own_mean": 5.2175,
+          "wins_with_half_credit_for_ties": 0.7093,
+          "fallbacks": 3
+        }
+      },
+      "jawild_7": {
+        "all": {
+          "count": 19,
+          "own_mean": 7.2366,
+          "wins_with_half_credit_for_ties": 0.5263,
+          "fallbacks": 0
+        },
+        "unseen_own": {
+          "count": 16,
+          "own_mean": 7.7232,
+          "wins_with_half_credit_for_ties": 0.5,
+          "fallbacks": 0
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 6.9416,
+          "wins_with_half_credit_for_ties": 0.45,
+          "fallbacks": 0
+        }
+      },
+      "jawild_3": {
+        "all": {
+          "count": 19,
+          "own_mean": 5.6798,
+          "wins_with_half_credit_for_ties": 0.3158,
+          "fallbacks": 1
+        },
+        "unseen_own": {
+          "count": 18,
+          "own_mean": 5.6733,
+          "wins_with_half_credit_for_ties": 0.3333,
+          "fallbacks": 1
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 5.7328,
+          "wins_with_half_credit_for_ties": 0.4,
+          "fallbacks": 0
+        }
+      }
+    },
+    "polished": {
+      "all": {
+        "all": {
+          "count": 116,
+          "own_mean": 5.9962,
+          "wins_with_half_credit_for_ties": 0.6099,
+          "fallbacks": 8
+        },
+        "unseen_own": {
+          "count": 88,
+          "own_mean": 5.9823,
+          "wins_with_half_credit_for_ties": 0.5767,
+          "fallbacks": 7
+        },
+        "unseen_all": {
+          "count": 63,
+          "own_mean": 5.8325,
+          "wins_with_half_credit_for_ties": 0.5833,
+          "fallbacks": 6
+        }
+      },
+      "jawild_8": {
+        "all": {
+          "count": 78,
+          "own_mean": 5.6704,
+          "wins_with_half_credit_for_ties": 0.6955,
+          "fallbacks": 6
+        },
+        "unseen_own": {
+          "count": 54,
+          "own_mean": 5.4365,
+          "wins_with_half_credit_for_ties": 0.6713,
+          "fallbacks": 5
+        },
+        "unseen_all": {
+          "count": 43,
+          "own_mean": 5.495,
+          "wins_with_half_credit_for_ties": 0.657,
+          "fallbacks": 5
+        }
+      },
+      "jawild_7": {
+        "all": {
+          "count": 19,
+          "own_mean": 7.4758,
+          "wins_with_half_credit_for_ties": 0.5526,
+          "fallbacks": 0
+        },
+        "unseen_own": {
+          "count": 16,
+          "own_mean": 7.9665,
+          "wins_with_half_credit_for_ties": 0.5312,
+          "fallbacks": 0
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 7.21,
+          "wins_with_half_credit_for_ties": 0.5,
+          "fallbacks": 0
+        }
+      },
+      "jawild_3": {
+        "all": {
+          "count": 19,
+          "own_mean": 5.8543,
+          "wins_with_half_credit_for_ties": 0.3158,
+          "fallbacks": 2
+        },
+        "unseen_own": {
+          "count": 18,
+          "own_mean": 5.8557,
+          "wins_with_half_credit_for_ties": 0.3333,
+          "fallbacks": 2
+        },
+        "unseen_all": {
+          "count": 10,
+          "own_mean": 5.9062,
+          "wins_with_half_credit_for_ties": 0.35,
+          "fallbacks": 1
+        }
+      }
+    }
+  },
+  "appearance": {
+    "10.2": {
+      "structure_changed": 0,
+      "marks_clear": 21,
+      "marks_count": 21,
+      "collisions": 0,
+      "max_origin_difference_mm": 0.0,
+      "median_ink_gap_mm": 4.2619,
+      "line_pitch_mm": 11.7,
+      "lines_with_at_most_two_glyphs": 1,
+      "ocr_cer": 0.25925925925925924
+    },
+    "Personal": {
+      "structure_changed": 0,
+      "marks_clear": 21,
+      "marks_count": 21,
+      "collisions": 0,
+      "max_origin_difference_mm": 0.0,
+      "median_ink_gap_mm": 4.1676,
+      "line_pitch_mm": 11.7,
+      "lines_with_at_most_two_glyphs": 1,
+      "ocr_cer": 0.2716049382716049
+    },
+    "Polished": {
+      "structure_changed": 0,
+      "marks_clear": 21,
+      "marks_count": 21,
+      "collisions": 0,
+      "max_origin_difference_mm": 0.0,
+      "median_ink_gap_mm": 3.9147,
+      "line_pitch_mm": 11.7,
+      "lines_with_at_most_two_glyphs": 1,
+      "ocr_cer": 0.2345679012345679
+    },
+    "Polished + optical layout": {
+      "structure_changed": 0,
+      "marks_clear": 21,
+      "marks_count": 21,
+      "collisions": 0,
+      "max_origin_difference_mm": 82.5259,
+      "median_ink_gap_mm": 1.036,
+      "line_pitch_mm": 11.7,
+      "lines_with_at_most_two_glyphs": 0,
+      "ocr_cer": 0.24691358024691357
+    }
+  }
+}

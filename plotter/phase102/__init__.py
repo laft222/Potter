@@ -10,9 +10,9 @@ MODES = {
 }
 CHANNELS = ("stroke", "placement", "space", "guard", "gap")
 KNOBS = tuple(f"legacy_{key}" for key in CHANNELS)
-SELECTORS = ("legacy_method", "legacy_shape_writer", "legacy_space_writer")
+SELECTORS = ("legacy_method", "legacy_shape_writer", "legacy_space_writer", "legacy_objective")
 DEFAULTS = {
-    "legacy_method": "transfer", "legacy_shape_writer": "0", "legacy_space_writer": "0",
+    "legacy_method": "transfer", "legacy_objective": "legacy", "legacy_shape_writer": "0", "legacy_space_writer": "0",
     "legacy_stroke": 0.35, "legacy_placement": 0.25, "legacy_space": 0.25,
     "legacy_guard": 1.0, "legacy_gap": 0.0,
 }

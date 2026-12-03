@@ -17,10 +17,15 @@ export function writerPanel({invoke, cancel, current, replace}) {
   };
   function refresh() {
     const profiles = current() || [];
+    const field = $("writer-target"), selected = field.value;
+    field.replaceChildren(new Option("新しいプロフィール", ""), ...profiles.map(
+      (profile, i) => new Option(`同じ筆記者の原稿として「${profile.source.name}」に追加`, String(i)),
+    ));
+    if ([...field.options].some(option => option.value === selected)) field.value = selected;
     $("writer-list").replaceChildren(...profiles.map((profile, i) => {
       const row = document.createElement("div");
       const label = document.createElement("span");
-      label.textContent = `${profile.source.name} · ${profile.samples.length}領域 · ${profile.source.license} `;
+      label.textContent = `${profile.source.name} · ${profile.documents?.length || 1}原稿 · ${profile.samples.length}領域 · ${profile.source.license} `;
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "解除";
@@ -90,7 +95,9 @@ export function writerPanel({invoke, cancel, current, replace}) {
   };
   $("writer-learn").onclick = async () => {
     if (!audit) return;
-    if (current().length >= 2) return status("既存のプロフィールを解除してから学習してください。");
+    const target = $("writer-target").value;
+    const previous = target === "" ? null : current()[Number(target)];
+    if (!previous && current().length >= 2) return status("同じ筆記者のプロフィールを選択するか、既存のプロフィールを解除してください。");
     const edits = {};
     for (const [i,row] of Array.from($("writer-labels").children).entries()) {
       const [input,excluded] = row.querySelectorAll("input");
@@ -100,11 +107,16 @@ export function writerPanel({invoke, cancel, current, replace}) {
     }
     busy(true);
     try {
-      const output = await invoke("writer-learn", {...audit,edits}, status);
+      const output = await invoke("writer-learn", {...audit,edits,append_to:previous}, status);
       if (!output) return;
-      replace([...current(), output.profile]);
+      if (previous && current()[Number(target)] !== previous) throw Error("学習先が変更されました。プロフィールを選択し直してください。");
+      const profiles = [...current()];
+      if (previous) profiles[Number(target)] = output.profile;
+      else profiles.push(output.profile);
+      replace(profiles);
       refresh();
-      status(`${output.profile.samples.length}領域を採用・${output.rows.length - output.profile.samples.length}領域を除外しました。プロジェクトまたは設定プリセットで保存できます。`);
+      const added = output.added ?? output.profile.samples.length;
+      status(`${added}領域を採用・${output.rows.length - added}領域を除外しました。プロジェクトまたは設定プリセットで保存できます。`);
     } catch (error) { status(error.message); }
     finally { busy(false); }
   };

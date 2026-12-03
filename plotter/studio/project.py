@@ -9,6 +9,7 @@ from io import BytesIO
 from PIL import Image
 
 from ..phase102 import DEFAULTS as LEGACY_DEFAULTS, KNOBS, MODES as LEGACY_METHODS
+from ..phase103 import OBJECTIVES
 from ..phase90.glyphs import SOURCES
 from ..phase90.spacing import MODES
 
@@ -67,6 +68,7 @@ OPTIONS = {
     "phase100_variant": ("0", "1", "2"),
     "phase100_ink": ("uniform", "motion"),
     "legacy_method": tuple(LEGACY_METHODS),
+    "legacy_objective": tuple(OBJECTIVES),
     "legacy_shape_writer": ("0", "1"),
     "legacy_space_writer": ("0", "1"),
     "ruling": ("none", "lines", "grid"),
