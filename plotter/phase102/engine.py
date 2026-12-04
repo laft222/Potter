@@ -111,8 +111,8 @@ class Phase102(Phase312):
         data = read_pack(home / "components.json.gz")["population"]
         return model["population"], parts.Bank(data)
 
-    def profile(self, raw):
-        result = normalize_profile(raw, self.glyphs)
+    def profile(self, raw, *, allow_partial=False):
+        result = normalize_profile(raw, self.glyphs, allow_partial=allow_partial)
         if result["source"]["reference_sha256"] != self.reference.source["archive_sha256"]:
             raise ValueError("筆跡プロフィールの基準字形が一致しません。")
         return result

@@ -1,0 +1,198 @@
+{
+  "budget": 300,
+  "active": false,
+  "pages": [
+    {
+      "id": "1d1bc5a87442",
+      "number": 1,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "あいうえおかきくけこさし"
+        },
+        {
+          "kind": "cells",
+          "text": "すせそたちつてとなにぬね"
+        },
+        {
+          "kind": "cells",
+          "text": "のはひふへほまみむめもや"
+        },
+        {
+          "kind": "cells",
+          "text": "ゆよらりるれろわをんがぎ"
+        },
+        {
+          "kind": "cells",
+          "text": "ぐげござじずぜぞだぢづで"
+        },
+        {
+          "kind": "cells",
+          "text": "どばびぶべぼぱぴぷぺぽぁ"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "ef2032504228",
+      "number": 2,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "ぃぅぇぉっゃゅょゎゐゑゔ"
+        },
+        {
+          "kind": "cells",
+          "text": "アイウエオカキクケコサシ"
+        },
+        {
+          "kind": "cells",
+          "text": "スセソタチツテトナニヌネ"
+        },
+        {
+          "kind": "cells",
+          "text": "ノハヒフヘホマミムメモヤ"
+        },
+        {
+          "kind": "cells",
+          "text": "ユヨラリルレロワヲンガギ"
+        },
+        {
+          "kind": "cells",
+          "text": "グゲゴザジズゼゾダヂヅデ"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "a365518e26ab",
+      "number": 3,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "ドバビブベボパピプペポァ"
+        },
+        {
+          "kind": "cells",
+          "text": "ィゥェォッャュョヮヰヱヴ"
+        },
+        {
+          "kind": "cells",
+          "text": "ヵヶー012345678"
+        },
+        {
+          "kind": "cells",
+          "text": "9ABCDEFGHIJK"
+        },
+        {
+          "kind": "cells",
+          "text": "LMNOPQRSTUVW"
+        },
+        {
+          "kind": "cells",
+          "text": "XYZabcdefghi"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "e04a9e6626a8",
+      "number": 4,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "jklmnopqrstu"
+        },
+        {
+          "kind": "cells",
+          "text": "vwxyz、。！？「」・"
+        },
+        {
+          "kind": "cells",
+          "text": "（）％＋−＝／："
+        },
+        {
+          "kind": "cells",
+          "text": "あがぱの木水永心"
+        },
+        {
+          "kind": "flow",
+          "text": "庭の花が咲いた。"
+        },
+        {
+          "kind": "flow",
+          "text": "お便りありがとう。"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "2b63a0e2fadb",
+      "number": 5,
+      "rows": [
+        {
+          "kind": "flow",
+          "text": "駅まで歩きます。"
+        },
+        {
+          "kind": "cells",
+          "text": "額霧塾縫艶簿魔憾藤窟響嫡"
+        },
+        {
+          "kind": "cells",
+          "text": "搬御穏堪戯濁諧"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "137188f2fd9b",
+      "number": 6,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "吟脈岬倫摩迅"
+        },
+        {
+          "kind": "flow",
+          "text": "春の庭には花が咲く。"
+        }
+      ],
+      "stage": 300,
+      "holdout": true
+    }
+  ],
+  "stages": [
+    {
+      "budget": 300,
+      "distinct": 277,
+      "coverage": {
+        "motion": {
+          "covered": 76,
+          "total": 171,
+          "repeated": 35
+        },
+        "part": {
+          "covered": 150,
+          "total": 866,
+          "repeated": 28
+        },
+        "role": {
+          "covered": 171,
+          "total": 1608,
+          "repeated": 22
+        },
+        "stroke": {
+          "covered": 49,
+          "total": 79,
+          "repeated": 29
+        }
+      }
+    }
+  ]
+}

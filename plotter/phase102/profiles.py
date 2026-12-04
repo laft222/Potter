@@ -19,7 +19,8 @@ from ..phase28.quality import acceptable
 
 PROFILE = "potter-writer-observations/1"
 MAX_SAMPLES = 90
-MAX_DOCUMENTS = 6
+MAX_DOCUMENTS = 24
+MAX_PROFILE_SAMPLES = 1000
 
 
 def checked_label(value, limit, title):
@@ -37,7 +38,7 @@ def field(value, shape, maximum):
     return data.tolist()
 
 
-def normalize_profile(raw, glyphs):
+def normalize_profile(raw, glyphs, *, allow_partial=False):
     if not isinstance(raw, dict) or raw.get("schema") != PROFILE:
         raise ValueError("Studioの筆跡プロフィールを指定してください。")
     source = raw.get("source")
@@ -50,18 +51,24 @@ def normalize_profile(raw, glyphs):
            for key in ("image_sha256", "reference_sha256")):
         raise ValueError("原稿または基準のハッシュが不正です。")
     provenance["trajectory_origin"] = "estimated_from_static_image"
+    sheet = sheet_source(source)
+    if sheet:
+        provenance["sheet"] = sheet
     documents = raw.get("documents")
     if documents is not None:
         if not isinstance(documents, list) or not 2 <= len(documents) <= MAX_DOCUMENTS:
-            raise ValueError("同じ筆記者の原稿は6件まで結合できます。")
+            raise ValueError("同じ筆記者の原稿は24件まで結合できます。")
         documents = [document_source(value) for value in documents]
         hashes = [value["image_sha256"] for value in documents]
-        if len(set(hashes)) != len(hashes) or provenance["image_sha256"] != document_digest(hashes):
+        sheets = [value["sheet"]["id"] for value in documents if "sheet" in value]
+        if (len(set(hashes)) != len(hashes) or len(set(sheets)) != len(sheets)
+                or provenance["image_sha256"] != document_digest(hashes)):
             raise ValueError("原稿が重複しているか、出典のハッシュが一致しません。")
-    limit = MAX_SAMPLES * (len(documents) if documents else 1)
+    limit = min(MAX_PROFILE_SAMPLES, MAX_SAMPLES * (len(documents) if documents else 1))
+    minimum = 1 if allow_partial and sheet and not documents else 3
     samples = raw.get("samples")
-    if not isinstance(samples, list) or not 3 <= len(samples) <= limit:
-        raise ValueError(f"筆跡プロフィールには3〜{limit}件の見本が必要です。")
+    if not isinstance(samples, list) or not minimum <= len(samples) <= limit:
+        raise ValueError(f"筆跡プロフィールには{minimum}〜{limit}件の見本が必要です。")
     result = []
     for row in samples:
         if not isinstance(row, dict):
@@ -91,7 +98,7 @@ def normalize_profile(raw, glyphs):
     output = {"schema": PROFILE, "source": provenance, "samples": result, "gap": gap}
     if documents:
         for index in range(len(documents)):
-            if not 3 <= sum(row["document"] == index for row in result) <= MAX_SAMPLES:
+            if not (1 if documents[index].get("sheet") else 3) <= sum(row["document"] == index for row in result) <= MAX_SAMPLES:
                 raise ValueError("原稿ごとの領域数を確認してください。")
         output["documents"] = documents
     return output
@@ -109,7 +116,21 @@ def document_source(value):
     gap = value.get("gap")
     if gap is not None and (type(gap) not in (float, int) or not -1 <= gap <= 2):
         raise ValueError("原稿の字間が不正です。")
-    return result | {"gap": gap}
+    sheet = sheet_source(value)
+    return result | {"gap": gap} | ({"sheet": sheet} if sheet else {})
+
+
+def sheet_source(source):
+    sheet = source.get("sheet")
+    if sheet is None:
+        return None
+    if not isinstance(sheet, dict):
+        raise ValueError("学習原稿の出典が不正です。")
+    identifier, stage = sheet.get("id"), sheet.get("stage")
+    if (not isinstance(identifier, str) or len(identifier) != 12 or set(identifier) - set("0123456789abcdef")
+            or type(stage) is not int or not 1 <= stage <= 1000):
+        raise ValueError("学習原稿の出典が不正です。")
+    return {"id": identifier, "stage": stage}
 
 
 def document_digest(hashes):
@@ -119,7 +140,7 @@ def document_digest(hashes):
 def merge_profiles(profiles, engine):
     if not 2 <= len(profiles) <= MAX_DOCUMENTS:
         raise ValueError("結合する原稿数を確認してください。")
-    profiles = [engine.profile(p) for p in profiles]
+    profiles = [engine.profile(p, allow_partial=True) for p in profiles]
     documents, samples = [], []
     for profile in profiles:
         folders = profile.get("documents") or [document_source(profile["source"] | {"gap": profile["gap"]})]
@@ -127,10 +148,11 @@ def merge_profiles(profiles, engine):
             samples.append(row | {"document": len(documents) + row.get("document", 0)})
         documents.extend(folders)
     hashes = [row["image_sha256"] for row in documents]
-    if len(set(hashes)) != len(hashes):
+    sheets = [row["sheet"]["id"] for row in documents if "sheet" in row]
+    if len(set(hashes)) != len(hashes) or len(set(sheets)) != len(sheets):
         raise ValueError("この原稿はプロフィールに登録済みです。")
     gaps = [row["gap"] for row in documents if row["gap"] is not None]
-    source = profiles[0]["source"] | {
+    source = {k: v for k, v in profiles[0]["source"].items() if k != "sheet"} | {
         "image_sha256": document_digest(hashes),
         "labels": "merged",
     }
@@ -163,6 +185,8 @@ def read_image(payload, detector):
 
 def learn(payload, generator, check):
     meta = payload["analysis"]
+    if meta.get("sheet", {}).get("holdout"):
+        raise ValueError("評価用紙は学習に登録できません。")
     edits = payload.get("edits", {})
     if not isinstance(edits, dict) or len(edits) > MAX_SAMPLES:
         raise ValueError("文字ラベルと領域の修正を確認してください。")
@@ -188,11 +212,16 @@ def learn(payload, generator, check):
             row["state"] = "weak_ink_support"
     spacing = layout(use, [meta])
     source = meta["source"] | {"reference_sha256": generator.reference.source["archive_sha256"]}
+    samples = [{k: r[k] for k in ("character", "confidence", "global", "local")} for r in use]
+    if source.get("sheet"):
+        for row in samples:
+            row["global"] = np.round(row["global"], 5).tolist()
+            row["local"] = np.round(row["local"], 5).tolist()
     result = normalize_profile({
         "schema": PROFILE, "source": source,
-        "samples": [{k: r[k] for k in ("character", "confidence", "global", "local")} for r in use],
+        "samples": samples,
         "gap": float(np.clip(spacing["ink_gap_over_kanji_height"], -1, 2)) if spacing["samples"]["gaps"] else None,
-    }, generator.glyphs)
+    }, generator.glyphs, allow_partial=payload.get("append_to") is not None)
     return {
         "profile": result,
         "rows": [{k: r.get(k) for k in ("character", "state", "confidence")} for r in rows],

@@ -257,3 +257,7 @@ dialog::backdrop { background: #162c2770; }
 #writer-labels input:not([type=checkbox]) { width:2.25rem; }
 #writer-list > div { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 #legacy-fields .pair { margin-block:8px; }
+
+#sheet-photo { display:block; width:100%; height:min(55vh,450px); background:#f5f6f2; cursor:crosshair; }
+#sheet-report { overflow-wrap:anywhere; }
+#sheet-page { max-width:100%; }

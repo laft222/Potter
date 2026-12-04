@@ -62,11 +62,17 @@ plotter-studio serve
 
 同じ筆記者の原稿を既存プロフィールへ追加できます。「仕上げの優先項目」で本人優先・見栄え優先・Phase 10.2を比較できます。 [複数筆記者の結果・比較画像・再現手順](docs/phase10.3.md)
 
+### Phase S10.4 学習用の記入原稿
+
+Studioで必要字数に合わせた原稿を印刷し、撮影した記入ページを照合して学習できます。 [300字・1,000字の原稿と収録手順](docs/phaseS10.4.md)
+
 ### Vercelでの公開
 
 FastAPIエントリーポイントは `app.py`、Vercel設定は `vercel.json` です。ビルド時に固定版KanjiVGを取得・検証します。公開版は生成リクエストごとに進捗とファイルをストリーミングします。公開版の入力上限は4 MBです。任意のOCRは日本語モデルとTesseractがある環境で利用できます。
 
 ## A1 mini 筆記シミュレーション
+
+Software、Hardware、Integrationを独立した系列で管理します。 [開発ロードマップ](docs/roadmap.md) · [H1.0の調査と試作計画](docs/phaseH1.0.md)
 
 Studioの「プロッター」から用紙と筆記経路を確認し、検証済みのシミュレーションG-codeを書き出せます。CLIは `python -m plotter.phase60 --pattern circle` で再現できます。実機用出力はロックされています。 [Phase 6.0の画面・比較・サンプル](docs/phase6.0.md)
 

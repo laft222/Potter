@@ -44,8 +44,18 @@
 | 10.2 | [原稿学習と既存方式の統合](phase10.2.md) | OCRから保存、階層変位・特徴合成・部品配置、接続を保つ部分置換 | 選択式。筆跡特徴合成をPhase内の初期選択に採用 |
 | 10.3 | [複数原稿・本人再現と見栄え](phase10.3.md) | プロフィールへの原稿追加、局所補正の保持、短い末尾行の改善 | 2方式を選択式で追加。Phase 10.2の既定を維持 |
 
+## 系列別のフェーズ
+
+Phase 1〜10.3はSoftwareの前身。S・H・Iの命名、状態、依存関係は[ロードマップ](roadmap.md)で管理する。
+
+| 系列 | Phase | 成果 |
+| --- | --- | --- |
+| Software | [S10.4](phaseS10.4.md) | 印刷・撮影・学習原稿の段階別集計 |
+| Hardware | [H1.0](phaseH1.0.md) | A1 miniの公開仕様調査と試作計画 |
+| Integration | [準備](integration.md) | Studioと機器固有のシミュレーション境界 |
+
 Phase 6.1の実機検証は保留。
 
 ## 今後の命名
 
-新しい開発工程にはPhase番号を付ける。Phase X.Yのレポートは `docs/phaseX.Y.md`、公開する比較画像と評価データは `docs/phaseX.Y-results/`、実験出力は `runs/phaseX.Y/`、設定はドットを省いた `phaseXY.toml` に置く。例は `phase312.toml`。開発履歴と採否を [CHANGELOG](CHANGELOG.md) とこの一覧に追加する。
+新しい開発工程には系列とPhase番号を付ける。以下は従来の番号とファイル名。Phase X.Yのレポートは `docs/phaseX.Y.md`、公開する比較画像と評価データは `docs/phaseX.Y-results/`、実験出力は `runs/phaseX.Y/`、設定はドットを省いた `phaseXY.toml` に置く。例は `phase312.toml`。開発履歴と採否を [CHANGELOG](CHANGELOG.md) とこの一覧に追加する。

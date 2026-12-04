@@ -13,6 +13,7 @@ from time import monotonic
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from ..phase104.jobs import OPERATIONS as SHEET_OPERATIONS
 from .service import json_bytes
 
 WEB = Path(__file__).with_name("web")
@@ -21,12 +22,14 @@ STATIC = {
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/timeline.js": ("timeline.js", "text/javascript"),
+    "/training-sheet.js": ("training-sheet.js", "text/javascript"),
     "/writer.js": ("writer.js", "text/javascript"),
     "/editor.js": ("editor.js", "text/javascript"),
     "/plotter.js": ("plotter.js", "text/javascript"),
     "/job-stream.js": ("job-stream.js", "text/javascript"),
 }
 OPERATIONS = {
+    *SHEET_OPERATIONS,
     "preview",
     "compare",
     "compare-speed",

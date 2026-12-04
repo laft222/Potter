@@ -1,0 +1,612 @@
+{
+  "budget": 1000,
+  "active": false,
+  "pages": [
+    {
+      "id": "1d1bc5a87442",
+      "number": 1,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "あいうえおかきくけこさし"
+        },
+        {
+          "kind": "cells",
+          "text": "すせそたちつてとなにぬね"
+        },
+        {
+          "kind": "cells",
+          "text": "のはひふへほまみむめもや"
+        },
+        {
+          "kind": "cells",
+          "text": "ゆよらりるれろわをんがぎ"
+        },
+        {
+          "kind": "cells",
+          "text": "ぐげござじずぜぞだぢづで"
+        },
+        {
+          "kind": "cells",
+          "text": "どばびぶべぼぱぴぷぺぽぁ"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "ef2032504228",
+      "number": 2,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "ぃぅぇぉっゃゅょゎゐゑゔ"
+        },
+        {
+          "kind": "cells",
+          "text": "アイウエオカキクケコサシ"
+        },
+        {
+          "kind": "cells",
+          "text": "スセソタチツテトナニヌネ"
+        },
+        {
+          "kind": "cells",
+          "text": "ノハヒフヘホマミムメモヤ"
+        },
+        {
+          "kind": "cells",
+          "text": "ユヨラリルレロワヲンガギ"
+        },
+        {
+          "kind": "cells",
+          "text": "グゲゴザジズゼゾダヂヅデ"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "a365518e26ab",
+      "number": 3,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "ドバビブベボパピプペポァ"
+        },
+        {
+          "kind": "cells",
+          "text": "ィゥェォッャュョヮヰヱヴ"
+        },
+        {
+          "kind": "cells",
+          "text": "ヵヶー012345678"
+        },
+        {
+          "kind": "cells",
+          "text": "9ABCDEFGHIJK"
+        },
+        {
+          "kind": "cells",
+          "text": "LMNOPQRSTUVW"
+        },
+        {
+          "kind": "cells",
+          "text": "XYZabcdefghi"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "e04a9e6626a8",
+      "number": 4,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "jklmnopqrstu"
+        },
+        {
+          "kind": "cells",
+          "text": "vwxyz、。！？「」・"
+        },
+        {
+          "kind": "cells",
+          "text": "（）％＋−＝／："
+        },
+        {
+          "kind": "cells",
+          "text": "あがぱの木水永心"
+        },
+        {
+          "kind": "flow",
+          "text": "庭の花が咲いた。"
+        },
+        {
+          "kind": "flow",
+          "text": "お便りありがとう。"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "2b63a0e2fadb",
+      "number": 5,
+      "rows": [
+        {
+          "kind": "flow",
+          "text": "駅まで歩きます。"
+        },
+        {
+          "kind": "cells",
+          "text": "額霧塾縫艶簿魔憾藤窟響嫡"
+        },
+        {
+          "kind": "cells",
+          "text": "搬御穏堪戯濁諧"
+        }
+      ],
+      "stage": 300,
+      "holdout": false
+    },
+    {
+      "id": "9b8cc0714809",
+      "number": 6,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "きぎはばぱ手日間"
+        },
+        {
+          "kind": "flow",
+          "text": "午後に電話します。"
+        },
+        {
+          "kind": "flow",
+          "text": "早めに家を出ました。"
+        },
+        {
+          "kind": "flow",
+          "text": "雨が止みました。"
+        },
+        {
+          "kind": "cells",
+          "text": "摯酸鬱凝繁癒購璧躍歌隣弾"
+        },
+        {
+          "kind": "cells",
+          "text": "輝製遡鑑勲趣戴暁壇築願離"
+        }
+      ],
+      "stage": 500,
+      "holdout": false
+    },
+    {
+      "id": "1f45845f29c8",
+      "number": 7,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "静礎嬢陰寡鼓狭燥慌遍犠蜜"
+        },
+        {
+          "kind": "cells",
+          "text": "驚嘲籍矯藩懸窮傷蹴腰擦激"
+        },
+        {
+          "kind": "cells",
+          "text": "透滞酵督褐奨腕概磁崎溺残"
+        },
+        {
+          "kind": "cells",
+          "text": "髪猟鋭腐熊園鶏型爆露認齢"
+        },
+        {
+          "kind": "cells",
+          "text": "穫粋襲環誓随麓緻殻斎燃較"
+        },
+        {
+          "kind": "cells",
+          "text": "群彙遵縮題飽端蒸術湾常眠"
+        }
+      ],
+      "stage": 500,
+      "holdout": false
+    },
+    {
+      "id": "288ea138ded1",
+      "number": 8,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "興痛欄靴鍵視戚諮塡貌璽骸"
+        },
+        {
+          "kind": "cells",
+          "text": "窃廊覆遜穂憩掛匿職浜媛施"
+        },
+        {
+          "kind": "cells",
+          "text": "碁曜畝駐婆協譜嘱修賭棒憤"
+        },
+        {
+          "kind": "cells",
+          "text": "陥超銃瑠劇慕乳痩濃選臆蓋"
+        },
+        {
+          "kind": "cells",
+          "text": "湧尽院醒斜組蔽蜂褒帰瞳版"
+        },
+        {
+          "kind": "cells",
+          "text": "蔑餅搭航胸軽蓄乾整"
+        }
+      ],
+      "stage": 500,
+      "holdout": false
+    },
+    {
+      "id": "641c77cc8107",
+      "number": 9,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "アガパ水木国風"
+        },
+        {
+          "kind": "flow",
+          "text": "温かいお茶をどうぞ。"
+        },
+        {
+          "kind": "flow",
+          "text": "窓を開けて風を通す。"
+        },
+        {
+          "kind": "flow",
+          "text": "近くの店で本を買う。"
+        },
+        {
+          "kind": "cells",
+          "text": "裾時総準潜麺澄談舗嗅鈍網"
+        },
+        {
+          "kind": "cells",
+          "text": "恒移嚇病錦拷縁葛寛稽例輪"
+        }
+      ],
+      "stage": 750,
+      "holdout": false
+    },
+    {
+      "id": "d3a0d04f335a",
+      "number": 10,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "喩試頻邸導場俺殴膳搾鯨悟"
+        },
+        {
+          "kind": "cells",
+          "text": "厳照鋼装溶慣雌霜崖顧騰箋"
+        },
+        {
+          "kind": "cells",
+          "text": "疎魂黙賀潟拠危殊圏敷膨謡"
+        },
+        {
+          "kind": "cells",
+          "text": "嗣使財跳喫幅傑慰駄酷孤挫"
+        },
+        {
+          "kind": "cells",
+          "text": "横的葉嫉撲虞数隷誕撮触勘"
+        },
+        {
+          "kind": "cells",
+          "text": "箇傲置鉱添癖勉袋賃畔勢影"
+        }
+      ],
+      "stage": 750,
+      "holdout": false
+    },
+    {
+      "id": "cde394d9a88c",
+      "number": 11,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "脚遭携消韓挨猛臓霊塗控希"
+        },
+        {
+          "kind": "cells",
+          "text": "謎禍藻茨費握粧擁韻謄炭覇"
+        },
+        {
+          "kind": "cells",
+          "text": "丼凄愁野塀綻遊館混睡積翻"
+        },
+        {
+          "kind": "cells",
+          "text": "婿傾第陪党硫瞬輩踏涙泥秩"
+        },
+        {
+          "kind": "cells",
+          "text": "贈罰均冶糧陳釜験彫曇慎線"
+        },
+        {
+          "kind": "cells",
+          "text": "瓶戦隅鏡肺秘耗飛詮寧襟淑"
+        }
+      ],
+      "stage": 750,
+      "holdout": false
+    },
+    {
+      "id": "fba0df51538c",
+      "number": 12,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "嫌構営落晴鶴降衡船瞭絵慈"
+        },
+        {
+          "kind": "cells",
+          "text": "零誠貫捻気拶漸枢儒醸塑頰"
+        },
+        {
+          "kind": "cells",
+          "text": "武窯像考堕懇働姻終冠承謝"
+        },
+        {
+          "kind": "cells",
+          "text": "慮媒縦惰録友羽査級"
+        }
+      ],
+      "stage": 750,
+      "holdout": false
+    },
+    {
+      "id": "93436ccc157b",
+      "number": 13,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "ぺぽぴぱ花道林"
+        },
+        {
+          "kind": "flow",
+          "text": "海辺の道を散歩する。"
+        },
+        {
+          "kind": "flow",
+          "text": "明日の予定を確認する。"
+        },
+        {
+          "kind": "flow",
+          "text": "新しい靴で出かける。"
+        },
+        {
+          "kind": "cells",
+          "text": "荷弥節標邪釈詠優廃微稿距"
+        },
+        {
+          "kind": "cells",
+          "text": "琴棄港賜盤煎嫁喚顔悼倒痴"
+        }
+      ],
+      "stage": 1000,
+      "holdout": false
+    },
+    {
+      "id": "36e066b6beb2",
+      "number": 14,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "奪帽越峠猫魅努慄諦慢融葬"
+        },
+        {
+          "kind": "cells",
+          "text": "萎羞薄機徹地蛇勃婚瀬続側"
+        },
+        {
+          "kind": "cells",
+          "text": "墨避嵐償堀婦膚球極彩策罷"
+        },
+        {
+          "kind": "cells",
+          "text": "轄励犯欺捨懲鋳坪枕凸踪喉"
+        },
+        {
+          "kind": "cells",
+          "text": "密訴柔乏快宇熟鼻彰探酬鉢"
+        },
+        {
+          "kind": "cells",
+          "text": "糾閥傍派編鍛得演曖痢郊盆"
+        }
+      ],
+      "stage": 1000,
+      "holdout": false
+    },
+    {
+      "id": "5a7b5e4d0f90",
+      "number": 15,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "運銘色箸衆献殉漆塚迎源湖"
+        },
+        {
+          "kind": "cells",
+          "text": "礁崩牲養璃惑警輸遺艇顕覧"
+        },
+        {
+          "kind": "cells",
+          "text": "賦託可稲墜惨潤寄煙履遠薬"
+        },
+        {
+          "kind": "cells",
+          "text": "潔剤神痕餓滝阜映貯糖剰報"
+        },
+        {
+          "kind": "cells",
+          "text": "羅磨杯薪坊誘簡顎解偵程賓"
+        },
+        {
+          "kind": "cells",
+          "text": "筋接狩盟誌遮写授酢停菊鈴"
+        }
+      ],
+      "stage": 1000,
+      "holdout": false
+    },
+    {
+      "id": "fb3a8b68c7e2",
+      "number": 16,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "背劾橋似渡碑催誇循俵雄勤"
+        },
+        {
+          "kind": "cells",
+          "text": "逓陵案界荘殖閲満患捗脅裕"
+        },
+        {
+          "kind": "cells",
+          "text": "賊美暇械陸創柄絹娘謹液偽"
+        },
+        {
+          "kind": "cells",
+          "text": "悪錮商戒呼洗諾唱"
+        }
+      ],
+      "stage": 1000,
+      "holdout": false
+    },
+    {
+      "id": "c3da53415447",
+      "number": 17,
+      "rows": [
+        {
+          "kind": "cells",
+          "text": "吟脈岬倫摩迅"
+        },
+        {
+          "kind": "flow",
+          "text": "春の庭には花が咲く。"
+        }
+      ],
+      "stage": 1000,
+      "holdout": true
+    }
+  ],
+  "stages": [
+    {
+      "budget": 300,
+      "distinct": 277,
+      "coverage": {
+        "motion": {
+          "covered": 76,
+          "total": 171,
+          "repeated": 35
+        },
+        "part": {
+          "covered": 150,
+          "total": 866,
+          "repeated": 28
+        },
+        "role": {
+          "covered": 171,
+          "total": 1608,
+          "repeated": 22
+        },
+        "stroke": {
+          "covered": 49,
+          "total": 79,
+          "repeated": 29
+        }
+      }
+    },
+    {
+      "budget": 500,
+      "distinct": 454,
+      "coverage": {
+        "motion": {
+          "covered": 143,
+          "total": 171,
+          "repeated": 92
+        },
+        "part": {
+          "covered": 510,
+          "total": 866,
+          "repeated": 178
+        },
+        "role": {
+          "covered": 706,
+          "total": 1608,
+          "repeated": 204
+        },
+        "stroke": {
+          "covered": 76,
+          "total": 79,
+          "repeated": 50
+        }
+      }
+    },
+    {
+      "budget": 750,
+      "distinct": 678,
+      "coverage": {
+        "motion": {
+          "covered": 158,
+          "total": 171,
+          "repeated": 111
+        },
+        "part": {
+          "covered": 712,
+          "total": 866,
+          "repeated": 281
+        },
+        "role": {
+          "covered": 1060,
+          "total": 1608,
+          "repeated": 338
+        },
+        "stroke": {
+          "covered": 77,
+          "total": 79,
+          "repeated": 63
+        }
+      }
+    },
+    {
+      "budget": 1000,
+      "distinct": 900,
+      "coverage": {
+        "motion": {
+          "covered": 165,
+          "total": 171,
+          "repeated": 120
+        },
+        "part": {
+          "covered": 863,
+          "total": 866,
+          "repeated": 352
+        },
+        "role": {
+          "covered": 1273,
+          "total": 1608,
+          "repeated": 428
+        },
+        "stroke": {
+          "covered": 79,
+          "total": 79,
+          "repeated": 67
+        }
+      }
+    }
+  ]
+}

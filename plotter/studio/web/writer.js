@@ -1,3 +1,4 @@
+import { trainingSheets } from "./training-sheet.js";
 import { svg } from "./timeline.js";
 
 const $ = id => document.getElementById(id);
@@ -8,7 +9,7 @@ const enc = file => new Promise((resolve, reject) => {
   reader.readAsDataURL(file);
 });
 
-export function writerPanel({invoke, cancel, current, replace}) {
+export function writerPanel({invoke, cancel, current, replace, download}) {
   let audit, capabilities;
   const status = text => { $("writer-status").textContent = text; };
   const busy = value => {
@@ -64,12 +65,18 @@ export function writerPanel({invoke, cancel, current, replace}) {
     });
     $("writer-audit").hidden = false;
   }
+  const sheets = trainingSheets({
+    invoke, status, busy, readFile:enc, download,
+    profile: () => $("writer-target").value === "" ? null : current()[Number($("writer-target").value)],
+    accept: data => { audit = data; renderAudit(); },
+  });
   $("writer-open").onclick = () => {
     refresh();
     $("writer-dialog").showModal();
   };
   $("writer-cancel").onclick = () => { cancel(); busy(false); status("中止しました。"); };
-  $("writer-image").onchange = () => {
+  $("writer-image").onchange = event => {
+    sheets.input(event.target.files[0]);
     audit = null;
     $("writer-audit").hidden = true;
     busy(false);
@@ -127,6 +134,7 @@ export function writerPanel({invoke, cancel, current, replace}) {
       $("writer-capability").textContent = meta?.ocr
         ? "原稿をアップロードして、学習に使うラベルを確認します。原稿画像はプロジェクトに保存されません。"
         : "この環境には原稿OCRの資産がありません。保存済みのプロフィールは利用できます。";
+      sheets.setup(meta?.ocr);
       busy(false);
     },
     refresh,

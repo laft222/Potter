@@ -14,13 +14,14 @@ import numpy as np
 from ..data import Reference
 from ..phase102 import DEFAULTS as LEGACY_DEFAULTS, KNOBS, SELECTORS, normalize_rules
 from ..phase103 import OBJECTIVES
+from ..phase104 import jobs as training_sheets
 from ..phase40.ink import film
 from ..phase40.motion import Settings, motion
-from ..phase60.profile import default_profile, read_profile
+from ..phase60.backend import A1Simulation
 from . import export, ocr
 from .layout import FLOW_KEYS, Phase70, Phase80, Phase81, Phase90, Phase312, paginate, translated
 from .parts import plan_transfer
-from .plotter_jobs import options_metadata, simulate
+from .plotter_jobs import MachineSimulation, simulate
 from .project import GLYPH_ENGINES, IMPORT_SOURCE_KEYS, PAPERS, SCHEMA, STYLES, TEMPLATES, project
 from .quality import motion_quality, quality
 
@@ -102,7 +103,8 @@ class Service:
         "film": "phase4.0-E",
     }
 
-    def __init__(self, config, *, engine=None, reference=None):
+    def __init__(self, config, *, engine=None, reference=None, machine: MachineSimulation | None = None):
+        self.machine = machine if machine is not None else A1Simulation()
         path = Path(config).resolve()
         with path.open("rb") as f:
             cfg = tomllib.load(f)
@@ -110,11 +112,7 @@ class Service:
         self.defaults = cfg["document"]
         self.ocr_models = path.parent / self.config["ocr_models"]
         machine_config = self.config.get("plotter_profile")
-        self.plotter_profile = (
-            read_profile(path.parent / machine_config)
-            if machine_config
-            else default_profile()
-        )
+        self.plotter_profile = self.machine.initial(path.parent / machine_config if machine_config else None)
         if engine is None:
             self.reference = Reference(
                 reference or path.parent / self.config["reference"]
@@ -237,7 +235,7 @@ class Service:
             "layout_modes": {"auto": "エンジンの推奨", **MODES},
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
-            "plotter": options_metadata(self.plotter_profile),
+            "plotter": self.machine.options(self.plotter_profile),
             "style_examples": {
                 style: [
                     s["cubics"]
@@ -578,6 +576,8 @@ class Service:
     def run(self, raw, page_index, operation, update, check):
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
+        if operation in training_sheets.OPERATIONS:
+            return training_sheets.run(self.shapers.get("phase102"), operation, raw, update, check)
         if operation in {"writer-ocr", "writer-learn"}:
             from ..phase102.profiles import learn, merge_profiles, read_image
 

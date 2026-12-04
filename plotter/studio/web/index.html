@@ -355,6 +355,29 @@
       <label class="field">手書き原稿<input type="file" id="writer-image" accept="image/png,image/jpeg,image/webp"></label>
       <label class="field">転記（任意）<input id="writer-transcript" maxlength="300"></label>
     </div>
+    <details id="training-sheets" class="advanced">
+      <summary>学習用原稿の作成と取り込み</summary>
+      <div class="pair">
+        <label class="field">筆記する字数<input id="sheet-budget" type="number" min="300" max="1000" value="300" list="sheet-tiers"></label>
+        <datalist id="sheet-tiers"><option value="300"><option value="500"><option value="750"><option value="1000"></datalist>
+        <label><input id="sheet-active" type="checkbox">学習先の不足特徴を優先する</label>
+      </div>
+      <div class="editor-actions">
+        <button id="sheet-generate" type="button">原稿を作成</button>
+        <button id="sheet-collected" type="button">学習済みの網羅率</button>
+        <button id="sheet-print" type="button" disabled>A4 PDFを保存</button>
+        <button id="sheet-plan-export" type="button" disabled>計画JSONを保存</button>
+      </div>
+      <p id="sheet-report" class="note" aria-live="polite"></p>
+      <label class="field">撮影した記入ページ<select id="sheet-page" disabled></select></label>
+      <p class="note">記入ページを撮影し、上のファイル欄で選択してください。画像の黒い印の中心を左上から時計回りにクリックします。</p>
+      <svg id="sheet-photo" role="group" aria-label="撮影原稿の四隅" hidden></svg>
+      <div class="editor-actions">
+        <button id="sheet-reset" type="button" disabled>四隅を選び直す</button>
+        <label><input id="sheet-ocr" type="checkbox">補助OCRも実行</label>
+        <button id="sheet-scan" type="button" disabled>原稿と照合</button>
+      </div>
+    </details>
     <p class="note">確認した画像から形状を推定します。筆圧や時刻は学習しません。</p>
     <label class="field">学習先<select id="writer-target"><option value="">新しいプロフィール</option></select></label>
     <div class="editor-actions">

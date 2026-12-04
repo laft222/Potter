@@ -137,8 +137,9 @@ async function getJobFile(payload, stamp, progress) {
 }
 
 async function run(operation="preview", options, onProgress) {
-  const writerJob = ["writer-ocr","writer-learn"].includes(operation);
-  if (!project || (!writerJob && !validSettings())) return;
+  const writerJob = ["writer-ocr","writer-learn","sheet-plan","sheet-scan","sheet-coverage"].includes(operation);
+  const sheetPDF = operation === "sheet-pdf";
+  if (!project || (!writerJob && !sheetPDF && !validSettings())) return;
   cancel(true);
   const stamp = epoch;
   const preview = operation === "preview";
@@ -149,7 +150,7 @@ async function run(operation="preview", options, onProgress) {
     const payload = operation === "plotter" ? {document: project, plotter: options}
       : operation === "component" ? {document: project, transfer: options}
       : operation === "compare-preset" ? {document: project, preset: options}
-      : writerJob ? options : project;
+      : writerJob || sheetPDF ? options : project;
     const file = await getJobFile({project:payload,operation,page:currentPage},stamp,(status)=>{
       if (stamp !== epoch) return;
       onProgress?.(status);
@@ -193,7 +194,7 @@ async function run(operation="preview", options, onProgress) {
   } catch (error) {
     if (stamp === epoch) {
       message(error.message,true,0);
-      if (operation === "plotter" || writerJob) throw error;
+      if (operation === "plotter" || writerJob || sheetPDF) throw error;
     }
   } finally {
     if (stamp === epoch) {
@@ -952,6 +953,7 @@ $("legacy-rule-apply").onclick = () => {
 };
 
 const writer = writerPanel({
+  download,
   invoke: (operation, data, onStatus) => run(operation, data, state => onStatus(state.stage)),
   cancel: () => cancel(),
   current: () => project?.writer_profiles || [],

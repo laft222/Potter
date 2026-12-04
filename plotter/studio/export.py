@@ -2,6 +2,7 @@
 
 from io import BytesIO
 from xml.sax.saxutils import escape
+from zlib import compress
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw
@@ -96,6 +97,10 @@ def center_svg(document, settings, source, imported=None):
 
 
 def image_stream(image):
+    if image.mode == "L":
+        attrs = (f"/Type /XObject /Subtype /Image /Width {image.width} /Height {image.height}"
+                 " /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode")
+        return stream(compress(image.tobytes()), attrs)
     raw = BytesIO()
     image.save(raw, format="JPEG", quality=96, subsampling=0)
     data = raw.getvalue()

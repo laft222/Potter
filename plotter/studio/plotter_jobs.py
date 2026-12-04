@@ -1,53 +1,41 @@
 """Adapt Studio document jobs to the Phase 6.0 planner."""
 
-from ..phase60.calibration import PATTERNS, pattern
-from ..phase60.compiler import MODES
-from ..phase60.profile import alignment, profile, tip_offset
-from ..phase60.service import manifest, plan
+from typing import Protocol
 
 
-def options_metadata(default):
-    return {
-        "profile": default.data(),
-        "patterns": PATTERNS,
-        "modes": MODES,
-        "release_blockers": default.release_blockers(),
-    }
+class MachineSimulation(Protocol):
+    """Machine-specific configuration and planning, without transport."""
 
-
-def make_profile(options):
-    raw = options.get("profile")
-    if not isinstance(raw, dict):
-        raise TypeError("機器プロファイルを選択してください。")
-    raw = raw.copy()
-    if options.get("anchor"):
-        raw["paper_angle_deg"] = alignment(raw["paper_origin_mm"], options["anchor"])
-    if options.get("offset_measurement"):
-        values = options["offset_measurement"]
-        raw["tip_offset_mm"] = tip_offset(values["nozzle"], values["tip"])
-    return profile(raw)
+    def initial(self, path): ...
+    def options(self, cfg): ...
+    def configure(self, options): ...
+    def calibration_track(self, key): ...
+    def simulate(self, track, cfg, mode, check): ...
+    def manifest(self, jobs, cfg): ...
 
 
 def simulate(service, raw, page_index, update, check):
     if not isinstance(raw, dict) or not isinstance(raw.get("plotter"), dict):
         raise TypeError("プロッターの設定を指定してください。")
     options = raw["plotter"]
-    cfg = make_profile(options)
+    if options.get("target", "simulation") != "simulation":
+        raise ValueError("実機用出力がロックされています。")
+    machine = service.machine
+    cfg = machine.configure(options)
+    metadata = machine.options(cfg)
     mode = options.get("mode", "response")
     scope = options.get("scope", "current")
     pattern_id = options.get("pattern", "")
     if (
         not isinstance(pattern_id, str)
-        or (pattern_id and pattern_id not in PATTERNS)
+        or (pattern_id and pattern_id not in metadata["patterns"])
         or scope not in ("current", "all")
     ):
         raise ValueError("ページ範囲または校正パターンを確認してください。")
-    if options.get("target", "simulation") != "simulation":
-        raise ValueError("実機用出力がロックされています。")
     if options.get("action") == "profile":
-        return options_metadata(cfg)
+        return metadata
     if pattern_id:
-        jobs = [plan(pattern(pattern_id), cfg, mode, check)]
+        jobs = [machine.simulate(machine.calibration_track(pattern_id), cfg, mode, check)]
         jobs[0].update(page=1, filename=f"{pattern_id}.simulation.gcode")
         selected = 1
     else:
@@ -66,7 +54,7 @@ def simulate(service, raw, page_index, update, check):
             track, _ = service.timed(pages[i], item["settings"], (key, i), check)
             file = f"page-{i + 1:03d}.simulation.gcode"
             if track["events"]:
-                job = plan(track, cfg, mode, check)
+                job = machine.simulate(track, cfg, mode, check)
             else:
                 job = {
                     "gcode": None,
@@ -75,7 +63,7 @@ def simulate(service, raw, page_index, update, check):
                         "simulation_ok": False,
                         "release_allowed": False,
                         "warnings": [],
-                        "release_blockers": cfg.release_blockers(),
+                        "release_blockers": metadata["release_blockers"],
                         "paper_mm": [
                             item["settings"]["width"],
                             item["settings"]["height"],
@@ -99,7 +87,7 @@ def simulate(service, raw, page_index, update, check):
     return {
         "schema": "potter-a1-studio/1",
         "selected": selected,
-        "profile": cfg.data(),
-        "manifest": manifest(jobs, cfg),
+        "profile": metadata["profile"],
+        "manifest": machine.manifest(jobs, cfg),
         "jobs": jobs,
     }
