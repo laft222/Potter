@@ -52,6 +52,7 @@ Phase 1〜10.3はSoftwareの前身。S・H・Iの命名、状態、依存関係�
 | --- | --- | --- |
 | Software | [S10.4](phaseS10.4.md) | 印刷・撮影・学習原稿の段階別集計 |
 | Hardware | [H1.0](phaseH1.0.md) | A1 miniの公開仕様調査と試作計画 |
+| Hardware | [H1.2](phaseH1.2.md) | A1 miniのLAN接続、用紙座標認識、Studio模擬運転。実機検証待ち |
 | Integration | [準備](integration.md) | Studioと機器固有のシミュレーション境界 |
 
 Phase 6.1の実機検証は保留。

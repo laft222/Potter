@@ -25,6 +25,7 @@ STATIC = {
     "/training-sheet.js": ("training-sheet.js", "text/javascript"),
     "/writer.js": ("writer.js", "text/javascript"),
     "/editor.js": ("editor.js", "text/javascript"),
+    "/hardware.js": ("hardware.js", "text/javascript"),
     "/plotter.js": ("plotter.js", "text/javascript"),
     "/job-stream.js": ("job-stream.js", "text/javascript"),
 }
@@ -48,6 +49,7 @@ OPERATIONS = {
     "film",
     "ocr",
     "plotter",
+    "hardware",
 }
 JOB_PATH = re.compile(r"/api/jobs/([a-f0-9]{32})(/result)?")
 LOG = logging.getLogger(__name__)
@@ -241,6 +243,13 @@ def handler(service, jobs):
                     raise TypeError("入力はJSONオブジェクトで指定してください。")
                 if path == "/api/load":
                     return self.json(200, service.load(data))
+                if data.get("operation") == "hardware":
+                    hosts = {f"{name}:{self.server.server_port}" for name in ("localhost", "127.0.0.1")}
+                    host = self.headers.get("Host")
+                    origin = self.headers.get("Origin")
+                    if (getattr(service, "hardware", None) is None or self.client_address[0] != "127.0.0.1"
+                            or host not in hosts or (origin is not None and origin != f"http://{host}")):
+                        return self.json(403, {"error": "実機検証はローカル起動時だけ使用できます。"})
                 job = jobs.submit(data)
                 if not job:
                     return self.json(
@@ -276,6 +285,8 @@ def handler(service, jobs):
 
 
 def serve(service, host, port):
+    if getattr(service, "hardware", None) is not None and host not in {"127.0.0.1", "localhost"}:
+        raise ValueError("実機検証はループバックだけで起動できます。")
     jobs = Jobs(service)
     try:
         with ThreadingHTTPServer((host, port), handler(service, jobs)) as server:

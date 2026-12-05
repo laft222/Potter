@@ -15,6 +15,7 @@
       <span>Plotter <b>Studio</b><small>手書き文書をつくる</small></span>
     </a>
     <div class="top-actions">
+      <button id="hardware-open" type="button" hidden>実機検証</button>
       <button id="writer-open" type="button" hidden>筆跡学習</button>
       <button id="plotter-open" disabled>プロッター</button>
       <details class="menu" id="project-menu"><summary>プロジェクト <span aria-hidden="true">⌄</span></summary><div class="drop">
@@ -406,6 +407,58 @@
     <label class="field">適用先候補<select id="part-candidate"></select></label>
     <div id="component-grid" class="compare-grid"></div>
     <button id="confirm-part" class="primary">原字と選択した1字に適用</button>
+  </dialog>
+  <dialog id="hardware-dialog" aria-labelledby="hardware-title">
+    <header class="hardware-heading"><div><h2 id="hardware-title">A1 mini 実機検証</h2><p id="hw-mode">模擬機を使用中</p></div><button id="hw-close" type="button">閉じる</button></header>
+    <div class="hardware-layout">
+      <section>
+        <h3>接続と操作</h3>
+        <label>接続先 <select id="hw-target"><option value="mock">模擬機</option><option value="live" hidden>LAN接続</option></select></label>
+        <div id="hw-live-fields" hidden>
+          <p>接続先IPは起動時に指定します。</p>
+          <label>シリアル番号 <input id="hw-serial" autocomplete="off"></label>
+          <label>LANアクセスコード <input id="hw-code" type="password" autocomplete="off"></label>
+          <label>MQTT証明書 SHA-256 <input id="hw-pin" autocomplete="off"></label>
+          <label>カメラ証明書 SHA-256（異なる場合） <input id="hw-camera-pin" autocomplete="off"></label>
+        </div>
+        <div class="hardware-actions"><button id="hw-connect">接続</button><button data-hw="disconnect">切断</button><button data-hw="status">状態取得</button><button data-hw="ftps">FTPS確認</button></div>
+        <div class="hardware-actions"><button id="hw-light-on">照明オン</button><button id="hw-light-off">照明オフ</button></div>
+        <output id="hw-device"></output>
+        <fieldset id="hw-motion">
+          <legend>冷間運転の模擬試験</legend>
+          <label><input id="hw-cold" type="checkbox"> 冷間・ホルダーなしを確認</label>
+          <div class="hardware-actions"><button data-hw="home">原点復帰</button><button data-hw="level">レベリング</button><button data-hw="stop">停止</button></div>
+          <label>移動方式 <select id="hw-relative"><option value="absolute">絶対</option><option value="relative">相対</option></select></label>
+          <div class="hardware-axis"><label>X <input id="hw-x" type="number" value="90" step="0.1"></label><label>Y <input id="hw-y" type="number" value="90" step="0.1"></label><label>Z <input id="hw-z" type="number" value="35" step="0.1"></label><label>mm/min <input id="hw-feed" type="number" value="300" min="60" max="1200"></label></div>
+          <div class="hardware-actions"><button id="hw-move">移動</button><button id="hw-capture">撮影位置へ移動して認識</button><button data-hw="fixture">模擬校正サンプル</button></div>
+          <label>模擬Gコード <textarea id="hw-gcode" rows="3" maxlength="8000">G21
+G91
+G1 X5 F300</textarea></label>
+          <button id="hw-gcode-run">模擬経路を実行</button>
+        </fieldset>
+      </section>
+      <section>
+        <h3>カメラと用紙</h3>
+        <div class="hardware-actions"><button data-hw="frame">静止画</button><label><input id="hw-live" type="checkbox"> 連続取得</label><label class="hardware-file">画像を開く <input id="hw-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+        <svg id="hw-view" aria-label="撮影画像と認識輪郭" viewBox="0 0 720 480" hidden></svg>
+        <p id="hw-frame-info">撮影画像を取得してください。</p>
+        <div class="hardware-actions"><label><input id="hw-grid" type="checkbox" checked> 機械座標グリッド</label><button id="hw-recognize">用紙を認識</button><button id="hw-save-image" disabled>画像を保存</button></div>
+        <pre id="hw-paper"></pre>
+        <details>
+          <summary>機械座標の校正</summary>
+          <p>撮影時のXYZと用紙面高さを入力します。画像をクリックして機械XYが既知の基準点を登録できます。</p>
+          <label>撮影XYZ (mm) <input id="hw-pose" placeholder="90, 90, 35"></label>
+          <label>用紙面Z (mm) <input id="hw-plane" type="number" step="0.01" value="0.35"></label>
+          <label>基準 <select id="hw-source"><option value="bed-structure">固定ベッド構造</option><option value="measured-plane">絶対位置を測った紙面基準</option></select></label>
+          <div class="hardware-actions"><button id="hw-init-calibration">校正入力を新規作成</button><label><input id="hw-pick" type="checkbox"> 画像クリックで点を登録</label><label><input id="hw-holdout" type="checkbox"> 独立検査点</label></div>
+          <div class="hardware-axis"><label>既知X (mm) <input id="hw-point-x" type="number" step="0.01"></label><label>既知Y (mm) <input id="hw-point-y" type="number" step="0.01"></label></div>
+          <label>校正点と検査点 <textarea id="hw-calibration" rows="5" spellcheck="false"></textarea></label>
+          <div class="hardware-actions"><button id="hw-fit">校正・独立点の検査</button><button id="hw-save-calibration" disabled>校正を保存</button><label class="hardware-file">校正を開く <input id="hw-calibration-file" type="file" accept=".json,application/json"></label></div>
+          <output id="hw-validation"></output>
+        </details>
+      </section>
+    </div>
+    <footer><p id="hw-result" role="status"></p><details><summary>操作ログ</summary><pre id="hw-log"></pre></details></footer>
   </dialog>
 </body>
 </html>

@@ -103,7 +103,8 @@ class Service:
         "film": "phase4.0-E",
     }
 
-    def __init__(self, config, *, engine=None, reference=None, machine: MachineSimulation | None = None):
+    def __init__(self, config, *, engine=None, reference=None, machine: MachineSimulation | None = None, hardware=None):
+        self.hardware = hardware
         self.machine = machine if machine is not None else A1Simulation()
         path = Path(config).resolve()
         with path.open("rb") as f:
@@ -147,6 +148,8 @@ class Service:
         self.image_cache = Cache(10)
 
     def close(self):
+        if self.hardware is not None:
+            self.hardware.close()
         if self.reference is not None:
             self.reference.close()
 
@@ -236,6 +239,7 @@ class Service:
             "max_text": self.config["max_text"],
             "ocr": ocr.available(self.ocr_models),
             "plotter": self.machine.options(self.plotter_profile),
+            "hardware": {"live": bool(self.hardware.allowed_ip)} if self.hardware is not None else None,
             "style_examples": {
                 style: [
                     s["cubics"]
@@ -574,6 +578,10 @@ class Service:
         return {"page": page_index + 1, "renders": rows}
 
     def run(self, raw, page_index, operation, update, check):
+        if operation == "hardware":
+            if self.hardware is None:
+                raise ValueError("ローカルの実機検証モードを起動してください。")
+            return self.hardware.run(raw, update, check)
         if operation == "plotter":
             return simulate(self, raw, page_index, update, check)
         if operation in training_sheets.OPERATIONS:

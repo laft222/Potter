@@ -1,3 +1,4 @@
+import { hardwarePanel } from "./hardware.js";
 import { writerPanel } from "./writer.js";
 import { glyphEditor } from "./editor.js";
 import { streamFile } from "./job-stream.js";
@@ -970,6 +971,8 @@ const writer = writerPanel({
   },
 });
 
+const hardware = hardwarePanel({request, download});
+
 async function boot() {
   $("generate").disabled = true;
   try {
@@ -988,6 +991,7 @@ async function boot() {
     }
     plotter.setup(info.plotter);
     writer.setup(info.legacy);
+    hardware.setup(info.hardware);
     const methods = Object.entries(info.legacy?.methods || {});
     for (const node of [field("legacy_method"), $("legacy-rule-method")]) {
       node.replaceChildren(...methods.map(([id,label]) => new Option(label,id)));
